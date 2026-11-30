@@ -35,6 +35,10 @@ def _addon_holiday_weekly(wb, cv, tr, _seed):
 
 def _addon_holiday_minimal(wb, cv, tr, _seed):
     add_sakura_minimalist_bar(wb, cv, tr)
+
+
+def _addon_shota_sassy_cat(wb, cv, tr, _seed):
+    add_shota_sassy_cat_block(wb, cv, tr)
 from hx.guide import build_guide, GUIDE_SHEET
 from hx.tracker import (Habit, TrackerSpec, TrackerRefs, build_tracker, init_calc_sheet,
                         _sample_matrix_v2, CALC_SHEET, R_IMG, R_TOT, day_col,
@@ -68,7 +72,8 @@ from hx.addons import (add_cactus_weekly_strip, add_rainbow_bottom_blocks,
                        add_lotso_flower_crown_block, add_lotso_overalls_block,
                        add_lotso_lofi_block, add_lotso_mood_detox_block,
                        add_lotso_sweet_dreams_block, add_lotso_daisy_glow_block,
-                       add_lotso_bunny_selfcare_block, add_lotso_gift_box_block)
+                       add_lotso_bunny_selfcare_block, add_lotso_gift_box_block,
+                       add_shota_sassy_cat_block)
 from hx.daily_tasks import build_daily_tasks_sheet, DAILY_TASKS_SHEET
 from hx.extras import (build_reflection_notes_sheet, build_rainbow_analytics_sheet,
                        build_monthly_budget_sheet, build_life_overview_sheet,
@@ -3826,6 +3831,45 @@ TEMPLATES: list[TemplateDef] = [
         grown_label="🏮 FESTIVAL\nDAYS (≥75%):",
         tracker_capture_range="A1:AN44",
         addon_fn=_addon_holiday_weekly,
+    ),
+    # === BONUS #101: Shota Sassy Meme Cat (101st Milestone Bonus!) ===
+    TemplateDef(
+        stem="101_Shota_Sassy_Meme_Cat", short_key="101_shota_cat",
+        theme=Theme(
+            slug="shota_sassy_cat", name="SHOTA SASSY MEME CAT", emoji="🐱",
+            tagline_vi="Shota Mèo Cợt Nhả — Từ ánh mắt phán xét 0% đến cú bùng nổ 100% Pure Chaos sĩ tới nóc!",
+            page="#F3F4F6", card="#FFFFFF", ink="#1F2937", muted="#6B7280", line="#D1D5DB",
+            primary="#1F2937", primary_dark="#111827", on_primary="#FFFFFF", soft="#F3F4F6",
+            chart_fill="#FDE68A", chart_line="#E11D48", chart_kind="column",
+            week_head=["#1F2937", "#E11D48", "#D97706", "#374151", "#BE123C"],
+            week_tint=["#F3F4F6", "#FFF1F2", "#FFFBEB", "#F3F4F6", "#FFF1F2"],
+            week_check=["#1F2937", "#E11D48", "#B45309", "#111827", "#9F1239"],
+            week_on=["#FFFFFF", "#FFFFFF", "#FFFFFF", "#FFFFFF", "#FFFFFF"],
+            streak_lo="#F3F4F6", streak_mid="#FCD34D", streak_hi="#E11D48",
+            bar="#E11D48", donut_rest="#E5E7EB",
+            hero_header_bg="#1F2937", hero_header_fg="#F59E0B",
+            chart_title="SHOTA SASSY METER • NHỊP ĐỘ CHĂM CHỈ KHÔNG CÒN LƯỜI",
+            num_stages=6,
+            stage_names=[
+                "S0: Deadpan", "S1: Nheo Mắt", "S2: Cười Nhếch",
+                "S3: Thè Lưỡi Nhẹ", "S4: Sốc Lè Lưỡi", "S5: Sĩ Tới Nóc!",
+            ],
+        ),
+        tracker_name="🐱 Shota Mèo Cợt Nhả",
+        habits=[
+            Habit("Uống đủ 2L nước lọc, bớt trà sữa lại", goal=30, p=0.92),
+            Habit("Vận động 25 phút cho đỡ đau lưng", goal=26, p=0.86),
+            Habit("Đọc sách 15p (lướt Threads không tính)", goal=26, p=0.85),
+            Habit("Làm xong việc chính, cấm mở 20 tab", goal=28, p=0.89),
+            Habit("Ăn cơm đàng hoàng, bớt ăn mì gói đêm", goal=28, p=0.87),
+            Habit("Học ngoại ngữ / kỹ năng mới 20 phút", goal=26, p=0.85),
+            Habit("Ghi chi tiêu (bớt chốt đơn 2h sáng)", goal=28, p=0.88),
+            Habit("Ngủ trước 23h30, cấm lướt Threads đêm", goal=28, p=0.86),
+        ],
+        seed=1010, label_tag="SHOTA MEME CAT", garden_label="SHOTA MOOD METER",
+        grown_label="🐱 NGÀY MÈO SỐC\nNẶNG (≥ 75%):",
+        tracker_capture_range="A1:AN45",
+        addon_fn=_addon_shota_sassy_cat,
     ),
 ]
 

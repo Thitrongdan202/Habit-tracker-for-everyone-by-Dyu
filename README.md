@@ -1,6 +1,6 @@
-# 🍓🎀 Habit & Vocabulary Tracker Collection for Everyone — by Dyu (v4.3 — 100 Themes × 4 Editions)
+# 🍓🎀 Habit & Vocabulary Tracker Collection for Everyone — by Dyu (v4.3 — 101 Themes × 4 Editions)
 
-![Version 4.3 - 100 Themes](https://img.shields.io/badge/v4.3_Milestone-100_Themes_(400_Files)-E56B8C?style=for-the-badge)
+![Version 4.3 - 101 Themes](https://img.shields.io/badge/v4.3_Milestone-101_Themes_(404_Files)-E56B8C?style=for-the-badge)
 ![Pro #1 Recommended](https://img.shields.io/badge/⭐_KHUYÊN_DÙNG_%231-Pro_.XLSM_(Excel_365)-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white)
 ![Zero Macro Offline](https://img.shields.io/badge/%232_Offline_No--Macro-.XLSX_(Excel_2016--365)-4E9F76?style=for-the-badge)
 ![Google Sheets Beta](https://img.shields.io/badge/%233_Google_Sheets-Beta_(Đang_thử_nghiệm)-F59E0B?style=for-the-badge&logo=googlesheets&logoColor=white)
@@ -9,8 +9,8 @@
 <table width="100%">
   <tr>
     <td width="74%" valign="middle">
-      <p><b>🎉 CHỐT MỐC 100 TEMPLATE MIỄN PHÍ MÃI MÃI CHO CỘNG ĐỒNG (400 tệp đủ 4 phiên bản)!</b> — Bộ Digital Planner &amp; Vocabulary Tracker với <b>615 ảnh hoạt ảnh</b> tiến hóa <code>0% → 100%</code>: <b>5 bộ Chiikawa Vocabulary Tracker chuyên sâu (#96–#100)</b>, <b>15 chủ đề Lễ Hội Tri Ân Giáng Sinh &amp; Năm Mới (#81–#95)</b>, <b>10 Gấu Dâu Lotso (#71–#80)</b>, <b>10 Hải Ly Loopy (#61–#70)</b>, <b>13 Capybara Chill (#48–#60)</b>, <b>12 Digimon 7–8 cấp (#36–#47)</b>, Thú cưng Kawaii, Alpaca, Gấu trúc, Shiba/Akita &amp; Hoa lá!</p>
-      <p><b>🎄🧧🎀 MỚI v4.3 — 100 Templates Edition (Nhánh <code>version2</code>):</b> Bổ sung trọn bộ <b>15 chủ đề Lễ Hội Giáng Sinh &amp; Năm Mới (#81–#95)</b> vẽ AI đồng bộ Kawaii Pastel Chibi kèm trang trí <i>Ruy băng Noel / Cành Mai Vàng &amp; Hoa Đào</i> + <b>Holiday VBA Finale</b> (Tuyết rơi đa tầng / Pháo hoa nổ 3 đợt + Toast góc trái dưới), <b>5 bộ Chiikawa Vocabulary Tracker (#96–#100)</b> thiết kế riêng biệt (SRS 5 mốc, IELTS Band 7–8.5, Flashcard Quiz 2 chiều, Đa ngôn ngữ Phim/Nhạc, Ôn thi &amp; Từ hay quên) tích hợp <b>VBA Dò Bài Ngẫu Nhiên Pop-up</b>, cùng khối <b>Xem Nhanh Tháng Này</b> &amp; bộ script <code>install.ps1</code> / <code>install.sh</code> / Google Apps Script hỗ trợ trọn vẹn 100 mẫu!</p>
+      <p><b>🎉 CHỐT MỐC 101 TEMPLATE MIỄN PHÍ MÃI MÃI CHO CỘNG ĐỒNG (404 tệp đủ 4 phiên bản)!</b> — Bộ Digital Planner &amp; Vocabulary Tracker với <b>621 ảnh hoạt ảnh</b> tiến hóa <code>0% → 100%</code>: <b>Mẫu Thưởng #101 Shota Mèo Cợt Nhả</b>, <b>5 bộ Chiikawa Vocabulary Tracker (#96–#100)</b>, <b>15 chủ đề Lễ Hội Giáng Sinh &amp; Năm Mới (#81–#95)</b>, <b>10 Gấu Dâu Lotso (#71–#80)</b>, <b>10 Hải Ly Loopy (#61–#70)</b>, <b>13 Capybara Chill (#48–#60)</b>, <b>12 Digimon 7–8 cấp (#36–#47)</b>, Thú cưng Kawaii, Alpaca, Gấu trúc, Shiba/Akita &amp; Hoa lá!</p>
+      <p><b>🐱⚡ MỚI v4.3 — 101 Templates Edition (Nhánh <code>version2</code>):</b> Bổ sung mẫu thưởng viral <b>#101 Shota Mèo Cợt Nhả</b> (6 biểu cảm từ <i>Deadpan 0%</i> đến <i>Pure Chaos 100%</i> + hiệu ứng <b>VBA Flash Sao Vàng</b> &amp; khối <b>Xem Nhanh Tháng Này</b> cà khịa siêu duyên), trọn bộ <b>15 chủ đề Lễ Hội (#81–#95)</b> vẽ AI + <b>Holiday VBA Finale</b>, và <b>5 bộ Chiikawa Vocabulary Tracker (#96–#100)</b> tích hợp <b>VBA Dò Bài Flashcard Pop-up</b>!</p>
       <p><b>Nền tảng v4.2 → v4.3:</b> Hệ thống <b>Typography 3 tầng</b> (chỉ dùng Whitelist font dễ đọc, tự động PIL Auto-Fit <code>≤ 88%</code> chống tràn chữ, chuẩn Unicode tiếng Việt 0 vỡ dấu) và đồng bộ bản quyền <code>© 2026 Dyu (Thân Trọng Duy)</code>.</p>
       <p>Dùng mượt <b>100% Offline trên Microsoft Excel (Windows & Mac)</b> — bản Pro siêu mượt (<code>&lt;150ms</code>, hiệu ứng lễ hội &amp; dò bài Flashcard, tự lưu nhiều Tháng/Ngày/Năm, <code>Ctrl+Z</code> Undo), bản Offline không Macro cho mọi đời Excel 2016–365, kèm bản Google Sheets &amp; Mobile Portrait.</p>
       <p>🌟 Nếu bộ 100 template giúp bạn duy trì thói quen &amp; học từ vựng vui hơn mỗi ngày, hãy bấm tặng repo một nút <b>⭐ Star</b> ở góc trên bên phải để tiếp thêm động lực cho Dyu nhé!</p>
@@ -70,8 +70,8 @@ Không cần biết kỹ thuật — chỉ cần xem máy tính của bạn đan
 
 > **Người dùng KHÔNG cần cài Python, KHÔNG cần đăng nhập GitHub!** Bạn chọn 1 trong 2 cách dưới đây:
 
-### Cách 1 (Khuyên dùng — Tải tự động 1 dòng lệnh, chọn theo số `1–100` hoặc tải hết)
-Trình tải tương tác (`v4.3`) sẽ hỏi bạn muốn bản nào (`[1]`–`[4]`) và mẫu số mấy (`96`, `81-95`, `96-100`, `61-80`, hoặc `A` tải toàn bộ 100 mẫu), rồi tự tải sạch đẹp vào thư mục `template/` trên máy bạn:
+### Cách 1 (Khuyên dùng — Tải tự động 1 dòng lệnh, chọn theo số `1–101` hoặc tải hết)
+Trình tải tương tác (`v4.3`) sẽ hỏi bạn muốn bản nào (`[1]`–`[4]`) và mẫu số mấy (`101`, `96-100`, `81-95`, `61-80`, hoặc `A` tải toàn bộ 101 mẫu), rồi tự tải sạch đẹp vào thư mục `template/` trên máy bạn:
 
 - **🪟 Windows:** Nhấn phím **Windows** → gõ **`PowerShell`** → mở *Windows PowerShell* → dán dòng lệnh dưới đây → nhấn **Enter**:
 ```powershell
@@ -84,7 +84,7 @@ curl -fsSL https://raw.githubusercontent.com/Thitrongdan202/Habit-tracker-for-ev
 
 ### Cách 2 (Tải thủ công trực tiếp trên web GitHub — Không cần gõ lệnh!)
 Nếu bạn không quen mở PowerShell/Terminal, tải trực tiếp ngay trên trình duyệt chỉ với **3 bước**:
-1. Kéo xuống **[Bảng Tải Trực Tiếp 100 Mẫu Template](#-bảng-tải-trực-tiếp-toàn-bộ-100-mẫu-template-đủ-4-phiên-bản--400-tệp)** bên dưới và **bấm vào link phiên bản bạn muốn** (vd: `_Pro.xlsm` cho Excel 365 hoặc `.xlsx` cho Excel 2016–2021).
+1. Kéo xuống **[Bảng Tải Trực Tiếp 101 Mẫu Template](#-bảng-tải-trực-tiếp-toàn-bộ-101-mẫu-template-đủ-4-phiên-bản--404-tệp)** bên dưới và **bấm vào link phiên bản bạn muốn** (vd: `_Pro.xlsm` cho Excel 365 hoặc `.xlsx` cho Excel 2016–2021).
 2. Ở trang file vừa mở ra, bấm nút **Download raw file** *(biểu tượng **mũi tên tải xuống `⬇`** ở góc trên bên phải khung xem file)*.
 3. Mở file vừa tải về bằng Microsoft Excel *(nếu là bản Pro `.xlsm`, nhớ làm theo **2 bước Unblock + Enable Content** ở mục trên)* và bắt đầu tick ngay!
 
@@ -143,6 +143,33 @@ Nếu bạn không quen mở PowerShell/Terminal, tải trực tiếp ngay trên
 <summary>🎨 Xem Contact Sheet 30 Sprites Chiikawa & Friends (#96–#100)</summary>
 
 ![30 Chiikawa Vocabulary Sprites Contact Sheet](previews/assets_contact_sheet_vocab_chiikawa_96_100.jpg)
+
+</details>
+
+---
+
+## 🐱⚡ MẪU THƯỞNG ĐẶC BIỆT `#101` — Shota Mèo Cợt Nhả (`101_Shota_Sassy_Meme_Cat`)
+
+<table width="100%">
+  <tr>
+    <td width="30%" align="center" valign="middle">
+      <img src="assets/previews/shota_101_preview.gif" width="235" alt="Shota Sassy Meme Cat #101 GIF Preview"/>
+    </td>
+    <td width="70%" valign="middle">
+      <p><b>Mẫu chốt mốc 101 Template hài hước &amp; tự cà khịa duyên dáng chuẩn vibe Threads!</b></p>
+      <ul>
+        <li><b>6 cấp độ biểu cảm thực chiến:</b> <code>S0 (0%)</code> <i>"Rồi hôm nay tính nằm lướt tới mấy giờ?"</i> → <code>S1–S4</code> cà khịa dần đều → <code>S5 (100%)</code> <b>"Á ĐÙ 100% THẬT LUÔN?! SĨ TỚI NÓC, ĐỈNH CỦA CHÓP!"</b> kèm tia sáng bùng nổ &amp; laser mắt!</li>
+        <li><b>Bảng màu Đen than (<code>#1F2937</code>) • Xám khói • Đỏ lưỡi mèo (<code>#E11D48</code>) • Vàng flash (<code>#F59E0B</code>)</b>, kèm khối <b>Xem Nhanh Tháng Này</b> &amp; bộ đếm <b><code>NGÀY MÈO SỐC NẶNG (≥ 75%)</code></b>.</li>
+        <li><b>Độc quyền Pro (<code>.xlsm</code>):</b> Hiệu ứng <b>Shota Flash Finale</b> — mèo Hero nhún lắc nhanh + chớp sao vàng/trắng quanh khung nhìn + Toast góc trái dưới <i>"🐱 Á đù 100% thật luôn?! Shota sốc nặng — Sĩ tới nóc rồi bạn ơi! ⚡"</i></li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary>🎨 Xem Contact Sheet 6 Biểu Cảm Shota Mèo Cợt Nhả (#101)</summary>
+
+![Shota Sassy Meme Cat 6-Stage Contact Sheet](previews/assets_contact_sheet_101_shota.jpg)
 
 </details>
 
@@ -743,7 +770,7 @@ Tiến hóa nhân vật Digimon chuẩn canon qua **7 giai đoạn** (`0% Digi-E
 
 ---
 
-## 📋 Bảng Tải Trực Tiếp Toàn Bộ 100 Mẫu Template (Đủ 4 Phiên Bản — 400 Tệp)
+## 📋 Bảng Tải Trực Tiếp Toàn Bộ 101 Mẫu Template (Đủ 4 Phiên Bản — 404 Tệp)
 
 > 💡 **Mẹo tải nhanh không cần gõ lệnh:** Bấm vào link bạn chọn bên dưới → bấm biểu tượng **mũi tên tải xuống (`⬇ Download raw file`)** ở góc trên bên phải!
 
@@ -849,6 +876,7 @@ Tiến hóa nhân vật Digimon chuẩn canon qua **7 giai đoạn** (`0% Digi-E
 | **98** | 🍯 **Usagi Honey Flashcard — Speaking & 2-Way Quiz** *(Ẩn Nghĩa / Ẩn Từ + Phrasal/Idioms)* | [`_Pro.xlsm`](templates/pro_macro/98_Usagi_Flashcard_Quiz_Speaking_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/98_Usagi_Flashcard_Quiz_Speaking.xlsx) | [Desktop](templates/google_sheets_edition/98_Usagi_Flashcard_Quiz_Speaking.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/98_Usagi_Flashcard_Quiz_Speaking_Mobile.xlsx) |
 | **99** | 💜 **Momonga Lavender — Multi-Lang Media Vocab** *(Anh/Trung/Nhật/Hàn qua Phim/Nhạc)* | [`_Pro.xlsm`](templates/pro_macro/99_Momonga_MultiLang_Media_Vocab_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/99_Momonga_MultiLang_Media_Vocab.xlsx) | [Desktop](templates/google_sheets_edition/99_Momonga_MultiLang_Media_Vocab.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/99_Momonga_MultiLang_Media_Vocab_Mobile.xlsx) |
 | **100** | 🍵 **Shisa Matcha Bookshop — Exam Sprint & Mistake Bank** *(Đếm ngược thi & Từ hay quên)* | [`_Pro.xlsm`](templates/pro_macro/100_Chiikawa_Exam_Sprint_MistakeBank_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/100_Chiikawa_Exam_Sprint_MistakeBank.xlsx) | [Desktop](templates/google_sheets_edition/100_Chiikawa_Exam_Sprint_MistakeBank.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/100_Chiikawa_Exam_Sprint_MistakeBank_Mobile.xlsx) |
+| **101** | 🐱⚡ **Shota Mèo Cợt Nhả — Sassy Meme Cat** *(Bonus #101: Deadpan → Pure Chaos 100% + Flash FX)* | [`_Pro.xlsm`](templates/pro_macro/101_Shota_Sassy_Meme_Cat_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/101_Shota_Sassy_Meme_Cat.xlsx) | [Desktop](templates/google_sheets_edition/101_Shota_Sassy_Meme_Cat.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/101_Shota_Sassy_Meme_Cat_Mobile.xlsx) |
 
 ---
 

@@ -1,5 +1,5 @@
 """
-build_v30_batch.py — Unified 4-edition batch builder for Habit & Vocabulary Tracker v4.3 (Templates 01..100).
+build_v30_batch.py — Unified 4-edition batch builder for Habit & Vocabulary Tracker v4.3 (Templates 01..101).
 
 Runs all 4 editions cleanly with Excel COM recycling every 4-5 templates:
   1. pro     : templates/pro_macro/*_Pro.xlsm (Native Colored Checkboxes + Pure-ASCII VBA + Native Sprites)

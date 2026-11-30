@@ -1940,6 +1940,26 @@ ANNUAL_LORE: dict[str, dict] = {
         ],
         ("🏮 Đèn lồng trắng chuẩn bị khai hội!", "🔴 Thắp sáng dãy đèn lễ hội đỏ–trắng!", "🎆 Quầy bánh & pháo hoa rực trời!", "🎋 Cổng Lễ Hội Kadomatsu 100%!"),
     ),
+    # 101 - Shota Sassy Meme Cat (Bonus Milestone #101!)
+    "shota_sassy_cat": _lore(
+        "🐱  SHOTA MÈO CỢT NHẢ — TỔNG KẾT NĂM SĨ TỚI NÓC",
+        "Từ ánh nhìn phán xét Deadpan đến cú bùng nổ 100% Pure Chaos — tổng kết 12 tháng tự cà khịa mà vẫn chăm chỉ đỉnh chóp!",
+        "⚡  TỔNG LƯỢT TICK KHÔNG CÒN LƯỜI", "ngày mèo sốc nặng ≥",
+        "🐱  BẢNG PHÁN XÉT 12 THÁNG CỦA SHOTA (T1 – T12)",
+        "📈  BIỂU ĐỒ PHONG ĐỘ CHĂM CHỈ 12 THÁNG", "column",
+        "🏅  HUY HIỆU MÈO SHOTA SĨ TỚI NÓC", "⚡  SĨ TỚI NÓC!",
+        [
+            ("😐  Thoát Kiếp Nằm Lướt", "Đạt ngày mèo sốc nặng đầu tiên ≥ 75%"),
+            ("🤨  Mới Tick Có Tí Mà Sĩ (7d)", "Duy trì chuỗi 7 ngày liên tiếp khiến Shota nheo mắt"),
+            ("😏  Cũng Ra Gì Phết Đó (21d)", "Đạt chuỗi 21 ngày kỷ luật không lười giữa chừng"),
+            ("😛  Chuẩn Bị Gáy Nhẹ (30d)", "Giữ vững chuỗi 30 ngày liên tiếp cực đỉnh"),
+            ("😜  Tháng Mèo Sốc Nặng (≥ 80%)", "Có ít nhất 1 tháng đạt trung bình ≥ 80%"),
+            ("⚡  100 Ngày Sĩ Tới Nóc (100d)", "Tích lũy ≥ 100 ngày mèo sốc nặng (≥ 75%) trong năm"),
+            ("🎯  Chinh Phục Mục Tiêu Năm", "Hoàn thành ≥ 50% mục tiêu trên Yearly Goals"),
+            ("👑  Đỉnh Của Chóp — Pure Chaos 100%", "Đạt ≥ 80% cả năm hoặc ≥ 250 ngày ≥ 75%"),
+        ],
+        ("😐 Rồi tính nằm lướt tới mấy giờ?", "😏 Cũng ra gì phết rồi đó nha!", "😜 Còn xíu nữa là đỉnh của chóp!", "⚡ Á ĐÙ 100%! SĨ TỚI NÓC!"),
+    ),
 }
 
 

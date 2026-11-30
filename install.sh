@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================================
-#  Habit & Vocabulary Tracker Collection v4.3 (100 Themes) — Interactive Downloader (macOS/Linux)
+#  Habit & Vocabulary Tracker Collection v4.3 (101 Themes) — Interactive Downloader (macOS/Linux)
 #  Run in 1 line:
 #    curl -fsSL https://raw.githubusercontent.com/Thitrongdan202/Habit-tracker-for-everyone-by-Dyu/main/install.sh | bash
 # ============================================================================
@@ -117,6 +117,7 @@ STEMS=(
   "98_Usagi_Flashcard_Quiz_Speaking"
   "99_Momonga_MultiLang_Media_Vocab"
   "100_Chiikawa_Exam_Sprint_MistakeBank"
+  "101_Shota_Sassy_Meme_Cat"
 )
 
 TITLES=(
@@ -221,6 +222,7 @@ TITLES=(
   "[Vocab] Usagi Honey Flashcard — Quiz 2 Chiều & Speaking"
   "[Vocab] Momonga Lavender — Đa Ngôn Ngữ Phim/Nhạc/Sách"
   "[Vocab] Shisa Matcha — Đếm Ngược Thi & Từ Hay Quên"
+  "[BONUS #101] Shota Mèo Cợt Nhả (Deadpan → Pure Chaos!)"
 )
 
 resolve_out_dir() {
@@ -287,7 +289,7 @@ OUT_DIR="$(resolve_out_dir)"
 mkdir -p "$OUT_DIR"
 
 printf "\n%s========================================================================%s\n" "$C_MAGENTA" "$C_RESET"
-printf "%s   HABIT & VOCAB TRACKER COLLECTION v4.3 — BY DYU (100 THEMES × 4)%s\n" "$C_YELLOW" "$C_RESET"
+printf "%s   HABIT & VOCAB TRACKER COLLECTION v4.3 — BY DYU (101 THEMES × 4)%s\n" "$C_YELLOW" "$C_RESET"
 printf "%s   Holiday Finale FX • Chiikawa Vocab Quiz • Turbo Native Sprites%s\n" "$C_CYAN" "$C_RESET"
 printf "%s========================================================================%s\n" "$C_MAGENTA" "$C_RESET"
 printf "  %sThư mục lưu file:%s %s\n\n" "$C_GREEN" "$C_RESET" "$OUT_DIR"
@@ -325,8 +327,10 @@ case "$ED_CHOICE" in
   *) ED_CHOICE="1" ;;
 esac
 
-printf "\n  %sBƯỚC 2 — CHỌN MẪU (100 CHỦ ĐỀ: CHIIKAWA VOCAB, LỄ HỘI, LOTSO, LOOPY, CAPYBARA, DIGIMON):%s\n" "$C_BOLD" "$C_RESET"
+printf "\n  %sBƯỚC 2 — CHỌN MẪU (101 CHỦ ĐỀ: SHOTA #101, CHIIKAWA VOCAB, LỄ HỘI, LOTSO, LOOPY, CAPYBARA):%s\n" "$C_BOLD" "$C_RESET"
 printf "  %s----------------------------------------------------------------------%s\n" "$C_DIM" "$C_RESET"
+printf "  %s--- 🐱⚡ [v4.3 BONUS #101] SHOTA MÈO CỢT NHẢ (SASSY MEME CAT) ---%s\n" "$C_RED" "$C_RESET"
+printf "  [%-3d] %-38s — %s\n" "101" "${STEMS[101]}" "${TITLES[101]}"
 printf "  %s--- 🎀 [v4.3 MỚI] 5 BỘ CHIIKAWA VOCABULARY TRACKER (#96–#100) ---%s\n" "$C_MAGENTA" "$C_RESET"
 for i in 96 97 98 99 100; do
   printf "  [%-3d] %-38s — %s\n" "$i" "${STEMS[$i]}" "${TITLES[$i]}"
@@ -368,9 +372,9 @@ for i in 4 6 7 20 24; do
   printf "  [%-2d] %-38s — %s\n" "$i" "${STEMS[$i]}" "${TITLES[$i]}"
 done
 printf "  %s----------------------------------------------------------------------%s\n" "$C_DIM" "$C_RESET"
-printf "  %s[A]%s  Tải TOÀN BỘ 100 mẫu (Download All 100)\n" "$C_GREEN" "$C_RESET"
+printf "  %s[A]%s  Tải TOÀN BỘ 101 mẫu (Download All 101)\n" "$C_GREEN" "$C_RESET"
 printf "  %s[0]%s  Thoát\n\n" "$C_DIM" "$C_RESET"
-printf "  %sGợi ý: Nhập 1 số (vd: 96), nhiều số (vd: 81,91,96), dải (vd: 81-100), hoặc A%s\n" "$C_YELLOW" "$C_RESET"
+printf "  %sGợi ý: Nhập 1 số (vd: 101), nhiều số (vd: 81,96,101), dải (vd: 81-101), hoặc A%s\n" "$C_YELLOW" "$C_RESET"
 
 CHOICE=""
 if [ -n "${HABIT_CHOICE:-}" ]; then
@@ -397,12 +401,12 @@ for tok in $CLEAN; do
       if [[ "$a" =~ ^[0-9]+$ ]] && [[ "$b" =~ ^[0-9]+$ ]]; then
         [ "$a" -gt "$b" ] && { t="$a"; a="$b"; b="$t"; }
         for ((n=a; n<=b; n++)); do
-          [ "$n" -ge 1 ] && [ "$n" -le 100 ] && SEL_IDS+=("$n")
+          [ "$n" -ge 1 ] && [ "$n" -le 101 ] && SEL_IDS+=("$n")
         done
       fi
       ;;
     *)
-      if [[ "$up" =~ ^[0-9]+$ ]] && [ "$up" -ge 1 ] && [ "$up" -le 100 ]; then
+      if [[ "$up" =~ ^[0-9]+$ ]] && [ "$up" -ge 1 ] && [ "$up" -le 101 ]; then
         SEL_IDS+=("$up")
       fi
       ;;
@@ -411,7 +415,7 @@ done
 
 if [ "$DO_ALL" -eq 1 ]; then
   SEL_IDS=()
-  for ((n=1; n<=100; n++)); do SEL_IDS+=("$n"); done
+  for ((n=1; n<=101; n++)); do SEL_IDS+=("$n"); done
 fi
 
 UNIQUE_IDS=()

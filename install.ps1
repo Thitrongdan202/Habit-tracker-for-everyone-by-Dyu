@@ -1,7 +1,7 @@
 # Habit Tracker & Vocabulary Collection v4.3 Installer (PowerShell 5.1+ / 7+)
 <#
 .SYNOPSIS
-    Habit & Vocabulary Tracker Collection v4.3 (100 Themes) - Interactive Zero-Install Downloader (Windows PowerShell)
+    Habit & Vocabulary Tracker Collection v4.3 (101 Themes) - Interactive Zero-Install Downloader (Windows PowerShell)
 .DESCRIPTION
     Run in 1 line:
         irm https://raw.githubusercontent.com/Thitrongdan202/Habit-tracker-for-everyone-by-Dyu/main/install.ps1 | iex
@@ -121,6 +121,7 @@ $Templates = @(
     @{ Id = 98; Cat = "VOCAB";    Stem = "98_Usagi_Flashcard_Quiz_Speaking";   Title = "[Vocab] Usagi Honey Flashcard - Quiz 2 Chieu & Speaking" }
     @{ Id = 99; Cat = "VOCAB";    Stem = "99_Momonga_MultiLang_Media_Vocab";   Title = "[Vocab] Momonga Lavender - Da Ngon Ngu Phim/Nhac/Sach" }
     @{ Id = 100; Cat = "VOCAB";   Stem = "100_Chiikawa_Exam_Sprint_MistakeBank"; Title = "[Vocab] Shisa Matcha - Dem Nguoc Thi & Tu Hay Quen" }
+    @{ Id = 101; Cat = "BONUS";   Stem = "101_Shota_Sassy_Meme_Cat";             Title = "[BONUS #101] Shota Meo Cot Nha (Deadpan -> Pure Chaos!)" }
 )
 
 function Resolve-TargetFolder {
@@ -191,16 +192,16 @@ function Parse-TemplateIds([string]$Raw) {
             $a = [int]$Matches[1]; $b = [int]$Matches[2]
             if ($a -gt $b) { $tmp = $a; $a = $b; $b = $tmp }
             for ($n = $a; $n -le $b; $n++) {
-                if ($n -ge 1 -and $n -le 100 -and -not $selectedIds.Contains($n)) { $selectedIds.Add($n) }
+                if ($n -ge 1 -and $n -le 101 -and -not $selectedIds.Contains($n)) { $selectedIds.Add($n) }
             }
         } elseif ($u -match '^\d+$') {
             $n = [int]$u
-            if ($n -ge 1 -and $n -le 100 -and -not $selectedIds.Contains($n)) { $selectedIds.Add($n) }
+            if ($n -ge 1 -and $n -le 101 -and -not $selectedIds.Contains($n)) { $selectedIds.Add($n) }
         }
     }
     if ($all) {
         $selectedIds.Clear()
-        1..100 | ForEach-Object { $selectedIds.Add($_) }
+        1..101 | ForEach-Object { $selectedIds.Add($_) }
     }
     return @{ Ids = @($selectedIds); Quit = $quit }
 }
@@ -210,7 +211,7 @@ New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
 
 Write-Host ""
 Write-Host "========================================================================" -ForegroundColor Magenta
-Write-Host "   HABIT & VOCAB TRACKER COLLECTION v4.3 - BY DYU (100 THEMES x 4)" -ForegroundColor Yellow
+Write-Host "   HABIT & VOCAB TRACKER COLLECTION v4.3 - BY DYU (101 THEMES x 4)" -ForegroundColor Yellow
 Write-Host "   Holiday Finale FX | Chiikawa Vocab Quiz | Turbo Native Sprites" -ForegroundColor Cyan
 Write-Host "========================================================================" -ForegroundColor Magenta
 Write-Host "  Thu muc luu file: $OutDir" -ForegroundColor Green
@@ -245,9 +246,10 @@ if ($edChoice -eq "M" -or $edChoice -eq "MOBILE") { $edChoice = "4" }
 if ($edChoice -notin @("1", "2", "3", "4")) { $edChoice = "1" }
 
 Write-Host ""
-Write-Host "  BUOC 2 - CHON MAU (100 CHU DE: CHIIKAWA VOCAB, LE HOI, LOTSO, LOOPY, CAPYBARA, DIGIMON):" -ForegroundColor White
+Write-Host "  BUOC 2 - CHON MAU (101 CHU DE: SHOTA #101, CHIIKAWA VOCAB, LE HOI, LOTSO, LOOPY, CAPYBARA):" -ForegroundColor White
 Write-Host "  ----------------------------------------------------------------------" -ForegroundColor DarkGray
 $CatBlocks = @(
+    @{ Key = "BONUS";    Label = "--- [v4.3 BONUS #101] SHOTA MEO COT NHA (SASSY MEME CAT) ---"; Color = "Red" }
     @{ Key = "VOCAB";    Label = "--- [v4.3 MOI] 5 BO CHIIKAWA VOCABULARY TRACKER (#96-#100) ---"; Color = "Magenta" }
     @{ Key = "HOLIDAY";  Label = "--- [v4.3 MOI] 15 BO LE HOI GIANG SINH & NAM MOI (#81-#95) ---"; Color = "Cyan" }
     @{ Key = "LOTSO";    Label = "--- 10 BO GAU DAU LOTSO PASTEL COLLECTION (#71-#80) ---"; Color = "Magenta" }
@@ -267,10 +269,10 @@ foreach ($blk in $CatBlocks) {
     }
 }
 Write-Host "  ----------------------------------------------------------------------" -ForegroundColor DarkGray
-Write-Host "  [A]   Tai TOAN BO 100 mau (Download All 100)" -ForegroundColor Green
+Write-Host "  [A]   Tai TOAN BO 101 mau (Download All 101)" -ForegroundColor Green
 Write-Host "  [0]   Thoat" -ForegroundColor DarkGray
 Write-Host ""
-Write-Host "  Goi y: Nhap 1 so (vd: 96), nhieu so (vd: 81,91,96), dai (vd: 81-100), hoac A" -ForegroundColor Yellow
+Write-Host "  Goi y: Nhap 1 so (vd: 101), nhieu so (vd: 81,96,101), dai (vd: 81-101), hoac A" -ForegroundColor Yellow
 
 if ($env:HABIT_CHOICE) {
     $choice = $env:HABIT_CHOICE

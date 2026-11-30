@@ -460,6 +460,9 @@ THEME_TYPOGRAPHY: dict[str, TypographySpec] = {
     "ny_daruma_wish":         TypographySpec("Georgia",            "Book Antiqua",      "Cambria",           "Segoe UI",          "Cambria",           False, False, "goal"),
     "ny_tea_mochi":           TypographySpec("Bradley Hand ITC",   "Palatino Linotype", "Constantia",        "Corbel",            "Constantia",        True,  True,  "zen"),
     "ny_festival_lantern":    TypographySpec("Monotype Corsiva",   "Georgia",           "Palatino Linotype", "Candara",           "Palatino Linotype", True,  True,  "festive"),
+
+    # === BONUS #101: Shota Sassy Meme Cat (Strict Whitelist!) ===
+    "shota_sassy_cat":        TypographySpec("Segoe Print",        "Georgia",           "Cambria",           "Segoe UI",          "Cambria",           False, False, "meme"),
 }
 
 

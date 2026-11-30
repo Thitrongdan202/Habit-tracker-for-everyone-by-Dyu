@@ -1788,6 +1788,105 @@ WipeNY:
     CleanupParticles ws
 End Sub
 
+Public Sub PlayShotaFlashFinale(ByVal ws As Worksheet, ByVal anchorShapeName As String)
+    If Not IsFXEnabled() Then Exit Sub
+    CleanupParticles ws
+
+    Dim vL As Single, vT As Single, vW As Single, vH As Single
+    GetViewportBounds ws, vL, vT, vW, vH
+
+    Dim anchorShp As Shape
+    Dim origL As Single, origT As Single, origW As Single, origH As Single
+    Dim hasAnchor As Boolean
+    hasAnchor = False
+    On Error Resume Next
+    Set anchorShp = ws.Shapes(anchorShapeName)
+    If Not anchorShp Is Nothing Then
+        origL = anchorShp.Left
+        origT = anchorShp.Top
+        origW = anchorShp.Width
+        origH = anchorShp.Height
+        hasAnchor = True
+    End If
+    On Error GoTo WipeShota
+
+    Const N_STARS As Long = 14
+    Const N_RAYS As Long = 4
+    Dim stShp(1 To N_STARS) As Shape
+    Dim stX(1 To N_STARS) As Single, stY(1 To N_STARS) As Single, stSz(1 To N_STARS) As Single
+    Dim rayShp(1 To N_RAYS) As Shape
+    Dim fPal As Variant
+    fPal = Array(RGB(245, 158, 11), RGB(254, 240, 138), RGB(255, 255, 255), RGB(225, 29, 72))
+
+    Dim k As Long, sk As Long, rx As Single, ry As Single, rw As Single
+    Application.ScreenUpdating = False
+    For k = 1 To N_STARS
+        stX(k) = vL + 22! + (vW - 48!) * (CSng((k * 43 + 17) Mod 97) / 97!)
+        stY(k) = vT + 18! + (vH - 72!) * (CSng((k * 29 + 11) Mod 89) / 89!)
+        stSz(k) = 11! + CSng(k Mod 4) * 5!
+        sk = IIf((k Mod 2) = 0, MSO_STAR_4, MSO_STAR_5)
+        Set stShp(k) = ws.Shapes.AddShape(sk, stX(k), stY(k), stSz(k), stSz(k))
+        stShp(k).Name = "FX_HOL_SH_" & CStr(k)
+        stShp(k).Fill.Solid
+        stShp(k).Fill.ForeColor.RGB = CLng(fPal((k - 1) Mod 4))
+        stShp(k).Line.Visible = MSO_TRUE
+        stShp(k).Line.ForeColor.RGB = RGB(245, 158, 11)
+        stShp(k).Line.Weight = 0.75
+    Next k
+
+    For k = 1 To N_RAYS
+        rx = vL + 20! + CSng(k Mod 2) * (vW * 0.42!)
+        ry = vT + 36! + CSng(k - 1) * (vH * 0.18!)
+        rw = 65! + CSng(k Mod 3) * 35!
+        Set rayShp(k) = ws.Shapes.AddShape(MSO_ROUNDED_RECT, rx, ry, rw, 3.5!)
+        rayShp(k).Name = "FX_HOL_RY_" & CStr(k)
+        rayShp(k).Fill.Solid
+        rayShp(k).Fill.ForeColor.RGB = IIf((k Mod 2) = 0, RGB(255, 255, 255), RGB(254, 240, 138))
+        rayShp(k).Line.Visible = MSO_TRUE
+        rayShp(k).Line.ForeColor.RGB = RGB(245, 158, 11)
+        rayShp(k).Line.Weight = 0.6
+    Next k
+    Application.ScreenUpdating = True
+
+    Dim f As Long, sc As Single, dx As Single, dy As Single, curSz As Single
+    For f = 1 To 18
+        If hasAnchor Then
+            dx = IIf((f Mod 2) = 0, 4.5!, -4.5!) * (1! - CSng(f) / 22!)
+            dy = IIf((f Mod 3) = 0, -4!, 1.5!) * (1! - CSng(f) / 22!)
+            sc = 1! + 0.1! * CSng(Abs(Sin(CDbl(f) * 0.65#)))
+            anchorShp.Width = origW * sc
+            anchorShp.Height = origH * sc
+            anchorShp.Left = origL - (anchorShp.Width - origW) / 2! + dx
+            anchorShp.Top = origT - (anchorShp.Height - origH) / 2! + dy
+        End If
+        For k = 1 To N_STARS
+            sc = 0.55! + 0.75! * CSng(Abs(Sin(CDbl(f + k) * 0.65#)))
+            curSz = stSz(k) * sc
+            stShp(k).Width = curSz
+            stShp(k).Height = curSz
+            stShp(k).Left = stX(k) - (curSz - stSz(k)) / 2!
+            stShp(k).Top = stY(k) - (curSz - stSz(k)) / 2!
+        Next k
+        For k = 1 To N_RAYS
+            rayShp(k).Left = rayShp(k).Left + IIf((k Mod 2) = 0, 11!, -11!)
+            rayShp(k).Visible = IIf(((f + k) Mod 2) = 0, MSO_TRUE, MSO_FALSE)
+        Next k
+        DoEvents
+        WaitSec 0.045
+    Next f
+
+WipeShota:
+    On Error Resume Next
+    If hasAnchor Then
+        anchorShp.Left = origL
+        anchorShp.Top = origT
+        anchorShp.Width = origW
+        anchorShp.Height = origH
+    End If
+    CleanupParticles ws
+    On Error GoTo 0
+End Sub
+
 Public Sub PlayCelebrationEffect(ByVal ws As Worksheet, ByVal anchorShapeName As String, _
                                  ByVal defaultMsgRow As Long, Optional ByVal isDemo As Boolean = False)
     If Not IsFXEnabled() Then Exit Sub
@@ -1806,6 +1905,11 @@ Public Sub PlayCelebrationEffect(ByVal ws As Worksheet, ByVal anchorShapeName As
         ShowToast ws, toastMsg
         PlayHeroBounce ws, anchorShapeName
         PlayNewYearFireworksFinale ws, anchorShapeName
+    ElseIf hMode = "SHOTA" Then
+        toastMsg = GetFxMsg(IIf(isDemo, 30, 29))
+        If Len(toastMsg) = 0 Then toastMsg = GetFxMsg(defaultMsgRow)
+        ShowToast ws, toastMsg
+        PlayShotaFlashFinale ws, anchorShapeName
     Else
         PlayHeroBounce ws, anchorShapeName
         PlaySparkleBurst ws, anchorShapeName
@@ -1828,8 +1932,11 @@ Public Sub ShowToast(ByVal ws As Worksheet, ByVal msgText As String)
     End If
 
     Dim tLeft As Single, tTop As Single, tW As Single, tH As Single
-    If Len(msgText) > 52 Then
-        tW = 396!
+    If Len(msgText) > 58 Then
+        tW = 468!
+        tH = 40!
+    ElseIf Len(msgText) > 52 Then
+        tW = 410!
         tH = 38!
     Else
         tW = 320!
