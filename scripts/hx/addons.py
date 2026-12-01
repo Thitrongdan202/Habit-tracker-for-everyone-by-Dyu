@@ -70,6 +70,83 @@ def add_cactus_weekly_strip(wb, cv: Canvas, tr: TrackerRefs):
 
 
 # --------------------------------------------------------------------------- #
+#  Bonus #101 (Shota Sassy Meme Cat): Xem Nhanh Tháng Này + 6-Stage Sassy Mood
+# --------------------------------------------------------------------------- #
+def add_shota_sassy_cat_block(wb, cv: Canvas, tr: TrackerRefs):
+    t = cv.t
+    r = R_EXTRA
+    cv.row(r, 23)
+    cv.row(r + 1, 28)
+    cv.row(r + 2, 24)
+    cv.row(r + 3, 21)
+    cv.row(r + 4, 21)
+
+    ov = tr.s["overall"]
+    # Left Card: Xem Nhanh Tháng Này
+    cv.merge(r, C_NAME, r, C_NAME, "🐱  XEM NHANH THÁNG NÀY", bold=True, font_size=9.5, align="center",
+             bg_color=t.primary, font_color="#F59E0B")
+    cv.merge(r + 1, C_NAME, r + 4, C_NAME,
+             f'="Tổng lượt tick: "&{tr.s["tdone"]}&" / "&{tr.s["tgoal"]}&CHAR(10)&'
+             f'"Hiệu suất TB: "&TEXT({tr.s["avg"]},"0%")&CHAR(10)&'
+             f'"Ngày 100% sĩ tới nóc: "&{tr.s["perfect"]}&" ngày ⚡"',
+             font_size=9.2, bold=True, align="center", text_wrap=True, bg_color=t.card, font_color=t.ink)
+    cv.box(r, C_NAME, r + 4, C_NAME, t.line)
+
+    # Center Wide Sassy Quote Banner (Full 6-stage Vietnamese quotes — zero clipping!)
+    cv.merge(r, C_D0, r, C_D31, "🐱  SHOTA PHÁN XÉT TIẾN ĐỘ THÁNG NÀY (0% → 100% PURE CHAOS)", bold=True,
+             font_size=9.0, align="center", bg_color=t.primary, font_color=t.on_primary)
+    sassy_banner = (
+        f'=IF({ov}>=0.999,"⚡ S5 (100%): Á ĐÙ 100% THẬT LUÔN?! SĨ TỚI NÓC, ĐỈNH CỦA CHÓP!",'
+        f'IF({ov}>=0.75,"😜 S4 (75–99%): Ai làm lại bạn nữa! Còn xíu nữa tick nốt đi!",'
+        f'IF({ov}>=0.5,"😛 S3 (50–74%): Thấy mùi chăm chỉ rồi đó, chuẩn bị gáy nhẹ!",'
+        f'IF({ov}>=0.25,"😏 S2 (25–49%): Cũng ra gì phết, nhưng chưa tới nửa đâu nha.",'
+        f'IF({ov}>0,"🤨 S1 (1–24%): Ồ, cũng biết tick rồi hả? Mới được có tí mà sĩ.",'
+        f'"😐 S0 (0%): Rồi hôm nay tính nằm lướt tới mấy giờ?")))))'
+    )
+    cv.merge(r + 1, C_D0, r + 1, C_D31, sassy_banner, bold=True, font_size=10.5, align="center",
+             bg_color="#FFF1F2", font_color="#E11D48")
+    cv.box(r, C_D0, r + 1, C_D31, t.line)
+
+    # Center Bottom: 5 Weekly Progress Cards (TUẦN 1..5)
+    rb = tr.calc_row_base
+    for w in range(5):
+        days = week_days(w)
+        c1, c2 = day_col(days[0]), day_col(days[-1])
+        hc = CALC_WK_COL0 + w
+        pct_ref = f"{tr.calc_q}!{acell(rb + 2, hc)}"
+        done_ref = f"{tr.calc_q}!{acell(rb + 0, hc)}"
+        tot_ref = f"{tr.calc_q}!{acell(rb + 1, hc)}"
+        cv.merge(r + 2, c1, r + 2, c2, f"TUẦN {w + 1}  ({days[0]}–{days[-1]})", bold=True, font_size=8.5,
+                 align="center", bg_color=t.week_head[w], font_color=t.week_on[w])
+        cv.merge(r + 3, c1, r + 3, c2, f'={pct_ref}', bold=True, font_size=12, align="center",
+                 num_format="0%", bg_color=t.card, font_color=t.ink)
+        cv.merge(r + 4, c1, r + 4, c2,
+                 f'=IF({pct_ref}>=0.999,"⚡ Sĩ tới nóc!",IF({pct_ref}>=0.75,"😜 Đỉnh chóp!",IF({pct_ref}>=0.5,"😏 Ra gì phết","😐 Bớt lười nha")))&" ("&{done_ref}&"/"&{tot_ref}&")"',
+                 font_size=8.0, bold=True, align="center", bg_color=t.week_tint[w], font_color=t.ink)
+        cv.box(r + 2, c1, r + 4, c2, t.line)
+
+    # Right Side Highlight Card (100% Cat-Themed Footer — ZERO cactus/flower text!)
+    C_RE = tr.c_right_end
+    cv.merge(r, C_R0, r, C_RE, "⚡  CHỈ SỐ SHOTA MÈO CỢT NHẢ", bold=True, font_size=8.8, align="center",
+             bg_color="#E11D48", font_color="#FFFFFF")
+    cv.merge(r + 1, C_R0, r + 1, C_R0 + 2, "NGÀY MÈO SỐC NẶNG (≥ 75%):", font_size=8.6, bold=True, align="left",
+             indent=1, bg_color=t.card, font_color="#E11D48")
+    cv.merge(r + 1, C_R0 + 3, r + 1, C_RE, f'={tr.s["grown"]}&" / "&{tr.s["dim"]}', bold=True,
+             font_size=10.5, align="center", bg_color=t.card, font_color="#1F2937")
+    cv.merge(r + 2, C_R0, r + 2, C_R0 + 2, "Chuỗi chăm chỉ dài nhất:", font_size=8.8, align="left",
+             indent=1, bg_color=t.card, font_color=t.muted)
+    cv.merge(r + 2, C_R0 + 3, r + 2, C_RE, f'={tr.s["best"]}&" ngày 🔥"', bold=True, font_size=10,
+             align="center", bg_color=t.card, font_color=t.ink)
+    cv.merge(r + 3, C_R0, r + 3, C_R0 + 2, "Chuỗi hiện tại đang gáy:", font_size=8.8, align="left",
+             indent=1, bg_color=t.card, font_color=t.muted)
+    cv.merge(r + 3, C_R0 + 3, r + 3, C_RE, f'={tr.s["bestcur"]}&" ngày"', bold=True, font_size=10,
+             align="center", bg_color=t.card, font_color=t.ink)
+    cv.merge(r + 4, C_R0, r + 4, C_RE, "💬 Ghi chú: Gáy nhẹ khi đủ 100%, cấm lướt đêm!", italic=True,
+             font_size=8.2, align="center", bg_color="#FEF3C7", font_color="#92400E")
+    cv.box(r, C_R0, r + 4, C_RE, t.line)
+
+
+# --------------------------------------------------------------------------- #
 #  Template 3 (Rainbow Executive): 5 Weekly Donut Charts + Weekly Habits + Notes
 # --------------------------------------------------------------------------- #
 def add_rainbow_bottom_blocks(wb, cv: Canvas, tr: TrackerRefs):

@@ -194,7 +194,7 @@ def init_calc_sheet(wb, active_year: int = 2026, last_loaded_key: str = "2026-10
         ("FX_MSG_MONTH_SWITCH","📅 Đã lưu tháng cũ & mở dữ liệu tháng mới!"),              # BA13
         ("FX_MSG_DAILY_100",   "🎉 Xuất sắc 100%! Toàn bộ nhiệm vụ ngày đã xong!"),        # BA14
         ("FX_MSG_GOAL_DONE",   "🎯 Chúc mừng! Bạn vừa chinh phục thêm Mục Tiêu Năm!"),     # BA15
-        ("FX_MSG_DEMO",        "🎉 Hiệu ứng Pro v4.2 Turbo đang BẬT — Siêu tốc & sống động!"), # BA16
+        ("FX_MSG_DEMO",        "🎉 Hiệu ứng Pro v4.3 Turbo đang BẬT — Siêu tốc & sống động!"), # BA16
         ("FX_LBL_ON",          "✨ FX: BẬT"),                                               # BA17
         ("FX_LBL_OFF",         "💤 FX: TẮT"),                                               # BA18
         ("FX_MSG_FX_ON",       "✨ Đã BẬT hiệu ứng Pro (Nảy, Pháo hoa & Toast)!"),         # BA19
@@ -206,6 +206,31 @@ def init_calc_sheet(wb, active_year: int = 2026, last_loaded_key: str = "2026-10
         ("FX_MSG_UNDO_EMPTY",  "ℹ️ Chưa có thao tác nào để hoàn tác!"),                     # BA25
         ("CFG_MAX_STAGE",      (theme.num_stages - 1) if theme else 5),                    # BA26
     ]
+    # ---- Holiday Exclusive FX Config (_Calc!BA27:BA30 — ONLY active for #81–#95!) ----
+    slug_t = theme.slug if theme else ""
+    if slug_t.startswith("xmas_"):
+        hol_mode = "XMAS"
+        hol_sub = "SNOW"
+        hol_perf = "🎄 Giáng Sinh An Lành! Bạn đã hoàn thành trọn vẹn 100% mục tiêu hôm nay! ✨"
+        hol_demo = "❄️ Winter Magic Finale! Hiệu ứng Tuyết rơi & Ánh sao Giáng Sinh đã kích hoạt! 🎄"
+    elif slug_t.startswith("ny_"):
+        hol_mode = "NEWYEAR"
+        hol_sub = "SAKURA" if slug_t in ("ny_sakura_blossom", "ny_tea_mochi", "ny_festival_lantern") else "APRICOT"
+        hol_perf = "🧧 Khai Xuân Rực Rỡ! Chúc mừng bạn đạt 100% mục tiêu — Vạn Sự Như Ý! 🎆"
+        hol_demo = "🎆 Grand New Year Finale! Pháo hoa đa sắc & Hoa Xuân rực rỡ chúc mừng năm mới! 🧧"
+    elif slug_t == "shota_sassy_cat":
+        hol_mode = "SHOTA"
+        hol_sub = "FLASH"
+        hol_perf = "🐱 Á đù 100% thật luôn?! Shota sốc nặng — Sĩ tới nóc rồi bạn ơi! ⚡"
+        hol_demo = "🐱 Á đù 100% thật luôn?! Shota sốc nặng — Sĩ tới nóc rồi bạn ơi! ⚡"
+    else:
+        hol_mode, hol_sub, hol_perf, hol_demo = "", "", "", ""
+    fx_rows.extend([
+        ("CFG_HOLIDAY_MODE",       hol_mode),  # BA27
+        ("CFG_HOLIDAY_SUB",        hol_sub),   # BA28
+        ("FX_MSG_HOLIDAY_PERFECT", hol_perf),  # BA29
+        ("FX_MSG_HOLIDAY_DEMO",    hol_demo),  # BA30
+    ])
     for r_idx, (lbl, val) in enumerate(fx_rows):
         ws_calc.write(r_idx, CALC_FX_LBL_COL, lbl)
         if isinstance(val, bool):
@@ -487,11 +512,23 @@ def build_tracker(wb, styles: Styles, cv: Canvas, spec: TrackerSpec, ws_calc=Non
                left=1, left_color=t.primary, right=1, right_color=t.primary)
         # Effect 5: Dynamic Live Motivation Pill (B6) with formula-driven text & pastel CF!
         ov = S["overall"]
-        cv.put(R_BAND0 + 4, C_NAME,
-               f'=IF({ov}>=0.999,"🌟 100% Đỉnh cao kỷ luật!",'
-               f'IF({ov}>=0.75,"🔥 Phong độ rực rỡ ("&TEXT({ov},"0%")&")",'
-               f'IF({ov}>=0.5,"🌿 Đã vượt nửa chặng ("&TEXT({ov},"0%")&")",'
-               f'IF({ov}>0,"🌱 Khởi động tốt ("&TEXT({ov},"0%")&")","✨ Bắt đầu tick hôm nay nhé!"))))',
+        if t.slug == "shota_sassy_cat":
+            cv.col(C_NAME, 43.5)
+            b6_formula = (
+                f'=IF({ov}>=0.999,"⚡ Á ĐÙ 100%! SĨ TỚI NÓC!",'
+                f'IF({ov}>=0.75,"😜 Ai làm lại bạn nữa! ("&TEXT({ov},"0%")&")",'
+                f'IF({ov}>=0.5,"😛 Thấy mùi chăm chỉ rồi đó! ("&TEXT({ov},"0%")&")",'
+                f'IF({ov}>=0.25,"😏 Cũng ra gì, chưa tới nửa đâu!",'
+                f'IF({ov}>0,"🤨 Mới tick có tí mà đã sĩ!","😐 Tính nằm lướt tới mấy giờ?")))))'
+            )
+        else:
+            b6_formula = (
+                f'=IF({ov}>=0.999,"🌟 100% Đỉnh cao kỷ luật!",'
+                f'IF({ov}>=0.75,"🔥 Phong độ rực rỡ ("&TEXT({ov},"0%")&")",'
+                f'IF({ov}>=0.5,"🌿 Đã vượt nửa chặng ("&TEXT({ov},"0%")&")",'
+                f'IF({ov}>0,"🌱 Khởi động tốt ("&TEXT({ov},"0%")&")","✨ Bắt đầu tick hôm nay nhé!"))))'
+            )
+        cv.put(R_BAND0 + 4, C_NAME, b6_formula,
                font_size=8.4, bold=True, align="center", bg_color=t.soft, font_color=t.primary_dark)
         ws.conditional_format("B6", {
             "type": "formula", "criteria": f"={ov}>=0.999",

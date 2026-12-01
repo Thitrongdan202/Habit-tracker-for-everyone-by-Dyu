@@ -1,9 +1,9 @@
 """
-apply_v42_typography_pc.py — Strict-Whitelist Typography + PIL Pixel Auto-Fit COM Upgrader (160 PC Files).
+apply_v42_typography_pc.py — Strict-Whitelist Typography + PIL Pixel Auto-Fit COM Upgrader (v4.3, up to 200 PC Files).
 
-Applies ONLY Whitelist readable fonts across ALL 160 PC Excel workbooks:
-  - templates/pro_macro/*.xlsm (80 files)
-  - templates/excel_universal_offline/*.xlsx (80 files)
+Applies ONLY Whitelist readable fonts across PC Excel workbooks:
+  - templates/pro_macro/*.xlsm (#01–#95 Habit/Holiday; #96–#100 built via build_vocab_chiikawa.py)
+  - templates/excel_universal_offline/*.xlsx (#01–#95 Habit/Holiday)
 
 Strict guarantees:
   1. ZERO Blacklist fonts (Vivaldi, French Script MT, Freestyle Script, Harlow Solid Italic, etc.).
@@ -64,11 +64,11 @@ def _norm_ver_text(txt: str, is_pro: bool) -> str:
         suffix = m.group(2) or ""
         if is_pro:
             if suffix.strip() == "TURBO" or prefix == "V":
-                return "V4.2 TURBO"
-            return "v4.2 Turbo"
+                return "V4.3 TURBO"
+            return "v4.3 Turbo"
         if suffix.strip() == "UNIVERSAL" or prefix == "V":
-            return "V4.2 UNIVERSAL"
-        return "v4.2 Universal"
+            return "V4.3 UNIVERSAL"
+        return "v4.3 Universal"
 
     return _VER_TOKEN_RE.sub(_repl, txt)
 
@@ -603,14 +603,14 @@ def collect_jobs(edition: str, start: int, end: int, only_ids: list[int] | None 
     jobs = []
     pro_map = {int(p.name[:2]): p for p in sorted(PRO_DIR.glob("[0-9][0-9]_*.xlsm"))}
     off_map = {int(p.name[:2]): p for p in sorted(OFF_DIR.glob("[0-9][0-9]_*.xlsx"))}
-    assert len(pro_map) == 80, f"Expected 80 pro_macro files, got {len(pro_map)}"
-    assert len(off_map) == 80, f"Expected 80 offline files, got {len(off_map)}"
     indices = only_ids if only_ids else list(range(start, end + 1))
     for idx in indices:
         slug = TEMPLATES[idx - 1].theme.slug
         if edition in ("pro", "both"):
+            assert idx in pro_map, f"Missing pro_macro file for #{idx:02d}"
             jobs.append((idx, slug, True, pro_map[idx]))
         if edition in ("offline", "both"):
+            assert idx in off_map, f"Missing offline file for #{idx:02d}"
             jobs.append((idx, slug, False, off_map[idx]))
     return jobs
 
@@ -619,7 +619,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--edition", choices=["pro", "offline", "both"], default="both")
     ap.add_argument("--start", type=int, default=1)
-    ap.add_argument("--end", type=int, default=80)
+    ap.add_argument("--end", type=int, default=len(TEMPLATES))
     ap.add_argument("--ids", type=str, default="")
     ap.add_argument("--recycle", type=int, default=14)
     args = ap.parse_args()
