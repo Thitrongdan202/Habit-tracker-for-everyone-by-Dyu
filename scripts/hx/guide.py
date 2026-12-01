@@ -45,11 +45,23 @@ def build_guide(wb, styles: Styles, tracker_sheet: str, extra_tabs: list[tuple[s
     cv.row(2, 26 if universal else 24)
     cv.row(3, 24)
     if edition == "pro_xlsm":
-        ver_tag = "v4.3 Turbo"
+        ver_tag = "v5.0 Grand Finale" if t.slug in (
+            "chii_cloud_dreamland", "hachi_starry_midnight", "usagi_yaha_popart",
+            "momo_velvet_y2k", "kuri_golden_sunset", "rakko_royal_chronicle",
+            "shisa_okinawa_beach", "kani_vintage_manga", "chii_allstars_finale",
+        ) else "v4.3 Turbo"
     elif edition == "offline":
-        ver_tag = "v4.3 Universal"
+        ver_tag = "v5.0 Universal" if t.slug in (
+            "chii_cloud_dreamland", "hachi_starry_midnight", "usagi_yaha_popart",
+            "momo_velvet_y2k", "kuri_golden_sunset", "rakko_royal_chronicle",
+            "shisa_okinawa_beach", "kani_vintage_manga", "chii_allstars_finale",
+        ) else "v4.3 Universal"
     else:
-        ver_tag = "v4.3"
+        ver_tag = "v5.0" if t.slug in (
+            "chii_cloud_dreamland", "hachi_starry_midnight", "usagi_yaha_popart",
+            "momo_velvet_y2k", "kuri_golden_sunset", "rakko_royal_chronicle",
+            "shisa_okinawa_beach", "kani_vintage_manga", "chii_allstars_finale",
+        ) else "v4.3"
     cv.merge(1, 1, 1, last_c, f"{t.emoji}  {t.name}  —  HƯỚNG DẪN SỬ DỤNG ({ver_tag})",
              font_name=title_f, font_size=(16.5 if universal else 15.5), bold=True, italic=title_it,
              align="center", bg_color=t.primary, font_color=t.on_primary)
@@ -84,6 +96,21 @@ def build_guide(wb, styles: Styles, tracker_sheet: str, extra_tabs: list[tuple[s
             ws.insert_image(1, 1, str(p_tl), {"x_offset": 4, "y_offset": 3, "x_scale": 0.30, "y_scale": 0.30, "object_position": 1})
             ws.insert_image(1, last_c, str(p_tr), {"x_offset": 36, "y_offset": 3, "x_scale": 0.30, "y_scale": 0.30, "object_position": 1})
     r = 4
+
+    # Grand Finale v5.0 (#102-#110): Dedicated HD Banner Wallpaper Showcase (exact 5:1 ratio, 0% stretch!)
+    is_chii_v50 = t.slug in (
+        "chii_cloud_dreamland", "hachi_starry_midnight", "usagi_yaha_popart",
+        "momo_velvet_y2k", "kuri_golden_sunset", "rakko_royal_chronicle",
+        "shisa_okinawa_beach", "kani_vintage_manga", "chii_allstars_finale",
+    )
+    if is_chii_v50:
+        cv.row(r, 138)
+        if gsheets:
+            cv.merge(r, 1, r, last_c, "=_Assets!$B$9", align="center", bg_color=t.card)
+        else:
+            cv.merge(r, 1, r, last_c, "", align="center", bg_color=t.card)
+        cv.box(r, 1, r, last_c, t.line)
+        r += 1
 
     # Google Sheets crisp 1-line 3-second tip banner right under hero!
     if gsheets:

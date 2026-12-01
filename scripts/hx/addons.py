@@ -147,6 +147,128 @@ def add_shota_sassy_cat_block(wb, cv: Canvas, tr: TrackerRefs):
 
 
 # --------------------------------------------------------------------------- #
+#  Chiikawa Grand Finale v5.0 (#102–#110): Unique "Xem Nhanh Tháng Này" + Mood
+# --------------------------------------------------------------------------- #
+_CHII_FINALE_COPY = {
+    "chii_cloud_dreamland": (
+        "☁️  CHIIKAWA CLOUD DREAMLAND • NHỊP MÂY BỒNG BỀNH THÁNG NÀY",
+        "NGÀY MÂY HỒNG (≥ 75%):", "☁️ Bồng bềnh!", "🫧 Êm dịu!", "🌸 Cố chút nữa!",
+        "☁️ Chiikawa thả mây: Mỗi ô tick nhỏ là một đám mây hồng êm ái cho ngày mới!",
+    ),
+    "hachi_starry_midnight": (
+        "🌌  HACHIWARE STARRY MIDNIGHT • BẢN ĐỒ SAO ĐÊM THÁNG NÀY",
+        "ĐÊM SAO BĂNG (≥ 75%):", "🌠 Rực sáng!", "🎸 Êm ái!", "⭐ Thắp sao!",
+        "🎸 Hachiware gảy đàn đêm: Kiên trì từng chút một rồi cả bầu trời sao sẽ tỏa sáng!",
+    ),
+    "usagi_yaha_popart": (
+        "💥  USAGI YAHA! POP-ART ARCADE • BẢNG ĐIỂM NĂNG LƯỢNG",
+        "NGÀY PHÁ ĐẢO (≥ 75%):", "💥 YAHA 100%!", "🍮 Quá sung!", "⚡ Tăng tốc!",
+        "💥 Usagi hét YAHA!: Năng lượng bùng nổ — tick là phá đảo, không ngại thử thách!",
+    ),
+    "momo_velvet_y2k": (
+        "💜  MOMONGA VELVET BERRY Y2K • SÀN DIỄN TỎA SÁNG THÁNG NÀY",
+        "NGÀY TỎA SÁNG (≥ 75%):", "💎 Y2K Icon!", "💜 Xinh quá!", "✨ Lấp lánh!",
+        "💜 Momonga tự tin: Kỷ luật thật đẹp để mỗi ngày đều rạng rỡ chuẩn ngôi sao Y2K!",
+    ),
+    "kuri_golden_sunset": (
+        "🍁  KURIMANJU GOLDEN SUNSET • NHẬT KÝ CHIỀU THU ẤM ÁP",
+        "CHIỀU HOÀNG HÔN (≥ 75%):", "🏮 Haaah~!", "🍁 Ấm áp!", "🌅 Thong dong!",
+        "🍁 Kurimanju nâng trà: Haaah~ Chậm rãi, kỷ luật và tận hưởng trọn vẹn chiều thu!",
+    ),
+    "rakko_royal_chronicle": (
+        "⚔️  RAKKA ROYAL CHRONICLE • BIÊN NIÊN SỬ CHIẾN CÔNG THÁNG NÀY",
+        "NGÀY CHIẾN THẮNG (≥ 75%):", "⚔️ Hạng Nhất!", "🛡️ Vững vàng!", "📜 Tiến quân!",
+        "⚔️ Hiệp sĩ Rakko: Đường kiếm kỷ luật tôi luyện mỗi ngày tạo nên vinh quang hoàng gia!",
+    ),
+    "shisa_okinawa_beach": (
+        "🌺  SHISA OKINAWA BEACH • NHỊP SÓNG BIỂN NGỌC THÁNG NÀY",
+        "NGÀY NẮNG ĐẸP (≥ 75%):", "🌺 Aloha 100%!", "🌊 Tươi mát!", "🏝️ Cố lên!",
+        "🌺 Shisa vẫy chào: Mỉm cười thật tươi và đón con sóng tích cực mỗi sáng mai!",
+    ),
+    "kani_vintage_manga": (
+        "📖  KANI VINTAGE MANGA STUDIO • TIẾN ĐỘ BẢN THẢO THÁNG NÀY",
+        "CHƯƠNG HOÀN TẤT (≥ 75%):", "🎀 COMPLETE!", "🖋️ Đều nét!", "📖 Lên khung!",
+        "🎀 Furuhonya (Kani-chan): Từng ô tick là một khung truyện manga tuyệt đẹp của riêng bạn!",
+    ),
+    "chii_allstars_finale": (
+        "🎆  CHIIKAWA ALL-STARS GRAND FINALE • ĐẠI TIỆC MỐC 110 TEMPLATE",
+        "NGÀY LỄ HỘI (≥ 75%):", "👑 Finale 110!", "🎆 Rực rỡ!", "🎈 Quẩy lên!",
+        "🎆 Cảm ơn bạn đồng hành tới mốc 110 Template! Biệt đội Chiikawa cổ vũ bạn hết mình!",
+    ),
+}
+
+
+def add_chiikawa_finale_block(wb, cv: Canvas, tr: TrackerRefs):
+    t = cv.t
+    r = R_EXTRA
+    cv.row(r, 23)
+    cv.row(r + 1, 26)
+    cv.row(r + 2, 23)
+    cv.row(r + 3, 21)
+    cv.row(r + 4, 21)
+
+    is_dark = (t.slug == "hachi_starry_midnight")
+    hdr_mid, grown_txt, wk_hi, wk_mid, wk_lo, note_txt = _CHII_FINALE_COPY[t.slug]
+    ov = tr.s["overall"]
+
+    # Left Card: Xem Nhanh Tháng Này
+    cv.merge(r, C_NAME, r, C_NAME, f"{t.emoji}  XEM NHANH THÁNG NÀY", bold=True, font_size=9.5, align="center",
+             bg_color=t.primary, font_color=("#FACC15" if is_dark else t.on_primary))
+    cv.merge(r + 1, C_NAME, r + 4, C_NAME,
+             f'="Tổng hoàn thành: "&{tr.s["tdone"]}&" / "&{tr.s["tgoal"]}&CHAR(10)&'
+             f'"Hiệu suất TB: "&TEXT({tr.s["avg"]},"0%")&CHAR(10)&'
+             f'"Ngày 100%: "&{tr.s["perfect"]}&" ngày {t.emoji}"',
+             font_size=9.2, bold=True, align="center", text_wrap=True, bg_color=t.card, font_color=t.ink)
+    cv.box(r, C_NAME, r + 4, C_NAME, t.line)
+
+    # Center Header + Live Quote Strip
+    cv.merge(r, C_D0, r, C_D31, hdr_mid, bold=True, font_size=9.0, align="center",
+             bg_color=t.primary, font_color=t.on_primary)
+    cv.merge(r + 1, C_D0, r + 1, C_D31, note_txt, bold=True, italic=True, font_size=9.6, align="center",
+             bg_color=t.soft, font_color=(t.primary_dark if is_dark else t.ink))
+    cv.box(r, C_D0, r + 1, C_D31, t.line)
+
+    # 5 Weekly Progress Cards (TUẦN 1..5)
+    rb = tr.calc_row_base
+    for w in range(5):
+        days = week_days(w)
+        c1, c2 = day_col(days[0]), day_col(days[-1])
+        hc = CALC_WK_COL0 + w
+        pct_ref = f"{tr.calc_q}!{acell(rb + 2, hc)}"
+        done_ref = f"{tr.calc_q}!{acell(rb + 0, hc)}"
+        tot_ref = f"{tr.calc_q}!{acell(rb + 1, hc)}"
+        cv.merge(r + 2, c1, r + 2, c2, f"TUẦN {w + 1}  ({days[0]}–{days[-1]})", bold=True, font_size=8.5,
+                 align="center", bg_color=t.week_head[w], font_color=t.week_on[w])
+        cv.merge(r + 3, c1, r + 3, c2, f"={pct_ref}", bold=True, font_size=12, align="center",
+                 num_format="0%", bg_color=t.card, font_color=t.ink)
+        cv.merge(r + 4, c1, r + 4, c2,
+                 f'=IF({pct_ref}>=0.85,"{wk_hi}",IF({pct_ref}>=0.55,"{wk_mid}","{wk_lo}"))&" ("&{done_ref}&"/"&{tot_ref}&")"',
+                 font_size=8.0, bold=True, align="center", bg_color=t.week_tint[w], font_color=t.ink)
+        cv.box(r + 2, c1, r + 4, c2, t.line)
+
+    # Right Side Stats Card (100% Theme-Specific & Dark-Mode Safe!)
+    C_RE = tr.c_right_end
+    cv.merge(r, C_R0, r, C_RE, f"{t.emoji}  ĐIỂM NHẤN GRAND FINALE v5.0", bold=True, font_size=8.6, align="center",
+             bg_color=("#1D4ED8" if is_dark else t.primary), font_color="#FFFFFF")
+    cv.merge(r + 1, C_R0, r + 1, C_R0 + 2, grown_txt, font_size=8.6, bold=True, align="left",
+             indent=1, bg_color=t.card, font_color=t.primary_dark)
+    cv.merge(r + 1, C_R0 + 3, r + 1, C_RE, f'={tr.s["grown"]}&" / "&{tr.s["dim"]}', bold=True,
+             font_size=10.5, align="center", bg_color=t.card, font_color=t.ink)
+    cv.merge(r + 2, C_R0, r + 2, C_R0 + 2, "Chuỗi kỷ luật cao nhất:", font_size=8.8, align="left",
+             indent=1, bg_color=t.card, font_color=t.muted)
+    cv.merge(r + 2, C_R0 + 3, r + 2, C_RE, f'={tr.s["best"]}&" ngày 🔥"', bold=True, font_size=10,
+             align="center", bg_color=t.card, font_color=t.ink)
+    cv.merge(r + 3, C_R0, r + 3, C_R0 + 2, "Chuỗi hiện tại tốt nhất:", font_size=8.8, align="left",
+             indent=1, bg_color=t.card, font_color=t.muted)
+    cv.merge(r + 3, C_R0 + 3, r + 3, C_RE, f'={tr.s["bestcur"]}&" ngày"', bold=True, font_size=10,
+             align="center", bg_color=t.card, font_color=t.ink)
+    cv.merge(r + 4, C_R0, r + 4, C_RE,
+             f'=IF({ov}>=0.8,"🏆 Xuất sắc ("&TEXT({ov},"0%")&")!",IF({ov}>=0.5,"✨ Đang tiến tốt ("&TEXT({ov},"0%")&")","🌱 Cố lên cùng {t.emoji}!"))',
+             italic=True, bold=True, font_size=8.4, align="center", bg_color=t.soft, font_color=t.primary_dark)
+    cv.box(r, C_R0, r + 4, C_RE, t.line)
+
+
+# --------------------------------------------------------------------------- #
 #  Template 3 (Rainbow Executive): 5 Weekly Donut Charts + Weekly Habits + Notes
 # --------------------------------------------------------------------------- #
 def add_rainbow_bottom_blocks(wb, cv: Canvas, tr: TrackerRefs):

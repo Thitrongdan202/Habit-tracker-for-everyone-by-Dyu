@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================================
-#  Habit & Vocabulary Tracker Collection v4.3 (101 Themes) — Interactive Downloader (macOS/Linux)
+#  Habit & Vocabulary Tracker Collection v5.0 (110 Themes) — Interactive Downloader (macOS/Linux)
 #  Run in 1 line:
 #    curl -fsSL https://raw.githubusercontent.com/Thitrongdan202/Habit-tracker-for-everyone-by-Dyu/main/install.sh | bash
 # ============================================================================
@@ -118,6 +118,15 @@ STEMS=(
   "99_Momonga_MultiLang_Media_Vocab"
   "100_Chiikawa_Exam_Sprint_MistakeBank"
   "101_Shota_Sassy_Meme_Cat"
+  "102_Chiikawa_Cloud_Dreamland"
+  "103_Hachiware_Starry_Midnight"
+  "104_Usagi_Yaha_PopArt_Arcade"
+  "105_Momonga_Velvet_Berry_Y2K"
+  "106_Kurimanju_Golden_Sunset"
+  "107_Rakko_Royal_Chronicle"
+  "108_Shisa_Okinawa_Beach"
+  "109_Kani_Vintage_Manga_Studio"
+  "110_Chiikawa_AllStars_Grand_Finale"
 )
 
 TITLES=(
@@ -223,6 +232,15 @@ TITLES=(
   "[Vocab] Momonga Lavender — Đa Ngôn Ngữ Phim/Nhạc/Sách"
   "[Vocab] Shisa Matcha — Đếm Ngược Thi & Từ Hay Quên"
   "[BONUS #101] Shota Mèo Cợt Nhả (Deadpan → Pure Chaos!)"
+  "[v5.0 FINALE] Chiikawa Cloud Dreamland (Pastel + Bubble Cloud FX)"
+  "[v5.0 FINALE] Hachiware Starry Midnight (DARK MODE + Meteor Shower FX)"
+  "[v5.0 FINALE] Usagi Yaha Pop-Art Arcade (Comic + Gravity Bounce FX)"
+  "[v5.0 FINALE] Momonga Velvet Berry Y2K (Glossy + Spiral Vortex FX)"
+  "[v5.0 FINALE] Kurimanju Golden Sunset (Retro Autumn + Lanterns FX)"
+  "[v5.0 FINALE] Rakko Royal Chronicle (Knight + Gold Blade Slash FX)"
+  "[v5.0 FINALE] Shisa Okinawa Beach (Tropical Aqua + Ocean Wave FX)"
+  "[v5.0 FINALE] Kani Vintage Manga Studio (B&W Manga + Speedlines FX)"
+  "[v5.0 BOSS #110] Chiikawa All-Stars Finale (Fireworks + 6-Frame Dance!)"
 )
 
 resolve_out_dir() {
@@ -289,14 +307,14 @@ OUT_DIR="$(resolve_out_dir)"
 mkdir -p "$OUT_DIR"
 
 printf "\n%s========================================================================%s\n" "$C_MAGENTA" "$C_RESET"
-printf "%s   HABIT & VOCAB TRACKER COLLECTION v4.3 — BY DYU (101 THEMES × 4)%s\n" "$C_YELLOW" "$C_RESET"
-printf "%s   Holiday Finale FX • Chiikawa Vocab Quiz • Turbo Native Sprites%s\n" "$C_CYAN" "$C_RESET"
+printf "%s   HABIT & VOCAB TRACKER COLLECTION v5.0 — BY DYU (110 THEMES × 4)%s\n" "$C_YELLOW" "$C_RESET"
+printf "%s   Chiikawa Grand Finale (#102–#110) • 9 Unique VBA Engines • 4K Banners%s\n" "$C_CYAN" "$C_RESET"
 printf "%s========================================================================%s\n" "$C_MAGENTA" "$C_RESET"
 printf "  %sThư mục lưu file:%s %s\n\n" "$C_GREEN" "$C_RESET" "$OUT_DIR"
 
 printf "  %sBƯỚC 1 — CHỌN PHIÊN BẢN PHÙ HỢP (THEO THỨ TỰ ƯU TIÊN):%s\n" "$C_BOLD" "$C_RESET"
 printf "  %s----------------------------------------------------------------------%s\n" "$C_DIM" "$C_RESET"
-printf "  %s[1] Pro Interactive (.xlsm)  [⭐ KHUYÊN DÙNG SỐ 1 — EXCEL 365 TURBO v4.3]%s\n" "$C_GREEN" "$C_RESET"
+printf "  %s[1] Pro Interactive (.xlsm)  [⭐ KHUYÊN DÙNG SỐ 1 — EXCEL 365 TURBO v5.0]%s\n" "$C_GREEN" "$C_RESET"
 printf "      %s-> Siêu tốc ~25–54ms + Full FX Nảy/Pháo hoa/Toast góc trái dưới + Ctrl+Z Undo%s\n" "$C_DIM" "$C_RESET"
 printf "         %s+ Khóa bảo vệ công thức + Tự lưu Đa Ngày/Tháng/Năm (100%% Offline)!%s\n" "$C_DIM" "$C_RESET"
 printf "  %s[2] Excel Universal Offline (.xlsx)  [Excel 2016/2019/2021/365]%s\n" "$C_CYAN" "$C_RESET"
@@ -327,9 +345,13 @@ case "$ED_CHOICE" in
   *) ED_CHOICE="1" ;;
 esac
 
-printf "\n  %sBƯỚC 2 — CHỌN MẪU (101 CHỦ ĐỀ: SHOTA #101, CHIIKAWA VOCAB, LỄ HỘI, LOTSO, LOOPY, CAPYBARA):%s\n" "$C_BOLD" "$C_RESET"
+printf "\n  %sBƯỚC 2 — CHỌN MẪU (110 CHỦ ĐỀ: CHIIKAWA FINALE #102–#110, SHOTA #101, VOCAB, LỄ HỘI, LOTSO...):%s\n" "$C_BOLD" "$C_RESET"
 printf "  %s----------------------------------------------------------------------%s\n" "$C_DIM" "$C_RESET"
-printf "  %s--- 🐱⚡ [v4.3 BONUS #101] SHOTA MÈO CỢT NHẢ (SASSY MEME CAT) ---%s\n" "$C_RED" "$C_RESET"
+printf "  %s--- 🌟🎆 [v5.0 GRAND FINALE] 9 BỘ CHIIKAWA ĐỘC BẢN (#102–#110: DARK MODE, MANGA, BOSS #110) ---%s\n" "$C_YELLOW" "$C_RESET"
+for i in 102 103 104 105 106 107 108 109 110; do
+  printf "  [%-3d] %-38s — %s\n" "$i" "${STEMS[$i]}" "${TITLES[$i]}"
+done
+printf "  %s--- 🐱⚡ [BONUS #101] SHOTA MÈO CỢT NHẢ (SASSY MEME CAT) ---%s\n" "$C_RED" "$C_RESET"
 printf "  [%-3d] %-38s — %s\n" "101" "${STEMS[101]}" "${TITLES[101]}"
 printf "  %s--- 🎀 [v4.3 MỚI] 5 BỘ CHIIKAWA VOCABULARY TRACKER (#96–#100) ---%s\n" "$C_MAGENTA" "$C_RESET"
 for i in 96 97 98 99 100; do
@@ -372,9 +394,9 @@ for i in 4 6 7 20 24; do
   printf "  [%-2d] %-38s — %s\n" "$i" "${STEMS[$i]}" "${TITLES[$i]}"
 done
 printf "  %s----------------------------------------------------------------------%s\n" "$C_DIM" "$C_RESET"
-printf "  %s[A]%s  Tải TOÀN BỘ 101 mẫu (Download All 101)\n" "$C_GREEN" "$C_RESET"
+printf "  %s[A]%s  Tải TOÀN BỘ 110 mẫu (Download All 110)\n" "$C_GREEN" "$C_RESET"
 printf "  %s[0]%s  Thoát\n\n" "$C_DIM" "$C_RESET"
-printf "  %sGợi ý: Nhập 1 số (vd: 101), nhiều số (vd: 81,96,101), dải (vd: 81-101), hoặc A%s\n" "$C_YELLOW" "$C_RESET"
+printf "  %sGợi ý: Nhập 1 số (vd: 110), nhiều số (vd: 103,109,110), dải (vd: 102-110), hoặc A%s\n" "$C_YELLOW" "$C_RESET"
 
 CHOICE=""
 if [ -n "${HABIT_CHOICE:-}" ]; then
@@ -401,12 +423,12 @@ for tok in $CLEAN; do
       if [[ "$a" =~ ^[0-9]+$ ]] && [[ "$b" =~ ^[0-9]+$ ]]; then
         [ "$a" -gt "$b" ] && { t="$a"; a="$b"; b="$t"; }
         for ((n=a; n<=b; n++)); do
-          [ "$n" -ge 1 ] && [ "$n" -le 101 ] && SEL_IDS+=("$n")
+          [ "$n" -ge 1 ] && [ "$n" -le 110 ] && SEL_IDS+=("$n")
         done
       fi
       ;;
     *)
-      if [[ "$up" =~ ^[0-9]+$ ]] && [ "$up" -ge 1 ] && [ "$up" -le 101 ]; then
+      if [[ "$up" =~ ^[0-9]+$ ]] && [ "$up" -ge 1 ] && [ "$up" -le 110 ]; then
         SEL_IDS+=("$up")
       fi
       ;;
@@ -415,7 +437,7 @@ done
 
 if [ "$DO_ALL" -eq 1 ]; then
   SEL_IDS=()
-  for ((n=1; n<=101; n++)); do SEL_IDS+=("$n"); done
+  for ((n=1; n<=110; n++)); do SEL_IDS+=("$n"); done
 fi
 
 UNIQUE_IDS=()
@@ -465,10 +487,10 @@ elif [ "$ED_CHOICE" = "3" ]; then
     QUEUE_DST+=("${SUB_DIR}/${fn}")
     QUEUE_CHK+=("1")
   done
-  QUEUE_REL+=("scripts/google_sheets_1click_setup.gs" "docs/GOOGLE_SHEETS_GUIDE.md")
-  QUEUE_DST+=("${SUB_DIR}/google_sheets_1click_setup.gs" "${SUB_DIR}/GOOGLE_SHEETS_GUIDE.md")
-  QUEUE_CHK+=("0" "0")
-  HINT="Tải file lên Google Sheets -> dán google_sheets_1click_setup.gs vào Apps Script -> Run setupHabitTracker()!"
+  QUEUE_REL+=("scripts/google_sheets_1click_setup.gs" "scripts/inject_chiikawa_floating_gifs.gs" "docs/GOOGLE_SHEETS_GUIDE.md")
+  QUEUE_DST+=("${SUB_DIR}/google_sheets_1click_setup.gs" "${SUB_DIR}/inject_chiikawa_floating_gifs.gs" "${SUB_DIR}/GOOGLE_SHEETS_GUIDE.md")
+  QUEUE_CHK+=("0" "0" "0")
+  HINT="Tải file lên Google Sheets -> dán google_sheets_1click_setup.gs (và inject_chiikawa_floating_gifs.gs cho #102-#110)!"
 else
   SUB_DIR="${OUT_DIR}/mobile_portrait_sheets"
   for id in "${UNIQUE_IDS[@]}"; do
@@ -477,9 +499,9 @@ else
     QUEUE_DST+=("${SUB_DIR}/${fn}")
     QUEUE_CHK+=("1")
   done
-  QUEUE_REL+=("scripts/google_sheets_1click_setup.gs" "docs/GOOGLE_SHEETS_GUIDE.md")
-  QUEUE_DST+=("${SUB_DIR}/google_sheets_1click_setup.gs" "${SUB_DIR}/GOOGLE_SHEETS_GUIDE.md")
-  QUEUE_CHK+=("0" "0")
+  QUEUE_REL+=("scripts/google_sheets_1click_setup.gs" "scripts/inject_chiikawa_floating_gifs.gs" "docs/GOOGLE_SHEETS_GUIDE.md")
+  QUEUE_DST+=("${SUB_DIR}/google_sheets_1click_setup.gs" "${SUB_DIR}/inject_chiikawa_floating_gifs.gs" "${SUB_DIR}/GOOGLE_SHEETS_GUIDE.md")
+  QUEUE_CHK+=("0" "0" "0")
   HINT="Tải *_Mobile.xlsx lên Google Drive -> mở bằng App Google Sheets trên điện thoại & dán .gs 1 lần!"
 fi
 

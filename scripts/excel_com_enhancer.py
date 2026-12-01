@@ -317,6 +317,108 @@ def add_holiday_decor_overlays(wb, meta: dict) -> int:
     return cnt
 
 
+CHII_V50_SLUGS = {
+    "chii_cloud_dreamland", "hachi_starry_midnight", "usagi_yaha_popart",
+    "momo_velvet_y2k", "kuri_golden_sunset", "rakko_royal_chronicle",
+    "shisa_okinawa_beach", "kani_vintage_manga", "chii_allstars_finale",
+}
+
+
+def add_chiikawa_v50_visuals(wb, meta: dict):
+    """Mount Chiikawa Grand Finale v5.0 (#102-#110) HD Visuals:
+    1. Seamless 600x600 Sheet Background Tile (`SetBackgroundPicture`) on all 5 visible sheets.
+    2. Crisp 1800x360 HD Banner Wallpaper inside `📖 Hướng Dẫn!B5:G5` (exact 5:1, 0% stretch!).
+    3. For #110 Pro `.xlsm`: pre-mount 6 `SPR_DANCE_0..5` frames on Monthly Hero for VBA Multi-Frame Dance!
+    4. For Pro `.xlsm` (#102-#110): add `BTN_ANNUAL_FX` pill button on `🏆 Tổng Kết & Thành Tựu Năm`!"""
+    slug = meta.get("slug", "")
+    if slug not in CHII_V50_SLUGS:
+        return
+    is_pro = (meta.get("edition") == "pro_xlsm")
+    asset_dir = ASSETS_DIR / slug
+    tile_p = (asset_dir / "bg_tile.png").resolve()
+    ban_p = (asset_dir / "banner_hd.png").resolve()
+    hidden = {ASSETS_SHEET, CALC_SHEET, DATABASE_SHEET, HISTORY_SHEET}
+
+    # 1. Seamless 600x600 sheet background tile on all 5 visible tabs
+    bg_cnt = 0
+    if tile_p.exists():
+        for ws in wb.Worksheets:
+            if ws.Name not in hidden:
+                try:
+                    ws.SetBackgroundPicture(str(tile_p))
+                    bg_cnt += 1
+                except Exception:
+                    pass
+
+    # 2. Crisp 1800x360 HD Banner inside Guide!B5:G5 (strict 5:1 ratio, 0% stretch!)
+    ws_g = wb.Worksheets(GUIDE_SHEET)
+    if ban_p.exists():
+        box = ws_g.Range("B5:G5")
+        pad = 3.0
+        max_w = max(20.0, box.Width - 2.0 * pad)
+        max_h = max(20.0, box.Height - 2.0 * pad)
+        if max_w / max_h >= 5.0:
+            ph = max_h
+            pw = ph * 5.0
+        else:
+            pw = max_w
+            ph = pw / 5.0
+        pl = box.Left + (box.Width - pw) / 2.0
+        pt = box.Top + (box.Height - ph) / 2.0
+        shp = ws_g.Shapes.AddPicture(
+            Filename=str(ban_p), LinkToFile=False, SaveWithDocument=True,
+            Left=pl, Top=pt, Width=pw, Height=ph,
+        )
+        shp.Name = "BANNER_HD_GUIDE"
+        shp.Placement = 1
+        shp.LockAspectRatio = -1
+        shp.Line.Visible = False
+
+    # 3. For #110 Pro: pre-mount 6 GIF dance frames (`SPR_DANCE_0..5`) on Monthly Hero (`SPR_MHERO_S5`)!
+    dance_cnt = 0
+    if is_pro and slug == "chii_allstars_finale":
+        d_dir = asset_dir / "dance_frames"
+        ws_tr = wb.Worksheets(meta["tracker_sheet"])
+        hero_ref = None
+        try:
+            hero_ref = ws_tr.Shapes("SPR_MHERO_S5")
+        except Exception:
+            pass
+        if hero_ref is not None and d_dir.exists():
+            hl, ht, hw, hh = hero_ref.Left, hero_ref.Top, hero_ref.Width, hero_ref.Height
+            for di in range(6):
+                dp = (d_dir / f"dance_{di}.png").resolve()
+                if dp.exists():
+                    ds = ws_tr.Shapes.AddPicture(
+                        Filename=str(dp), LinkToFile=False, SaveWithDocument=True,
+                        Left=hl, Top=ht, Width=hw, Height=hh,
+                    )
+                    ds.Name = f"SPR_DANCE_{di}"
+                    ds.Placement = 1
+                    ds.LockAspectRatio = -1
+                    ds.Line.Visible = False
+                    ds.Visible = 0
+                    dance_cnt += 1
+
+    # 4. For Pro (#102-#110): add sleek Achievement FX button on Annual Achievements banner (`Q2:S2`)!
+    if is_pro:
+        ws_ann = wb.Worksheets(ANNUAL_SHEET)
+        bgr_pri = _hex_to_bgr(meta.get("theme_primary", "#7C3AED"))
+        bgr_dk = _hex_to_bgr(meta.get("theme_primary_dark", "#4C1D95"))
+        bgr_onp = _hex_to_bgr(meta.get("theme_on_primary", "#FFFFFF"))
+        top_r = ws_ann.Range("Q2:S2")
+        bw = min(136.0, max(106.0, top_r.Width - 4.0))
+        bh = min(22.0, max(17.0, top_r.Height - 6.0))
+        bl = top_r.Left + top_r.Width - bw - 4.0
+        bt = top_r.Top + (top_r.Height - bh) / 2.0
+        _add_pill_button(
+            ws_ann, "BTN_ANNUAL_FX", "✨ Hiệu Ứng Thành Tựu",
+            bl, bt, bw, bh, bgr_pri, bgr_dk, bgr_onp, "BtnAnnualMilestoneFX", font_size=7.8,
+        )
+
+    print(f"      [CHIIKAWA v5.0] BG tiles={bg_cnt}, Banner HD=1, DanceFrames={dance_cnt}", flush=True)
+
+
 def _map_anim_to_stack_info(anim_name: str) -> tuple[str, str, bool]:
     """Map legacy `Anim_*` manifest names to v3.6 Pure-ASCII Sprite Stack prefix & `_Calc` stage cell."""
     if anim_name.startswith("Anim_Day"):
@@ -749,6 +851,7 @@ def enhance_one(xl, meta: dict, capture_previews: bool = True):
         ws_a.Visible = -1
         ws_a.Activate()
         xl.ActiveWindow.DisplayGridlines = False
+        tmp_off_imgs: list[Path] = []
         for idx in range(n_stages):
             cell_obj = ws_a.Cells(2 + idx, 2)
             pad = 2.5
@@ -756,6 +859,17 @@ def enhance_one(xl, meta: dict, capture_previews: bool = True):
             left = cell_obj.Left + (cell_obj.Width - side) / 2.0
             top = cell_obj.Top + (cell_obj.Height - side) / 2.0
             img_path = (ASSETS_DIR / slug / f"stage_{idx}.png").resolve()
+            # For legacy Offline Linked Pictures ONLY, cap _Assets source sprite to 360x360 (245% Retina for 110pt cell)
+            # so Excel Camera/Linked Pictures stay crisp AND lag-free without modifying 800x800 assets on disk!
+            if edition != "pro_xlsm":
+                with Image.open(img_path) as _im:
+                    if max(_im.size) > 360:
+                        _im_s = _im.convert("RGBA").resize((360, 360), Image.Resampling.LANCZOS)
+                        _tmp_p = base_path.parent / f"_off360_{slug}_s{idx}.png"
+                        _tmp_p.parent.mkdir(parents=True, exist_ok=True)
+                        _im_s.save(_tmp_p, optimize=True)
+                        img_path = _tmp_p.resolve()
+                        tmp_off_imgs.append(_tmp_p)
             shp = ws_a.Shapes.AddPicture(
                 Filename=str(img_path), LinkToFile=False, SaveWithDocument=True,
                 Left=left, Top=top, Width=side, Height=side
@@ -874,8 +988,9 @@ def enhance_one(xl, meta: dict, capture_previews: bool = True):
         xl.Calculation = -4105  # xlCalculationAutomatic
         xl.CalculateFullRebuild()
 
-        # 6b. Mount Exclusive Holiday Corner Decorations AFTER CalculateFullRebuild (fast 0-lag on Offline Linked Pictures!)
+        # 6b. Mount Exclusive Holiday Corner Decorations & Chiikawa v5.0 HD Visuals (Banner + Seamless BG Tile + #110 Dance Frames!)
         add_holiday_decor_overlays(wb, meta)
+        add_chiikawa_v50_visuals(wb, meta)
         if edition == "pro_xlsm":
             if stack_slots:
                 sync_initial_pro_sprite_visibility(wb, stack_slots, n_stages=n_stages)

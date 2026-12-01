@@ -580,7 +580,7 @@ def build_mobile_workbook(tdef, out_path: Path) -> dict:
     ws_wk.conditional_format(rng(16, 2, 16, 8), {
         "type": "3_color_scale", "min_type": "num", "min_value": 0,
         "mid_type": "num", "mid_value": 0.5, "max_type": "num", "max_value": 1,
-        "min_color": "#FFFFFF", "mid_color": t.week_tint[0], "max_color": t.bar,
+        "min_color": t.card, "mid_color": t.week_tint[0], "max_color": t.bar,
     })
 
     # ---- CARD 5: Per-Habit Weekly Progress Bars (Stacked BELOW inside B:I!) ----
@@ -949,7 +949,7 @@ def build_mobile_workbook(tdef, out_path: Path) -> dict:
         cv2.merge(rr, 5, rr, 6, b_f, bold=True, font_size=10, num_format="0%", align="center",
                   bg_color=bg_row, font_color=t.ink)
         cv2.merge(rr, 7, rr, 8, f'=IF($F{rr + 1}>=1,"🏆 ĐÃ MỞ","🔒 Chưa mở")',
-                  bold=True, font_size=10, align="center", bg_color="#F3F4F6", font_color="#8A929A")
+                  bold=True, font_size=10, align="center", bg_color=t.soft, font_color=t.muted)
     cv2.grid(r_a0 + 1, 1, r_al, 8, t.line)
     cv2.box(r_a0, 1, r_al, 8, t.line)
     ws_go.conditional_format(rng(r_af, 5, r_al, 6), {

@@ -1,6 +1,6 @@
-# 🍓🎀 Habit & Vocabulary Tracker Collection for Everyone — by Dyu (v4.3 — 101 Themes × 4 Editions)
+# 🍓🎀 Habit & Vocabulary Tracker Collection for Everyone — by Dyu (v5.0 — 110 Themes × 4 Editions)
 
-![Version 4.3 - 101 Themes](https://img.shields.io/badge/v4.3_Milestone-101_Themes_(404_Files)-E56B8C?style=for-the-badge)
+![Version 5.0 - 110 Themes](https://img.shields.io/badge/v5.0_Grand_Finale-110_Themes_(440_Files)-E56B8C?style=for-the-badge)
 ![Pro #1 Recommended](https://img.shields.io/badge/⭐_KHUYÊN_DÙNG_%231-Pro_.XLSM_(Excel_365)-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white)
 ![Zero Macro Offline](https://img.shields.io/badge/%232_Offline_No--Macro-.XLSX_(Excel_2016--365)-4E9F76?style=for-the-badge)
 ![Google Sheets Beta](https://img.shields.io/badge/%233_Google_Sheets-Beta_(Đang_thử_nghiệm)-F59E0B?style=for-the-badge&logo=googlesheets&logoColor=white)
@@ -9,11 +9,11 @@
 <table width="100%">
   <tr>
     <td width="74%" valign="middle">
-      <p><b>🎉 CHỐT MỐC 101 TEMPLATE MIỄN PHÍ MÃI MÃI CHO CỘNG ĐỒNG (404 tệp đủ 4 phiên bản)!</b> — Bộ Digital Planner &amp; Vocabulary Tracker với <b>621 ảnh hoạt ảnh</b> tiến hóa <code>0% → 100%</code>: <b>Mẫu Thưởng #101 Shota Mèo Cợt Nhả</b>, <b>5 bộ Chiikawa Vocabulary Tracker (#96–#100)</b>, <b>15 chủ đề Lễ Hội Giáng Sinh &amp; Năm Mới (#81–#95)</b>, <b>10 Gấu Dâu Lotso (#71–#80)</b>, <b>10 Hải Ly Loopy (#61–#70)</b>, <b>13 Capybara Chill (#48–#60)</b>, <b>12 Digimon 7–8 cấp (#36–#47)</b>, Thú cưng Kawaii, Alpaca, Gấu trúc, Shiba/Akita &amp; Hoa lá!</p>
-      <p><b>🐱⚡ MỚI v4.3 — 101 Templates Edition:</b> Bổ sung mẫu thưởng viral <b>#101 Shota Mèo Cợt Nhả</b> (6 biểu cảm từ <i>Deadpan 0%</i> đến <i>Pure Chaos 100%</i> + hiệu ứng <b>VBA Flash Sao Vàng</b> &amp; khối <b>Xem Nhanh Tháng Này</b> cà khịa siêu duyên), trọn bộ <b>15 chủ đề Lễ Hội (#81–#95)</b> vẽ AI + <b>Holiday VBA Finale</b>, và <b>5 bộ Chiikawa Vocabulary Tracker (#96–#100)</b> tích hợp <b>VBA Dò Bài Flashcard Pop-up</b>!</p>
-      <p><b>Nền tảng v4.2 → v4.3:</b> Hệ thống <b>Typography 3 tầng</b> (chỉ dùng Whitelist font dễ đọc, tự động PIL Auto-Fit <code>≤ 88%</code> chống tràn chữ, chuẩn Unicode tiếng Việt 0 vỡ dấu) và đồng bộ bản quyền <code>© 2026 Dyu (Thân Trọng Duy)</code>.</p>
-      <p>Dùng mượt <b>100% Offline trên Microsoft Excel (Windows & Mac)</b> — bản Pro siêu mượt (<code>&lt;150ms</code>, hiệu ứng lễ hội &amp; dò bài Flashcard, tự lưu nhiều Tháng/Ngày/Năm, <code>Ctrl+Z</code> Undo), bản Offline không Macro cho mọi đời Excel 2016–365, kèm bản Google Sheets &amp; Mobile Portrait.</p>
-      <p>🌟 Nếu bộ 100 template giúp bạn duy trì thói quen &amp; học từ vựng vui hơn mỗi ngày, hãy bấm tặng repo một nút <b>⭐ Star</b> ở góc trên bên phải để tiếp thêm động lực cho Dyu nhé!</p>
+      <p><b>🌟🎆 CHỐT MỐC 110 TEMPLATE MIỄN PHÍ MÃI MÃI CHO CỘNG ĐỒNG (440 tệp đủ 4 phiên bản)!</b> — Bộ Digital Planner &amp; Vocabulary Tracker với <b>675 ảnh hoạt ảnh HD</b> tiến hóa <code>0% → 100%</code>: <b>9 Bộ Chốt Hạ Huyền Thoại Chiikawa Grand Finale (#102–#110)</b>, <b>Mẫu Thưởng #101 Shota Mèo Cợt Nhả</b>, <b>5 bộ Chiikawa Vocabulary Tracker (#96–#100)</b>, <b>15 chủ đề Lễ Hội Giáng Sinh &amp; Năm Mới (#81–#95)</b>, <b>10 Gấu Dâu Lotso (#71–#80)</b>, <b>10 Hải Ly Loopy (#61–#70)</b>, <b>13 Capybara Chill (#48–#60)</b>, <b>12 Digimon 7–8 cấp (#36–#47)</b>, Thú cưng Kawaii, Alpaca, Gấu trúc, Shiba/Akita &amp; Hoa lá!</p>
+      <p><b>🏆 MỚI v5.0 — Chiikawa Grand Finale Edition (110 Templates):</b> Bổ sung <b>9 siêu phẩm Chiikawa &amp; Friends (#102–#110)</b> sắc nét tuyệt đối (<b>54 sprites <code>800×800</code></b> từ ảnh gốc 1K–5K, <b>9 Banner Wallpaper 4K <code>1800×360</code></b>, <b>9 hình nền gạch liền mạch</b>, <b>9 GIF động thật</b> &amp; <b>9 động cơ hiệu ứng VBA hoàn toàn độc lập</b> — gồm cả <b>#103 Dark Mode Mưa Sao Băng</b>, <b>#109 Truyện Tranh Đen Trắng Manga</b> và <b>#110 Boss Đại Lễ Hội Nhảy 6 Khung Hình + Pháo Hoa 3 Đợt</b>) kèm script chèn GIF động nổi cho Google Sheets!</p>
+      <p><b>Nền tảng v4.2 → v5.0:</b> Hệ thống <b>Typography 3 tầng</b> (chỉ dùng Whitelist font dễ đọc, tự động PIL Auto-Fit <code>≤ 88%</code> chống tràn chữ, chuẩn Unicode tiếng Việt 0 vỡ dấu) và đồng bộ bản quyền <code>© 2026 Dyu (Thân Trọng Duy)</code>.</p>
+      <p>Dùng mượt <b>100% Offline trên Microsoft Excel (Windows & Mac)</b> — bản Pro siêu mượt (<code>&lt;150ms</code>, hiệu ứng độc quyền từng theme, tự lưu nhiều Tháng/Ngày/Năm, <code>Ctrl+Z</code> Undo), bản Offline không Macro cho mọi đời Excel 2016–365, kèm bản Google Sheets &amp; Mobile Portrait.</p>
+      <p>🌟 Nếu bộ 110 template giúp bạn duy trì thói quen &amp; học tập vui hơn mỗi ngày, hãy bấm tặng repo một nút <b>⭐ Star</b> ở góc trên bên phải để tiếp thêm động lực cho Dyu nhé!</p>
     </td>
     <td width="26%" align="center" valign="middle">
       <img src="assets/donate_qr.png" width="165" alt="VietQR - Than Trong Duy" />
@@ -70,8 +70,8 @@ Không cần biết kỹ thuật — chỉ cần xem máy tính của bạn đan
 
 > **Người dùng KHÔNG cần cài Python, KHÔNG cần đăng nhập GitHub!** Bạn chọn 1 trong 2 cách dưới đây:
 
-### Cách 1 (Khuyên dùng — Tải tự động 1 dòng lệnh, chọn theo số `1–101` hoặc tải hết)
-Trình tải tương tác (`v4.3`) sẽ hỏi bạn muốn bản nào (`[1]`–`[4]`) và mẫu số mấy (`101`, `96-100`, `81-95`, `61-80`, hoặc `A` tải toàn bộ 101 mẫu), rồi tự tải sạch đẹp vào thư mục `template/` trên máy bạn:
+### Cách 1 (Khuyên dùng — Tải tự động 1 dòng lệnh, chọn theo số `1–110` hoặc tải hết)
+Trình tải tương tác (`v5.0`) sẽ hỏi bạn muốn bản nào (`[1]`–`[4]`) và mẫu số mấy (`110`, `102-110`, `96-100`, `81-95`, hoặc `A` tải toàn bộ 110 mẫu), rồi tự tải sạch đẹp vào thư mục `template/` trên máy bạn:
 
 - **🪟 Windows:** Nhấn phím **Windows** → gõ **`PowerShell`** → mở *Windows PowerShell* → dán dòng lệnh dưới đây → nhấn **Enter**:
 ```powershell
@@ -84,9 +84,80 @@ curl -fsSL https://raw.githubusercontent.com/Thitrongdan202/Habit-tracker-for-ev
 
 ### Cách 2 (Tải thủ công trực tiếp trên web GitHub — Không cần gõ lệnh!)
 Nếu bạn không quen mở PowerShell/Terminal, tải trực tiếp ngay trên trình duyệt chỉ với **3 bước**:
-1. Kéo xuống **[Bảng Tải Trực Tiếp 101 Mẫu Template](#-bảng-tải-trực-tiếp-toàn-bộ-101-mẫu-template-đủ-4-phiên-bản--404-tệp)** bên dưới và **bấm vào link phiên bản bạn muốn** (vd: `_Pro.xlsm` cho Excel 365 hoặc `.xlsx` cho Excel 2016–2021).
+1. Kéo xuống **[Bảng Tải Trực Tiếp 110 Mẫu Template](#-bảng-tải-trực-tiếp-toàn-bộ-110-mẫu-template-đủ-4-phiên-bản--440-tệp)** bên dưới và **bấm vào link phiên bản bạn muốn** (vd: `_Pro.xlsm` cho Excel 365 hoặc `.xlsx` cho Excel 2016–2021).
 2. Ở trang file vừa mở ra, bấm nút **Download raw file** *(biểu tượng **mũi tên tải xuống `⬇`** ở góc trên bên phải khung xem file)*.
 3. Mở file vừa tải về bằng Microsoft Excel *(nếu là bản Pro `.xlsm`, nhớ làm theo **2 bước Unblock + Enable Content** ở mục trên)* và bắt đầu tick ngay!
+
+---
+
+## 🌟🎆 MỚI v5.0 — Bộ Sưu Tập Chốt Hạ Huyền Thoại: Chiikawa Grand Finale Edition (`#102`–`#110`)
+
+> 💛 *Siêu phẩm chốt mốc **110 Template** — 9 thiết kế khác biệt hoàn toàn về bảng màu, trường phái mỹ thuật, hình nền 4K & 9 động cơ hiệu ứng VBA độc lập (từ Pastel Mây Hồng, **Dark Mode Đêm Đầy Sao #103**, Pop-Art Comic, Y2K Nhung Tím, Truyện Tranh Manga Đen Trắng #109 cho tới **Boss Cuối #110 Đại Lễ Hội Nhảy 6 Khung Hình + Pháo Hoa 3 Đợt**)!*
+
+- **✨ Độ nét HD tuyệt đối (100% nguồn gốc sắc nét):** **54 sprites `800×800`** (từ ảnh gốc `1080px–5000px`), **9 Banner 4K `1800×360`** gắn trên tab Hướng Dẫn, **9 hình nền gạch liền mạch `600×600`** phủ nhẹ toàn bộ 5 tab (`SetBackgroundPicture`) và **9 GIF động thật** (`7–25` khung hình)!
+- **⚡ 9 Động Cơ Hiệu Ứng VBA Hoàn Toàn Độc Lập (`Pro .xlsm`):** Không lặp code giữa các mẫu — tự động kích hoạt khi đạt **100% trong ngày** hoặc **mở khóa Thành Tựu Năm** (kèm nút **`🎉 Thử Hiệu Ứng Thành Tựu`** trên tab Tổng Kết Năm!).
+- **☁️ Chèn GIF Động Nổi Cho Google Sheets (`Desktop & Mobile #102–#110`):** Dán thêm [`scripts/inject_chiikawa_floating_gifs.gs`](scripts/inject_chiikawa_floating_gifs.gs) vào Apps Script rồi chạy `injectChiikawaFloatingGif()` để gắn nhân vật GIF động nhảy múa ở góc không đè ô tick!
+
+<table width="100%">
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <img src="assets/chiikawa_finale_gifs/102_chii_cloud_dreamland.gif" width="165" alt="102 Chiikawa Cloud Dreamland GIF"/><br/>
+      <b>102. ☁️ Chiikawa Cloud Dreamland</b><br/>
+      <sub><i>Soft Pastel • Hồng Phấn &amp; Bông Mây</i><br/><b>VBA:</b> Bong bóng &amp; Mây Trắng bay lên</sub>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <img src="assets/chiikawa_finale_gifs/103_hachi_starry_midnight.gif" width="165" alt="103 Hachiware Starry Midnight GIF"/><br/>
+      <b>103. 🌙 Hachiware Starry Midnight</b><br/>
+      <sub><i><b>DARK MODE Độc Bản</b> • Xanh Đêm &amp; Vàng Sao</i><br/><b>VBA:</b> Mưa Sao Băng 45° &amp; Nốt Nhạc Vàng</sub>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <img src="assets/chiikawa_finale_gifs/104_usagi_yaha_popart.gif" width="165" alt="104 Usagi Yaha Pop-Art Arcade GIF"/><br/>
+      <b>104. ⚡ Usagi Yaha Pop-Art Arcade</b><br/>
+      <sub><i>Pop-Art Comic • Vàng Chanh &amp; Cam Rực</i><br/><b>VBA:</b> Hộp "YAHA!" Nảy Trọng Lực &amp; Tia Sét</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <img src="assets/chiikawa_finale_gifs/105_momo_velvet_y2k.gif" width="165" alt="105 Momonga Velvet Berry Y2K GIF"/><br/>
+      <b>105. 💜 Momonga Velvet Berry Y2K</b><br/>
+      <sub><i>Dreamy Y2K Glossy • Tím Oải Hương &amp; Đỏ Mận</i><br/><b>VBA:</b> Vòng Xoáy Ánh Sao Tím Mở Rộng</sub>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <img src="assets/chiikawa_finale_gifs/106_kuri_golden_sunset.gif" width="165" alt="106 Kurimanju Golden Sunset GIF"/><br/>
+      <b>106. 🌅 Kurimanju Golden Sunset</b><br/>
+      <sub><i>Warm Autumn Retro • Nâu Hạt Dẻ &amp; Hổ Phách</i><br/><b>VBA:</b> Đèn Lồng Đung Đưa &amp; Đốm Lửa Hoàng Hôn</sub>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <img src="assets/chiikawa_finale_gifs/107_rakko_royal_chronicle.gif" width="165" alt="107 Rakko Royal Chronicle GIF"/><br/>
+      <b>107. ⚔️ Rakko Royal Chronicle</b><br/>
+      <sub><i>Vintage Knight • Đỏ Đô &amp; Vàng Kim Hoàng Gia</i><br/><b>VBA:</b> Nhát Kiếm Vàng Chéo &amp; Huy Chương</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <img src="assets/chiikawa_finale_gifs/108_shisa_okinawa_beach.gif" width="165" alt="108 Shisa Okinawa Beach GIF"/><br/>
+      <b>108. 🌊 Shisa Okinawa Beach</b><br/>
+      <sub><i>Tropical Summer • Xanh Ngọc Biển &amp; San Hô</i><br/><b>VBA:</b> Sóng Biển Hình Sin &amp; Hoa Dâm Bụt</sub>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <img src="assets/chiikawa_finale_gifs/109_kani_vintage_manga.gif" width="165" alt="109 Kani Vintage Manga Studio GIF"/><br/>
+      <b>109. 🎀 Kani Vintage Manga Studio</b><br/>
+      <sub><i><b>B&amp;W Manga Độc Bản</b> • Mực Đen &amp; Kẹp Tóc Hồng</i><br/><b>VBA:</b> Đường Tốc Độ Manga, Nơ Hồng &amp; Con Dấu</sub>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <img src="assets/chiikawa_finale_gifs/110_chii_allstars_finale.gif" width="165" alt="110 Chiikawa All-Stars Grand Finale GIF"/><br/>
+      <b>110. 🎆 Chiikawa All-Stars Finale</b><br/>
+      <sub><i><b>BOSS #110</b> • Đèn Sân Khấu &amp; Cầu Vồng</i><br/><b>VBA:</b> 2 Đèn Spotlight + Pháo Hoa 3 Đợt + <b>Nhảy 6 Khung!</b></sub>
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary>🎨 Xem trọn bộ HD Contact Sheet 54 Sprites 800×800 &amp; 9 Banner 4K Chiikawa Grand Finale (#102–#110)</summary>
+
+![Chiikawa Grand Finale v5.0 HD Contact Sheet](previews/assets_contact_sheet_chiikawa_finale_102_110.jpg)
+
+</details>
 
 ---
 
@@ -770,7 +841,7 @@ Tiến hóa nhân vật Digimon chuẩn canon qua **7 giai đoạn** (`0% Digi-E
 
 ---
 
-## 📋 Bảng Tải Trực Tiếp Toàn Bộ 101 Mẫu Template (Đủ 4 Phiên Bản — 404 Tệp)
+## 📋 Bảng Tải Trực Tiếp Toàn Bộ 110 Mẫu Template (Đủ 4 Phiên Bản — 440 Tệp)
 
 > 💡 **Mẹo tải nhanh không cần gõ lệnh:** Bấm vào link bạn chọn bên dưới → bấm biểu tượng **mũi tên tải xuống (`⬇ Download raw file`)** ở góc trên bên phải!
 
@@ -877,6 +948,15 @@ Tiến hóa nhân vật Digimon chuẩn canon qua **7 giai đoạn** (`0% Digi-E
 | **99** | 💜 **Momonga Lavender — Multi-Lang Media Vocab** *(Anh/Trung/Nhật/Hàn qua Phim/Nhạc)* | [`_Pro.xlsm`](templates/pro_macro/99_Momonga_MultiLang_Media_Vocab_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/99_Momonga_MultiLang_Media_Vocab.xlsx) | [Desktop](templates/google_sheets_edition/99_Momonga_MultiLang_Media_Vocab.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/99_Momonga_MultiLang_Media_Vocab_Mobile.xlsx) |
 | **100** | 🍵 **Shisa Matcha Bookshop — Exam Sprint & Mistake Bank** *(Đếm ngược thi & Từ hay quên)* | [`_Pro.xlsm`](templates/pro_macro/100_Chiikawa_Exam_Sprint_MistakeBank_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/100_Chiikawa_Exam_Sprint_MistakeBank.xlsx) | [Desktop](templates/google_sheets_edition/100_Chiikawa_Exam_Sprint_MistakeBank.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/100_Chiikawa_Exam_Sprint_MistakeBank_Mobile.xlsx) |
 | **101** | 🐱⚡ **Shota Mèo Cợt Nhả — Sassy Meme Cat** *(Bonus #101: Deadpan → Pure Chaos 100% + Flash FX)* | [`_Pro.xlsm`](templates/pro_macro/101_Shota_Sassy_Meme_Cat_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/101_Shota_Sassy_Meme_Cat.xlsx) | [Desktop](templates/google_sheets_edition/101_Shota_Sassy_Meme_Cat.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/101_Shota_Sassy_Meme_Cat_Mobile.xlsx) |
+| **102** | ☁️ **Chiikawa Cloud Dreamland** *(v5.0 Finale — Soft Pastel & Bubble Cloud Ascent FX)* | [`_Pro.xlsm`](templates/pro_macro/102_Chiikawa_Cloud_Dreamland_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/102_Chiikawa_Cloud_Dreamland.xlsx) | [Desktop](templates/google_sheets_edition/102_Chiikawa_Cloud_Dreamland.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/102_Chiikawa_Cloud_Dreamland_Mobile.xlsx) |
+| **103** | 🌙 **Hachiware Starry Midnight** *(v5.0 Finale — **DARK MODE** & 45° Meteor Shower FX)* | [`_Pro.xlsm`](templates/pro_macro/103_Hachiware_Starry_Midnight_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/103_Hachiware_Starry_Midnight.xlsx) | [Desktop](templates/google_sheets_edition/103_Hachiware_Starry_Midnight.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/103_Hachiware_Starry_Midnight_Mobile.xlsx) |
+| **104** | ⚡ **Usagi Yaha Pop-Art Arcade** *(v5.0 Finale — Comic Pop-Art & Gravity Bounce FX)* | [`_Pro.xlsm`](templates/pro_macro/104_Usagi_Yaha_PopArt_Arcade_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/104_Usagi_Yaha_PopArt_Arcade.xlsx) | [Desktop](templates/google_sheets_edition/104_Usagi_Yaha_PopArt_Arcade.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/104_Usagi_Yaha_PopArt_Arcade_Mobile.xlsx) |
+| **105** | 💜 **Momonga Velvet Berry Y2K** *(v5.0 Finale — Glossy Y2K & Spiral Vortex FX)* | [`_Pro.xlsm`](templates/pro_macro/105_Momonga_Velvet_Berry_Y2K_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/105_Momonga_Velvet_Berry_Y2K.xlsx) | [Desktop](templates/google_sheets_edition/105_Momonga_Velvet_Berry_Y2K.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/105_Momonga_Velvet_Berry_Y2K_Mobile.xlsx) |
+| **106** | 🌅 **Kurimanju Golden Sunset** *(v5.0 Finale — Retro Autumn & Swaying Lanterns FX)* | [`_Pro.xlsm`](templates/pro_macro/106_Kurimanju_Golden_Sunset_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/106_Kurimanju_Golden_Sunset.xlsx) | [Desktop](templates/google_sheets_edition/106_Kurimanju_Golden_Sunset.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/106_Kurimanju_Golden_Sunset_Mobile.xlsx) |
+| **107** | ⚔️ **Rakko Royal Chronicle** *(v5.0 Finale — Storybook Knight & Gold Blade Slash FX)* | [`_Pro.xlsm`](templates/pro_macro/107_Rakko_Royal_Chronicle_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/107_Rakko_Royal_Chronicle.xlsx) | [Desktop](templates/google_sheets_edition/107_Rakko_Royal_Chronicle.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/107_Rakko_Royal_Chronicle_Mobile.xlsx) |
+| **108** | 🌊 **Shisa Okinawa Beach** *(v5.0 Finale — Tropical Aqua & Ocean Wave Sine FX)* | [`_Pro.xlsm`](templates/pro_macro/108_Shisa_Okinawa_Beach_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/108_Shisa_Okinawa_Beach.xlsx) | [Desktop](templates/google_sheets_edition/108_Shisa_Okinawa_Beach.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/108_Shisa_Okinawa_Beach_Mobile.xlsx) |
+| **109** | 🎀 **Kani Vintage Manga Studio** *(v5.0 Finale — **B&W Manga** + Speedlines & Stamp FX)* | [`_Pro.xlsm`](templates/pro_macro/109_Kani_Vintage_Manga_Studio_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/109_Kani_Vintage_Manga_Studio.xlsx) | [Desktop](templates/google_sheets_edition/109_Kani_Vintage_Manga_Studio.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/109_Kani_Vintage_Manga_Studio_Mobile.xlsx) |
+| **110** | 🎆 **Chiikawa All-Stars Grand Finale** *(v5.0 **BOSS #110** — Spotlights, 3-Wave Fireworks & **6-Frame Dance!**)* | [`_Pro.xlsm`](templates/pro_macro/110_Chiikawa_AllStars_Grand_Finale_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/110_Chiikawa_AllStars_Grand_Finale.xlsx) | [Desktop](templates/google_sheets_edition/110_Chiikawa_AllStars_Grand_Finale.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/110_Chiikawa_AllStars_Grand_Finale_Mobile.xlsx) |
 
 ---
 

@@ -463,6 +463,17 @@ THEME_TYPOGRAPHY: dict[str, TypographySpec] = {
 
     # === BONUS #101: Shota Sassy Meme Cat (Strict Whitelist!) ===
     "shota_sassy_cat":        TypographySpec("Segoe Print",        "Georgia",           "Cambria",           "Segoe UI",          "Cambria",           False, False, "meme"),
+
+    # === GRAND FINALE v5.0 (#102–#110): 9 Unique Chiikawa Worlds (Strict Whitelist, 0 Adjacent Repeats!) ===
+    "chii_cloud_dreamland":   TypographySpec("Lucida Handwriting", "Palatino Linotype", "Palatino Linotype", "Candara",           "Palatino Linotype", True,  True,  "cloud"),
+    "hachi_starry_midnight":  TypographySpec("Georgia",            "Book Antiqua",      "Cambria",           "Segoe UI",          "Cambria",           False, True,  "midnight"),
+    "usagi_yaha_popart":      TypographySpec("Segoe Print",        "Sylfaen",           "Candara",           "Segoe UI",          "Cambria",           False, False, "popart"),
+    "momo_velvet_y2k":        TypographySpec("Gabriola",           "Garamond",          "Constantia",        "Candara",           "Palatino Linotype", True,  True,  "y2k"),
+    "kuri_golden_sunset":     TypographySpec("Monotype Corsiva",   "Georgia",           "Palatino Linotype", "Corbel",            "Constantia",        True,  True,  "sunset"),
+    "rakko_royal_chronicle":  TypographySpec("Book Antiqua",       "Palatino Linotype", "Cambria",           "Palatino Linotype", "Cambria",           True,  False, "royal"),
+    "shisa_okinawa_beach":    TypographySpec("Segoe Script",       "Constantia",        "Candara",           "Segoe UI",          "Constantia",        True,  True,  "beach"),
+    "kani_vintage_manga":     TypographySpec("Cambria",            "Georgia",           "Corbel",            "Segoe UI",          "Cambria",           False, False, "manga"),
+    "chii_allstars_finale":   TypographySpec("Lucida Handwriting", "Palatino Linotype", "Palatino Linotype", "Candara",           "Palatino Linotype", True,  True,  "finale"),
 }
 
 

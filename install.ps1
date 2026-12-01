@@ -1,7 +1,7 @@
-# Habit Tracker & Vocabulary Collection v4.3 Installer (PowerShell 5.1+ / 7+)
+# Habit Tracker & Vocabulary Collection v5.0 Installer (PowerShell 5.1+ / 7+)
 <#
 .SYNOPSIS
-    Habit & Vocabulary Tracker Collection v4.3 (101 Themes) - Interactive Zero-Install Downloader (Windows PowerShell)
+    Habit & Vocabulary Tracker Collection v5.0 (110 Themes) - Interactive Zero-Install Downloader (Windows PowerShell)
 .DESCRIPTION
     Run in 1 line:
         irm https://raw.githubusercontent.com/Thitrongdan202/Habit-tracker-for-everyone-by-Dyu/main/install.ps1 | iex
@@ -122,6 +122,15 @@ $Templates = @(
     @{ Id = 99; Cat = "VOCAB";    Stem = "99_Momonga_MultiLang_Media_Vocab";   Title = "[Vocab] Momonga Lavender - Da Ngon Ngu Phim/Nhac/Sach" }
     @{ Id = 100; Cat = "VOCAB";   Stem = "100_Chiikawa_Exam_Sprint_MistakeBank"; Title = "[Vocab] Shisa Matcha - Dem Nguoc Thi & Tu Hay Quen" }
     @{ Id = 101; Cat = "BONUS";   Stem = "101_Shota_Sassy_Meme_Cat";             Title = "[BONUS #101] Shota Meo Cot Nha (Deadpan -> Pure Chaos!)" }
+    @{ Id = 102; Cat = "CHII_V5"; Stem = "102_Chiikawa_Cloud_Dreamland";         Title = "[v5.0 FINALE] Chiikawa Cloud Dreamland (Pastel + Bubble Cloud FX)" }
+    @{ Id = 103; Cat = "CHII_V5"; Stem = "103_Hachiware_Starry_Midnight";        Title = "[v5.0 FINALE] Hachiware Starry Midnight (DARK MODE + Meteor Shower FX)" }
+    @{ Id = 104; Cat = "CHII_V5"; Stem = "104_Usagi_Yaha_PopArt_Arcade";         Title = "[v5.0 FINALE] Usagi Yaha Pop-Art Arcade (Comic + Gravity Bounce FX)" }
+    @{ Id = 105; Cat = "CHII_V5"; Stem = "105_Momonga_Velvet_Berry_Y2K";         Title = "[v5.0 FINALE] Momonga Velvet Berry Y2K (Glossy + Spiral Vortex FX)" }
+    @{ Id = 106; Cat = "CHII_V5"; Stem = "106_Kurimanju_Golden_Sunset";          Title = "[v5.0 FINALE] Kurimanju Golden Sunset (Retro Autumn + Lanterns FX)" }
+    @{ Id = 107; Cat = "CHII_V5"; Stem = "107_Rakko_Royal_Chronicle";            Title = "[v5.0 FINALE] Rakko Royal Chronicle (Knight + Gold Blade Slash FX)" }
+    @{ Id = 108; Cat = "CHII_V5"; Stem = "108_Shisa_Okinawa_Beach";              Title = "[v5.0 FINALE] Shisa Okinawa Beach (Tropical Aqua + Ocean Wave FX)" }
+    @{ Id = 109; Cat = "CHII_V5"; Stem = "109_Kani_Vintage_Manga_Studio";        Title = "[v5.0 FINALE] Kani Vintage Manga Studio (B&W Manga + Speedlines FX)" }
+    @{ Id = 110; Cat = "CHII_V5"; Stem = "110_Chiikawa_AllStars_Grand_Finale";   Title = "[v5.0 BOSS #110] Chiikawa All-Stars Finale (Fireworks + 6-Frame Dance!)" }
 )
 
 function Resolve-TargetFolder {
@@ -192,16 +201,16 @@ function Parse-TemplateIds([string]$Raw) {
             $a = [int]$Matches[1]; $b = [int]$Matches[2]
             if ($a -gt $b) { $tmp = $a; $a = $b; $b = $tmp }
             for ($n = $a; $n -le $b; $n++) {
-                if ($n -ge 1 -and $n -le 101 -and -not $selectedIds.Contains($n)) { $selectedIds.Add($n) }
+                if ($n -ge 1 -and $n -le 110 -and -not $selectedIds.Contains($n)) { $selectedIds.Add($n) }
             }
         } elseif ($u -match '^\d+$') {
             $n = [int]$u
-            if ($n -ge 1 -and $n -le 101 -and -not $selectedIds.Contains($n)) { $selectedIds.Add($n) }
+            if ($n -ge 1 -and $n -le 110 -and -not $selectedIds.Contains($n)) { $selectedIds.Add($n) }
         }
     }
     if ($all) {
         $selectedIds.Clear()
-        1..101 | ForEach-Object { $selectedIds.Add($_) }
+        1..110 | ForEach-Object { $selectedIds.Add($_) }
     }
     return @{ Ids = @($selectedIds); Quit = $quit }
 }
@@ -211,14 +220,14 @@ New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
 
 Write-Host ""
 Write-Host "========================================================================" -ForegroundColor Magenta
-Write-Host "   HABIT & VOCAB TRACKER COLLECTION v4.3 - BY DYU (101 THEMES x 4)" -ForegroundColor Yellow
-Write-Host "   Holiday Finale FX | Chiikawa Vocab Quiz | Turbo Native Sprites" -ForegroundColor Cyan
+Write-Host "   HABIT & VOCAB TRACKER COLLECTION v5.0 - BY DYU (110 THEMES x 4)" -ForegroundColor Yellow
+Write-Host "   Chiikawa Grand Finale (#102-#110) | 9 Unique VBA Engines | 4K Banners" -ForegroundColor Cyan
 Write-Host "========================================================================" -ForegroundColor Magenta
 Write-Host "  Thu muc luu file: $OutDir" -ForegroundColor Green
 Write-Host ""
 Write-Host "  BUOC 1 - CHON PHIEN BAN PHU HOP (THEO THU TU UU TIEN):" -ForegroundColor White
 Write-Host "  ----------------------------------------------------------------------" -ForegroundColor DarkGray
-Write-Host "  [1] Pro Interactive (.xlsm)  [* KHUYEN DUNG SO 1 - EXCEL 365 TURBO v4.3 *]" -ForegroundColor Green
+Write-Host "  [1] Pro Interactive (.xlsm)  [* KHUYEN DUNG SO 1 - EXCEL 365 TURBO v5.0 *]" -ForegroundColor Green
 Write-Host "      -> Sieu toc ~25-54ms + Full FX Nay/Phao hoa/Toast goc trai duoi + Ctrl+Z Undo" -ForegroundColor DarkGray
 Write-Host "         + Khoa bao ve cong thuc + Tu luu Da Ngay/Thang/Nam (100% Offline)!" -ForegroundColor DarkGray
 Write-Host "  [2] Excel Universal Offline (.xlsx)  [Excel 2016/2019/2021/365]" -ForegroundColor Cyan
@@ -246,10 +255,11 @@ if ($edChoice -eq "M" -or $edChoice -eq "MOBILE") { $edChoice = "4" }
 if ($edChoice -notin @("1", "2", "3", "4")) { $edChoice = "1" }
 
 Write-Host ""
-Write-Host "  BUOC 2 - CHON MAU (101 CHU DE: SHOTA #101, CHIIKAWA VOCAB, LE HOI, LOTSO, LOOPY, CAPYBARA):" -ForegroundColor White
+Write-Host "  BUOC 2 - CHON MAU (110 CHU DE: CHIIKAWA FINALE #102-#110, SHOTA #101, VOCAB, LE HOI, LOTSO...):" -ForegroundColor White
 Write-Host "  ----------------------------------------------------------------------" -ForegroundColor DarkGray
 $CatBlocks = @(
-    @{ Key = "BONUS";    Label = "--- [v4.3 BONUS #101] SHOTA MEO COT NHA (SASSY MEME CAT) ---"; Color = "Red" }
+    @{ Key = "CHII_V5";  Label = "--- [v5.0 GRAND FINALE] 9 BO CHIIKAWA DOC BAN (#102-#110: DARK MODE, MANGA, BOSS #110) ---"; Color = "Yellow" }
+    @{ Key = "BONUS";    Label = "--- [BONUS #101] SHOTA MEO COT NHA (SASSY MEME CAT) ---"; Color = "Red" }
     @{ Key = "VOCAB";    Label = "--- [v4.3 MOI] 5 BO CHIIKAWA VOCABULARY TRACKER (#96-#100) ---"; Color = "Magenta" }
     @{ Key = "HOLIDAY";  Label = "--- [v4.3 MOI] 15 BO LE HOI GIANG SINH & NAM MOI (#81-#95) ---"; Color = "Cyan" }
     @{ Key = "LOTSO";    Label = "--- 10 BO GAU DAU LOTSO PASTEL COLLECTION (#71-#80) ---"; Color = "Magenta" }
@@ -269,10 +279,10 @@ foreach ($blk in $CatBlocks) {
     }
 }
 Write-Host "  ----------------------------------------------------------------------" -ForegroundColor DarkGray
-Write-Host "  [A]   Tai TOAN BO 101 mau (Download All 101)" -ForegroundColor Green
+Write-Host "  [A]   Tai TOAN BO 110 mau (Download All 110)" -ForegroundColor Green
 Write-Host "  [0]   Thoat" -ForegroundColor DarkGray
 Write-Host ""
-Write-Host "  Goi y: Nhap 1 so (vd: 101), nhieu so (vd: 81,96,101), dai (vd: 81-101), hoac A" -ForegroundColor Yellow
+Write-Host "  Goi y: Nhap 1 so (vd: 110), nhieu so (vd: 103,109,110), dai (vd: 102-110), hoac A" -ForegroundColor Yellow
 
 if ($env:HABIT_CHOICE) {
     $choice = $env:HABIT_CHOICE
@@ -312,8 +322,9 @@ if ($edChoice -eq "1") {
         $queue.Add(@{ Rel = "templates/google_sheets_edition/$fn"; Dest = (Join-Path $subDir $fn); CheckZip = $true })
     }
     $queue.Add(@{ Rel = "scripts/google_sheets_1click_setup.gs"; Dest = (Join-Path $subDir "google_sheets_1click_setup.gs"); CheckZip = $false })
+    $queue.Add(@{ Rel = "scripts/inject_chiikawa_floating_gifs.gs"; Dest = (Join-Path $subDir "inject_chiikawa_floating_gifs.gs"); CheckZip = $false })
     $queue.Add(@{ Rel = "docs/GOOGLE_SHEETS_GUIDE.md"; Dest = (Join-Path $subDir "GOOGLE_SHEETS_GUIDE.md"); CheckZip = $false })
-    $hint = "Tai file len Google Sheets -> dan google_sheets_1click_setup.gs vao Apps Script -> Run setupHabitTracker()!"
+    $hint = "Tai file len Google Sheets -> dan google_sheets_1click_setup.gs (va inject_chiikawa_floating_gifs.gs cho #102-#110)!"
 } else {
     $subDir = Join-Path $OutDir "mobile_portrait_sheets"
     foreach ($id in $parsed.Ids) {
@@ -322,6 +333,7 @@ if ($edChoice -eq "1") {
         $queue.Add(@{ Rel = "templates/mobile_portrait_sheets/$fn"; Dest = (Join-Path $subDir $fn); CheckZip = $true })
     }
     $queue.Add(@{ Rel = "scripts/google_sheets_1click_setup.gs"; Dest = (Join-Path $subDir "google_sheets_1click_setup.gs"); CheckZip = $false })
+    $queue.Add(@{ Rel = "scripts/inject_chiikawa_floating_gifs.gs"; Dest = (Join-Path $subDir "inject_chiikawa_floating_gifs.gs"); CheckZip = $false })
     $queue.Add(@{ Rel = "docs/GOOGLE_SHEETS_GUIDE.md"; Dest = (Join-Path $subDir "GOOGLE_SHEETS_GUIDE.md"); CheckZip = $false })
     $hint = "Tai *_Mobile.xlsx len Google Drive -> mo bang App Google Sheets tren dien thoai & dan .gs 1 lan!"
 }

@@ -223,6 +223,42 @@ def init_calc_sheet(wb, active_year: int = 2026, last_loaded_key: str = "2026-10
         hol_sub = "FLASH"
         hol_perf = "🐱 Á đù 100% thật luôn?! Shota sốc nặng — Sĩ tới nóc rồi bạn ơi! ⚡"
         hol_demo = "🐱 Á đù 100% thật luôn?! Shota sốc nặng — Sĩ tới nóc rồi bạn ơi! ⚡"
+    elif slug_t == "chii_cloud_dreamland":
+        hol_mode, hol_sub = "CHII_102", "CLOUD"
+        hol_perf = "☁️ Bong bóng mây hồng bay cao! Chiikawa chúc mừng bạn đạt 100% hôm nay! 🫧"
+        hol_demo = "☁️ Bubble & Cloud Ascent! Hiệu ứng bong bóng & mây hồng Chiikawa đã kích hoạt! 🫧"
+    elif slug_t == "hachi_starry_midnight":
+        hol_mode, hol_sub = "CHII_103", "METEOR"
+        hol_perf = "🌠 Mưa sao băng 45° & khúc đàn đêm! Hachiware tự hào về 100% hôm nay! 🎸"
+        hol_demo = "🌠 Meteor Shower & Melody! Hiệu ứng sao băng đêm & nốt nhạc vàng đã kích hoạt! 🎸"
+    elif slug_t == "usagi_yaha_popart":
+        hol_mode, hol_sub = "CHII_104", "YAHA"
+        hol_perf = "💥 YAHA!! 100% PHÁ ĐẢO POP-ART! Usagi nhún nảy tung nóc chúc mừng bạn! 🍮"
+        hol_demo = "💥 Comic YAHA! Physics Bounce — Usagi bùng nổ sao & pudding nảy cực sung! 🍮"
+    elif slug_t == "momo_velvet_y2k":
+        hol_mode, hol_sub = "CHII_105", "VORTEX"
+        hol_perf = "💜 Xoắn ốc oải hương pha lê! Momonga tỏa sáng Y2K chúc mừng 100%! ✨"
+        hol_demo = "💜 Lavender Spiral Vortex! Cánh hoa oải hương & trái tim pha lê Y2K đã kích hoạt! ✨"
+    elif slug_t == "kuri_golden_sunset":
+        hol_mode, hol_sub = "CHII_106", "SUNSET"
+        hol_perf = "🏮 Haaah~ Hoàng hôn ấm áp! Kurimanju nâng ly trà chúc mừng 100% hôm nay! 🍁"
+        hol_demo = "🏮 Sunset Lanterns & Embers! Đèn lồng hoàng hôn & lá phong bay đã kích hoạt! 🍁"
+    elif slug_t == "rakko_royal_chronicle":
+        hol_mode, hol_sub = "CHII_107", "BLADE"
+        hol_perf = "⚔️ Đường kiếm ánh vàng vinh quang! Hiệp sĩ Rakko phong huân chương 100%! 🏅"
+        hol_demo = "⚔️ Royal Blade Slash! Vệt kiếm vàng quét chéo & mưa huân chương đã kích hoạt! 🏅"
+    elif slug_t == "shisa_okinawa_beach":
+        hol_mode, hol_sub = "CHII_108", "OCEAN"
+        hol_perf = "🌺 Sóng xanh Okinawa vỗ nhịp! Shisa tặng vòng hoa chúc mừng 100% rạng rỡ! 🌊"
+        hol_demo = "🌺 Ocean Wave Pulse! Sóng biển pastel & hoa dâm bụt nhiệt đới đã kích hoạt! 🌊"
+    elif slug_t == "kani_vintage_manga":
+        hol_mode, hol_sub = "CHII_109", "MANGA"
+        hol_perf = "🎀 COMPLETE! Trang manga hôm nay đạt 100% tuyệt tác cùng Kani-chan! 📖"
+        hol_demo = "🎀 Manga Speedlines & Pink Ribbons! Tia tốc độ & mưa nơ hồng đã kích hoạt! 📖"
+    elif slug_t == "chii_allstars_finale":
+        hol_mode, hol_sub = "CHII_110", "FINALE"
+        hol_perf = "🎆 GRAND FINALE MỐC 110 TEMPLATE! Biệt đội Chiikawa nhảy múa chúc mừng 100%! 👑"
+        hol_demo = "🎆 CHIIKAWA ALL-STARS GRAND FINALE! Spotlight + Pháo hoa 3 đợt + Vũ điệu 110! 👑"
     else:
         hol_mode, hol_sub, hol_perf, hol_demo = "", "", "", ""
     fx_rows.extend([
@@ -520,6 +556,16 @@ def build_tracker(wb, styles: Styles, cv: Canvas, spec: TrackerSpec, ws_calc=Non
                 f'IF({ov}>=0.5,"😛 Thấy mùi chăm chỉ rồi đó! ("&TEXT({ov},"0%")&")",'
                 f'IF({ov}>=0.25,"😏 Cũng ra gì, chưa tới nửa đâu!",'
                 f'IF({ov}>0,"🤨 Mới tick có tí mà đã sĩ!","😐 Tính nằm lướt tới mấy giờ?")))))'
+            )
+        elif t.slug in ("chii_cloud_dreamland", "hachi_starry_midnight", "usagi_yaha_popart",
+                        "momo_velvet_y2k", "kuri_golden_sunset", "rakko_royal_chronicle",
+                        "shisa_okinawa_beach", "kani_vintage_manga", "chii_allstars_finale"):
+            cv.col(C_NAME, 42.5)
+            b6_formula = (
+                f'=IF({ov}>=0.999,"{t.emoji} 100% Rực rỡ Grand Finale!",'
+                f'IF({ov}>=0.75,"✨ Phong độ cực đỉnh ("&TEXT({ov},"0%")&")",'
+                f'IF({ov}>=0.5,"💫 Đã vượt nửa chặng ("&TEXT({ov},"0%")&")",'
+                f'IF({ov}>0,"🌱 Đang vào nhịp đẹp ("&TEXT({ov},"0%")&")","{t.emoji} Bắt đầu tick hôm nay nhé!"))))'
             )
         else:
             b6_formula = (
@@ -885,7 +931,7 @@ def build_tracker(wb, styles: Styles, cv: Canvas, spec: TrackerSpec, ws_calc=Non
     else:
         ws.conditional_format(pct_row, {"type": "3_color_scale", "min_type": "num", "min_value": 0,
                                         "mid_type": "num", "mid_value": 0.5, "max_type": "num", "max_value": 1,
-                                        "min_color": "#FFFFFF", "mid_color": t.week_tint[0], "max_color": t.bar})
+                                        "min_color": t.card, "mid_color": t.week_tint[0], "max_color": t.bar})
     prog = rng(R_H0, rc["progress"], R_H1, rc["progress"])
     ws.conditional_format(prog, {"type": "data_bar", "bar_color": t.bar, "bar_solid": True,
                                  "min_type": "num", "min_value": 0, "max_type": "num", "max_value": 1,
