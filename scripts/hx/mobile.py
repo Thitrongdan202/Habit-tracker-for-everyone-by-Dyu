@@ -1151,10 +1151,25 @@ def build_mobile_workbook(tdef, out_path: Path) -> dict:
     cv3.row(r_cur, 10)
     cv3.row(r_cur + 1, 28)
     cv3.row(r_cur + 2, 10)
-    cv3.merge(r_cur + 1, 1, r_cur + 1, 6,
-              "💛  Habit Tracker Mobile Portrait v4.3 by Dyu  •  github.com/Thitrongdan202",
+    foot_mob = (
+        "💛  Habit Tracker Mobile Portrait v5.1 Final by Dyu  •  github.com/Thitrongdan202"
+        if t.slug.startswith("pkm_") else
+        "💛  Habit Tracker Mobile Portrait v4.3 by Dyu  •  github.com/Thitrongdan202"
+    )
+    cv3.merge(r_cur + 1, 1, r_cur + 1, 6, foot_mob,
               bold=False, font_size=10, italic=True, align="center", text_wrap=True,
               bg_color=t.page, font_color=t.muted)
+    if t.slug.startswith("pkm_"):
+        cv3.row(r_cur + 2, 34)
+        cv3.row(r_cur + 3, 10)
+        cv3.merge(
+            r_cur + 2, 1, r_cur + 2, 6,
+            "🎨 Artwork: In-Progress Pokémon (inprogresspokemon.tumblr.com) • Fan-made phi thương mại (Pokémon © Nintendo / Creatures Inc. / GAME FREAK)",
+            bold=False, font_size=8.5, italic=True, align="center", text_wrap=True,
+            bg_color=t.soft, font_color=t.ink,
+        )
+        cv3.box(r_cur + 2, 1, r_cur + 2, 6, t.line)
+        r_cur += 1
 
     _finish_mobile_sheet(ws_gd, cv3, t.primary, zoom=100)
 

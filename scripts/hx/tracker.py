@@ -259,6 +259,46 @@ def init_calc_sheet(wb, active_year: int = 2026, last_loaded_key: str = "2026-10
         hol_mode, hol_sub = "CHII_110", "FINALE"
         hol_perf = "🎆 GRAND FINALE MỐC 110 TEMPLATE! Biệt đội Chiikawa nhảy múa chúc mừng 100%! 👑"
         hol_demo = "🎆 CHIIKAWA ALL-STARS GRAND FINALE! Spotlight + Pháo hoa 3 đợt + Vũ điệu 110! 👑"
+    elif slug_t == "pkm_pikachu":
+        hol_mode, hol_sub = "PKM_111", "ELECTRIC"
+        hol_perf = "⚡ THUNDERBOLT 100%! Pikachu & Raichu phóng tia sét chúc mừng kỷ luật đỉnh cao! 🔋"
+        hol_demo = "⚡ Thunderbolt Surge! Tia sét zigzag Pokédex & điện quang quanh Hero đã kích hoạt! 🔋"
+    elif slug_t == "pkm_charmander":
+        hol_mode, hol_sub = "PKM_112", "FIRE"
+        hol_perf = "🔥 BLAZE INFERNO 100%! Charizard tung cánh rực lửa chúc mừng ngày hoàn hảo! 🐉"
+        hol_demo = "🔥 Blaze Inferno Burst! Tàn lửa núi lửa & vòng xoáy lửa Charizard đã kích hoạt! 🐉"
+    elif slug_t == "pkm_bulbasaur":
+        hol_mode, hol_sub = "PKM_113", "GRASS"
+        hol_perf = "🌿 SOLAR PETAL 100%! Venusaur nở hoa rực rỡ đón ánh nắng chiến thắng hôm nay! 🌸"
+        hol_demo = "🌿 Solar Petal Storm! Tia nắng xiên & mưa lá xanh cánh hoa hồng đã kích hoạt! 🌸"
+    elif slug_t == "pkm_squirtle":
+        hol_mode, hol_sub = "PKM_114", "WATER"
+        hol_perf = "🌊 HYDRO CANNON 100%! Blastoise khai hỏa sóng nước chúc mừng bản lĩnh thép! 🐢"
+        hol_demo = "🌊 Hydro Cannon Splash! Hai luồng nước hội tụ & vòng sóng thủy quân đã kích hoạt! 🐢"
+    elif slug_t == "pkm_gengar":
+        hol_mode, hol_sub = "PKM_115", "GHOST"
+        hol_perf = "👻 SHADOW BALL 100%! Gengar cười toe trong đêm sao chúc mừng bạn phá đảo! 🟣"
+        hol_demo = "👻 Shadow Ball & Phantom Mist! Khói ma tím & cầu năng lượng đêm đã kích hoạt! 🟣"
+    elif slug_t == "pkm_azumarill":
+        hol_mode, hol_sub = "PKM_116", "FAIRY"
+        hol_perf = "🫧 AQUA FAIRY 100%! Azumarill tung chuỗi bong bóng sao tiên chúc mừng bạn! ✨"
+        hol_demo = "🫧 Aqua Fairy Bubbles! Bong bóng xanh-hồng bay lên nở thành sao đã kích hoạt! ✨"
+    elif slug_t == "pkm_blissey":
+        hol_mode, hol_sub = "PKM_117", "HEAL"
+        hol_perf = "💗 SOFT-BOILED 100%! Blissey hồi đầy năng lượng HP & bình an trọn vẹn hôm nay! 🩺"
+        hol_demo = "💗 Soft-Boiled Healing Aura! Vòng sáng hồi phục hồng-vàng & tim bay đã kích hoạt! 🩺"
+    elif slug_t == "pkm_aggron":
+        hol_mode, hol_sub = "PKM_118", "STEEL"
+        hol_perf = "🛡️ IRON TAIL 100%! Aggron rèn kỷ luật vững như thép titan không gì phá nổi! ⚙️"
+        hol_demo = "🛡️ Iron Tail Shockwave! Vệt ánh kim bạc quét chéo & tia lửa hàn đã kích hoạt! ⚙️"
+    elif slug_t == "pkm_swampert":
+        hol_mode, hol_sub = "PKM_119", "LAGOON"
+        hol_perf = "🌊 MUDDY SURF 100%! Swampert lướt sóng đầm phá Hoenn bứt phá ngoạn mục! 🧭"
+        hol_demo = "🌊 Muddy Surf Surge! Sóng xanh ngọc cuộn ngang & giọt nước cam-xanh đã kích hoạt! 🧭"
+    elif slug_t == "pkm_serperior":
+        hol_mode, hol_sub = "PKM_120", "ROYAL"
+        hol_perf = "👑 LEAF STORM 100% — MỐC 120 TEMPLATE! Serperior đăng quang vương miện lá vàng! 🌿"
+        hol_demo = "👑 Leaf Storm Coronation (Boss #120)! Lốc lá ngọc lục bảo & vương miện vàng đã kích hoạt! 🌿"
     else:
         hol_mode, hol_sub, hol_perf, hol_demo = "", "", "", ""
     fx_rows.extend([
@@ -566,6 +606,26 @@ def build_tracker(wb, styles: Styles, cv: Canvas, spec: TrackerSpec, ws_calc=Non
                 f'IF({ov}>=0.75,"✨ Phong độ cực đỉnh ("&TEXT({ov},"0%")&")",'
                 f'IF({ov}>=0.5,"💫 Đã vượt nửa chặng ("&TEXT({ov},"0%")&")",'
                 f'IF({ov}>0,"🌱 Đang vào nhịp đẹp ("&TEXT({ov},"0%")&")","{t.emoji} Bắt đầu tick hôm nay nhé!"))))'
+            )
+        elif t.slug.startswith("pkm_"):
+            cv.col(C_NAME, 42.5)
+            pkm_b6 = {
+                "pkm_pikachu":    ("⚡ 100% Raichu Sạc Đầy!", "⚡ Sét mạnh mẽ", "🔋 Đang tích điện", "⚡ Pichu thức giấc", "⚡ Who's That Pokémon?"),
+                "pkm_charmander": ("🔥 100% Charizard Tung Cánh!", "🔥 Lửa cháy bừng", "🌋 Giữ ngọn lửa", "🔥 Nhóm lửa nhỏ", "🔥 Who's That Pokémon?"),
+                "pkm_bulbasaur":  ("🌸 100% Venusaur Nở Hoa!", "🌿 Nụ hoa hé sắc", "🌱 Lá xanh vươn cao", "🌱 Gieo hạt mầm", "🌿 Who's That Pokémon?"),
+                "pkm_squirtle":   ("🌊 100% Blastoise Thủy Pháo!", "🌊 Sóng lớn dâng cao", "💧 Dòng chảy đều", "💧 Giọt nước đầu", "🌊 Who's That Pokémon?"),
+                "pkm_gengar":     ("👻 100% Gengar Làm Chủ Đêm!", "🟣 Bóng ma bứt phá", "🌙 Haunter tỉnh giấc", "👻 Khói tím lan tỏa", "👻 Who's That Pokémon?"),
+                "pkm_azumarill":  ("🫧 100% Azumarill Tỏa Sáng!", "✨ Bong bóng lấp lánh", "🫧 Marill vui vẻ", "💧 Bọt nước nhẹ", "🫧 Who's That Pokémon?"),
+                "pkm_blissey":    ("💗 100% Blissey Hồi Đầy HP!", "🩺 Năng lượng tràn đầy", "🌸 Chansey chăm sóc", "🥚 Hạt mầm bình an", "💗 Who's That Pokémon?"),
+                "pkm_aggron":     ("🛡️ 100% Aggron Giáp Titan!", "⚙️ Rèn thép cực đỉnh", "🔩 Lairon vững chãi", "⚙️ Aron khởi động", "🛡️ Who's That Pokémon?"),
+                "pkm_swampert":   ("🧭 100% Swampert Vượt Sóng!", "🌊 Đầm phá bùng nổ", "💧 Marshtomp sẵn sàng", "🌊 Mudkip xuất phát", "🧭 Who's That Pokémon?"),
+                "pkm_serperior":  ("👑 100% Serperior Đăng Quang!", "✨ Vương miện lá vàng", "🌿 Servine thanh lịch", "🌱 Snivy vươn mình", "👑 Who's That Pokémon?"),
+            }[t.slug]
+            b6_formula = (
+                f'=IF({ov}>=0.999,"{pkm_b6[0]}",'
+                f'IF({ov}>=0.75,"{pkm_b6[1]} ("&TEXT({ov},"0%")&")",'
+                f'IF({ov}>=0.5,"{pkm_b6[2]} ("&TEXT({ov},"0%")&")",'
+                f'IF({ov}>0,"{pkm_b6[3]} ("&TEXT({ov},"0%")&")","{pkm_b6[4]}"))))'
             )
         else:
             b6_formula = (

@@ -44,24 +44,25 @@ def build_guide(wb, styles: Styles, tracker_sheet: str, extra_tabs: list[tuple[s
     cv.row(1, 42 if universal else 38)
     cv.row(2, 26 if universal else 24)
     cv.row(3, 24)
+    is_pkm_v51 = t.slug.startswith("pkm_")
     if edition == "pro_xlsm":
-        ver_tag = "v5.0 Grand Finale" if t.slug in (
+        ver_tag = "v5.1 Final" if is_pkm_v51 else ("v5.0 Grand Finale" if t.slug in (
             "chii_cloud_dreamland", "hachi_starry_midnight", "usagi_yaha_popart",
             "momo_velvet_y2k", "kuri_golden_sunset", "rakko_royal_chronicle",
             "shisa_okinawa_beach", "kani_vintage_manga", "chii_allstars_finale",
-        ) else "v4.3 Turbo"
+        ) else "v4.3 Turbo")
     elif edition == "offline":
-        ver_tag = "v5.0 Universal" if t.slug in (
+        ver_tag = "v5.1 Universal" if is_pkm_v51 else ("v5.0 Universal" if t.slug in (
             "chii_cloud_dreamland", "hachi_starry_midnight", "usagi_yaha_popart",
             "momo_velvet_y2k", "kuri_golden_sunset", "rakko_royal_chronicle",
             "shisa_okinawa_beach", "kani_vintage_manga", "chii_allstars_finale",
-        ) else "v4.3 Universal"
+        ) else "v4.3 Universal")
     else:
-        ver_tag = "v5.0" if t.slug in (
+        ver_tag = "v5.1 Final" if is_pkm_v51 else ("v5.0" if t.slug in (
             "chii_cloud_dreamland", "hachi_starry_midnight", "usagi_yaha_popart",
             "momo_velvet_y2k", "kuri_golden_sunset", "rakko_royal_chronicle",
             "shisa_okinawa_beach", "kani_vintage_manga", "chii_allstars_finale",
-        ) else "v4.3"
+        ) else "v4.3")
     cv.merge(1, 1, 1, last_c, f"{t.emoji}  {t.name}  —  HƯỚNG DẪN SỬ DỤNG ({ver_tag})",
              font_name=title_f, font_size=(16.5 if universal else 15.5), bold=True, italic=title_it,
              align="center", bg_color=t.primary, font_color=t.on_primary)
@@ -95,6 +96,14 @@ def build_guide(wb, styles: Styles, tracker_sheet: str, extra_tabs: list[tuple[s
         if p_tl.exists() and p_tr.exists():
             ws.insert_image(1, 1, str(p_tl), {"x_offset": 4, "y_offset": 3, "x_scale": 0.30, "y_scale": 0.30, "object_position": 1})
             ws.insert_image(1, last_c, str(p_tr), {"x_offset": 36, "y_offset": 3, "x_scale": 0.30, "y_scale": 0.30, "object_position": 1})
+    # Google Sheets subtle Pokémon bespoke border corners (#111-#120 ONLY — zero impact on cells/onEdit!)
+    if gsheets and is_pkm_v51:
+        from pathlib import Path
+        pb_dir = Path(__file__).resolve().parent.parent.parent / "assets" / "_pokemon_borders"
+        p_tl, p_tr = pb_dir / f"{t.slug}_banner_tl.png", pb_dir / f"{t.slug}_banner_tr.png"
+        if p_tl.exists() and p_tr.exists():
+            ws.insert_image(1, 1, str(p_tl), {"x_offset": 4, "y_offset": 3, "x_scale": 0.32, "y_scale": 0.32, "object_position": 1})
+            ws.insert_image(1, last_c, str(p_tr), {"x_offset": 30, "y_offset": 3, "x_scale": 0.32, "y_scale": 0.32, "object_position": 1})
     r = 4
 
     # Grand Finale v5.0 (#102-#110): Dedicated HD Banner Wallpaper Showcase (exact 5:1 ratio, 0% stretch!)
@@ -386,6 +395,16 @@ def build_guide(wb, styles: Styles, tracker_sheet: str, extra_tabs: list[tuple[s
                 "100% MEGA ✨\n(Tối thượng!)",
             ]
             stage_meta = [(f"S{i} • {snames[i]}", pct_subs[i]) for i in range(7)]
+        elif is_pkm_v51:
+            snames = t.stage_names or ["Silhouette", "Dạng 1", "Trung Gian 1→2", "Dạng 2", "Trung Gian 2→3", "Tối Thượng"]
+            stage_meta = [
+                (f"S0 • {snames[0]}", "0% (Who's That Pokémon?)"),
+                (f"S1 • {snames[1]}", "1% – 24% (Dạng 1 Khởi Đầu)"),
+                (f"S2 • {snames[2]}", "25% – 49% (Tiến Hóa 1 → 2)"),
+                (f"S3 • {snames[3]}", "50% – 74% (Dạng 2 Trưởng Thành)"),
+                (f"S4 • {snames[4]}", "75% – 99% (Tiến Hóa 2 → 3)"),
+                (f"S5 • {snames[5]}", "100% (Tối Thượng + Hào Quang ✨)"),
+            ]
         else:
             stage_meta = [
                 ("Stage 0", "0% (Chưa bắt đầu)"),
@@ -447,15 +466,37 @@ def build_guide(wb, styles: Styles, tracker_sheet: str, extra_tabs: list[tuple[s
     cv.row(r_foot, 30 if universal else 28)
     cv.row(r_foot + 1, 12)
     if edition == "pro_xlsm":
-        foot_txt = f"💛  © 2026 Dyu (Thân Trọng Duy)  •  Habit Tracker Collection v4.3 Pro Turbo  •  {REPO_URL}"
+        foot_txt = (
+            f"💛  © 2026 Dyu (Thân Trọng Duy)  •  Habit Tracker Collection v5.1 Final Pro  •  {REPO_URL}"
+            if is_pkm_v51 else
+            f"💛  © 2026 Dyu (Thân Trọng Duy)  •  Habit Tracker Collection v4.3 Pro Turbo  •  {REPO_URL}"
+        )
     elif edition == "offline":
-        foot_txt = f"💛  © 2026 Dyu (Thân Trọng Duy)  •  Habit Tracker Collection v4.3 Universal  •  {REPO_URL}"
+        foot_txt = (
+            f"💛  © 2026 Dyu (Thân Trọng Duy)  •  Habit Tracker Collection v5.1 Final Universal  •  {REPO_URL}"
+            if is_pkm_v51 else
+            f"💛  © 2026 Dyu (Thân Trọng Duy)  •  Habit Tracker Collection v4.3 Universal  •  {REPO_URL}"
+        )
     else:
         foot_txt = f"💛  Habit Tracker Collection {ver_tag} by Dyu  •  Unified 5-Tab Habit Tracker Collection  •  {REPO_URL}"
     cv.merge(r_foot, 1, r_foot, last_c, foot_txt,
              font_name=(title_f if universal else None),
              bold=False, font_size=(9.5 if universal else 9), italic=True, align="center",
              bg_color=t.page, font_color=t.muted)
+
+    # Mandatory fan-art attribution block for Pokémon Evolution Final Collection (#111-#120)
+    if is_pkm_v51:
+        r_cred = r_foot + 1
+        cv.row(r_cred, 26)
+        cv.row(r_cred + 1, 10)
+        cv.merge(
+            r_cred, 1, r_cred, last_c,
+            "🎨  Artwork: In-Progress Pokémon (inprogresspokemon.tumblr.com) • Fan-made phi thương mại (Pokémon © Nintendo / Creatures Inc. / GAME FREAK)",
+            bold=False, font_size=8.6, italic=True, align="center",
+            bg_color=t.soft, font_color=t.ink,
+        )
+        cv.box(r_cred, 1, r_cred, last_c, t.line)
+        r_foot = r_cred
 
     wb.define_name("ANCHOR_GUIDE", f"={q}!$B$2")
 

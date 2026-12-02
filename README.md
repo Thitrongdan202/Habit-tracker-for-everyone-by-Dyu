@@ -1,6 +1,6 @@
-# 🍓🎀 Habit & Vocabulary Tracker Collection for Everyone — by Dyu (v5.0 — 110 Themes × 4 Editions)
+# 🍓🎀 Habit & Vocabulary Tracker Collection for Everyone — by Dyu (v5.1 Final — 120 Themes × 4 Editions)
 
-![Version 5.0 - 110 Themes](https://img.shields.io/badge/v5.0_Grand_Finale-110_Themes_(440_Files)-E56B8C?style=for-the-badge)
+![Version 5.1 Final - 120 Themes](https://img.shields.io/badge/v5.1_Final_Milestone-120_Themes_(480_Files)-E56B8C?style=for-the-badge)
 ![Pro #1 Recommended](https://img.shields.io/badge/⭐_KHUYÊN_DÙNG_%231-Pro_.XLSM_(Excel_365)-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white)
 ![Zero Macro Offline](https://img.shields.io/badge/%232_Offline_No--Macro-.XLSX_(Excel_2016--365)-4E9F76?style=for-the-badge)
 ![Google Sheets Beta](https://img.shields.io/badge/%233_Google_Sheets-Beta_(Đang_thử_nghiệm)-F59E0B?style=for-the-badge&logo=googlesheets&logoColor=white)
@@ -9,11 +9,11 @@
 <table width="100%">
   <tr>
     <td width="74%" valign="middle">
-      <p><b>🌟🎆 CHỐT MỐC 110 TEMPLATE MIỄN PHÍ MÃI MÃI CHO CỘNG ĐỒNG (440 tệp đủ 4 phiên bản)!</b> — Bộ Digital Planner &amp; Vocabulary Tracker với <b>675 ảnh hoạt ảnh HD</b> tiến hóa <code>0% → 100%</code>: <b>9 Bộ Chốt Hạ Huyền Thoại Chiikawa Grand Finale (#102–#110)</b>, <b>Mẫu Thưởng #101 Shota Mèo Cợt Nhả</b>, <b>5 bộ Chiikawa Vocabulary Tracker (#96–#100)</b>, <b>15 chủ đề Lễ Hội Giáng Sinh &amp; Năm Mới (#81–#95)</b>, <b>10 Gấu Dâu Lotso (#71–#80)</b>, <b>10 Hải Ly Loopy (#61–#70)</b>, <b>13 Capybara Chill (#48–#60)</b>, <b>12 Digimon 7–8 cấp (#36–#47)</b>, Thú cưng Kawaii, Alpaca, Gấu trúc, Shiba/Akita &amp; Hoa lá!</p>
-      <p><b>🏆 MỚI v5.0 — Chiikawa Grand Finale Edition (110 Templates):</b> Bổ sung <b>9 siêu phẩm Chiikawa &amp; Friends (#102–#110)</b> sắc nét tuyệt đối (<b>54 sprites <code>800×800</code></b> từ ảnh gốc 1K–5K, <b>9 Banner Wallpaper 4K <code>1800×360</code></b>, <b>9 hình nền gạch liền mạch</b>, <b>9 GIF động thật</b> &amp; <b>9 động cơ hiệu ứng VBA hoàn toàn độc lập</b> — gồm cả <b>#103 Dark Mode Mưa Sao Băng</b>, <b>#109 Truyện Tranh Đen Trắng Manga</b> và <b>#110 Boss Đại Lễ Hội Nhảy 6 Khung Hình + Pháo Hoa 3 Đợt</b>) kèm script chèn GIF động nổi cho Google Sheets!</p>
-      <p><b>Nền tảng v4.2 → v5.0:</b> Hệ thống <b>Typography 3 tầng</b> (chỉ dùng Whitelist font dễ đọc, tự động PIL Auto-Fit <code>≤ 88%</code> chống tràn chữ, chuẩn Unicode tiếng Việt 0 vỡ dấu) và đồng bộ bản quyền <code>© 2026 Dyu (Thân Trọng Duy)</code>.</p>
+      <p><b>⚡👑 CHỐT MỐC TRÒN 120 TEMPLATE MIỄN PHÍ MÃI MÃI CHO CỘNG ĐỒNG (480 tệp đủ 4 phiên bản)!</b> — Bộ Digital Planner &amp; Vocabulary Tracker với <b>735 ảnh hoạt ảnh HD</b> tiến hóa <code>0% → 100%</code>: <b>10 Bộ Pokémon Evolution Final (#111–#120)</b>, <b>9 Bộ Chiikawa Grand Finale (#102–#110)</b>, <b>#101 Shota Mèo Cợt Nhả</b>, <b>5 Chiikawa Vocabulary (#96–#100)</b>, <b>15 Lễ Hội (#81–#95)</b>, <b>10 Gấu Dâu Lotso (#71–#80)</b>, <b>10 Hải Ly Loopy (#61–#70)</b>, <b>13 Capybara Chill (#48–#60)</b>, <b>12 Digimon 7–8 cấp (#36–#47)</b>, Thú cưng Kawaii, Alpaca, Gấu trúc, Shiba/Akita &amp; Hoa lá!</p>
+      <p><b>⚡ MỚI v5.1 FINAL — Pokémon Evolution Collection (#111–#120, Mốc 120 Template):</b> Bổ sung <b>10 siêu phẩm tiến hóa Pokémon độc bản</b> (từ <i>Silhouette "Who's That Pokémon?" 0%</i> → 5 dạng tiến hóa liên mạch → <i>Hào quang nguyên tố 100%</i>, artwork fan-art từ <b>In-Progress Pokémon</b>), <b>10 bộ khung viền Pokémon vẽ riêng</b>, <b>#115 Gengar Dark Mode</b>, <b>#120 Serperior Boss Vương Miện Lá Vàng</b> và <b>10 động cơ hiệu ứng VBA hoàn toàn độc lập</b>!</p>
+      <p><b>Nền tảng v4.2 → v5.1:</b> Hệ thống <b>Typography 3 tầng</b> (chỉ dùng Whitelist font dễ đọc, tự động PIL Auto-Fit <code>≤ 88%</code> chống tràn chữ, chuẩn Unicode tiếng Việt 0 vỡ dấu) và đồng bộ bản quyền <code>© 2026 Dyu (Thân Trọng Duy)</code>.</p>
       <p>Dùng mượt <b>100% Offline trên Microsoft Excel (Windows & Mac)</b> — bản Pro siêu mượt (<code>&lt;150ms</code>, hiệu ứng độc quyền từng theme, tự lưu nhiều Tháng/Ngày/Năm, <code>Ctrl+Z</code> Undo), bản Offline không Macro cho mọi đời Excel 2016–365, kèm bản Google Sheets &amp; Mobile Portrait.</p>
-      <p>🌟 Nếu bộ 110 template giúp bạn duy trì thói quen &amp; học tập vui hơn mỗi ngày, hãy bấm tặng repo một nút <b>⭐ Star</b> ở góc trên bên phải để tiếp thêm động lực cho Dyu nhé!</p>
+      <p>🌟 Nếu bộ 120 template giúp bạn duy trì thói quen &amp; học tập vui hơn mỗi ngày, hãy bấm tặng repo một nút <b>⭐ Star</b> ở góc trên bên phải để tiếp thêm động lực cho Dyu nhé!</p>
     </td>
     <td width="26%" align="center" valign="middle">
       <img src="assets/donate_qr.png" width="165" alt="VietQR - Than Trong Duy" />
@@ -70,8 +70,8 @@ Không cần biết kỹ thuật — chỉ cần xem máy tính của bạn đan
 
 > **Người dùng KHÔNG cần cài Python, KHÔNG cần đăng nhập GitHub!** Bạn chọn 1 trong 2 cách dưới đây:
 
-### Cách 1 (Khuyên dùng — Tải tự động 1 dòng lệnh, chọn theo số `1–110` hoặc tải hết)
-Trình tải tương tác (`v5.0`) sẽ hỏi bạn muốn bản nào (`[1]`–`[4]`) và mẫu số mấy (`110`, `102-110`, `96-100`, `81-95`, hoặc `A` tải toàn bộ 110 mẫu), rồi tự tải sạch đẹp vào thư mục `template/` trên máy bạn:
+### Cách 1 (Khuyên dùng — Tải tự động 1 dòng lệnh, chọn theo số `1–120` hoặc tải hết)
+Trình tải tương tác (`v5.1 Final`) sẽ hỏi bạn muốn bản nào (`[1]`–`[4]`) và mẫu số mấy (`120`, `111-120`, `102-110`, `81-95`, hoặc `A` tải toàn bộ 120 mẫu), rồi tự tải sạch đẹp vào thư mục `template/` trên máy bạn:
 
 - **🪟 Windows:** Nhấn phím **Windows** → gõ **`PowerShell`** → mở *Windows PowerShell* → dán dòng lệnh dưới đây → nhấn **Enter**:
 ```powershell
@@ -84,9 +84,46 @@ curl -fsSL https://raw.githubusercontent.com/Thitrongdan202/Habit-tracker-for-ev
 
 ### Cách 2 (Tải thủ công trực tiếp trên web GitHub — Không cần gõ lệnh!)
 Nếu bạn không quen mở PowerShell/Terminal, tải trực tiếp ngay trên trình duyệt chỉ với **3 bước**:
-1. Kéo xuống **[Bảng Tải Trực Tiếp 110 Mẫu Template](#-bảng-tải-trực-tiếp-toàn-bộ-110-mẫu-template-đủ-4-phiên-bản--440-tệp)** bên dưới và **bấm vào link phiên bản bạn muốn** (vd: `_Pro.xlsm` cho Excel 365 hoặc `.xlsx` cho Excel 2016–2021).
+1. Kéo xuống **[Bảng Tải Trực Tiếp 120 Mẫu Template](#-bảng-tải-trực-tiếp-toàn-bộ-120-mẫu-template-đủ-4-phiên-bản--480-tệp)** bên dưới và **bấm vào link phiên bản bạn muốn** (vd: `_Pro.xlsm` cho Excel 365 hoặc `.xlsx` cho Excel 2016–2021).
 2. Ở trang file vừa mở ra, bấm nút **Download raw file** *(biểu tượng **mũi tên tải xuống `⬇`** ở góc trên bên phải khung xem file)*.
 3. Mở file vừa tải về bằng Microsoft Excel *(nếu là bản Pro `.xlsm`, nhớ làm theo **2 bước Unblock + Enable Content** ở mục trên)* và bắt đầu tick ngay!
+
+---
+
+## ⚡👑 MỚI v5.1 FINAL — Pokémon Evolution Final Collection (`#111`–`#120`, Chốt Mốc 120 Template!)
+
+> 🎨 **Ghi nguồn Artwork (Credits):** *Artwork: **In-Progress Pokémon** ([inprogresspokemon.tumblr.com](https://inprogresspokemon.tumblr.com/)) • Fan-made phi thương mại (Pokémon © Nintendo / Creatures Inc. / GAME FREAK).*
+
+- **✨ 6 Giai Đoạn Tiến Hóa Liền Mạch (`0% → 100%`, 60 Sprites `800×800` RGBA, KHÔNG dùng Pokéball):** Bắt đầu từ **`S0 (0%)` Silhouette bóng mờ *"Who's That Pokémon?"*** theo bảng màu riêng → tiến hóa mượt qua 4 dạng trung gian → **`S5 (100% MAX)` dạng tối thượng kèm vòng hào quang nguyên tố phát sáng nhẹ**!
+- **🖼️ 10 Bộ Khung Viền Pokémon Vẽ Riêng & 10 Động Cơ VBA Độc Bản (`Pro .xlsm`):** Từ khung máy Pokédex 3 đèn LED (`#111`), vảy rồng & HP Bar (`#112`), dây leo lá xanh (`#113`), **Dark Mode khói ma tím `#115 Gengar`**, cánh thiên thần Pokémon Center (`#117`), giáp thép đinh tán 45° (`#118`) tới **Boss Chốt Hạ `#120 Serperior` viền Art-Nouveau Vàng Kim + Leaf Storm Coronation**!
+
+<p align="center">
+  <img src="assets/previews/pokemon/pokemon_final_111_120_preview.gif" width="92%" alt="Pokémon Evolution Final Collection #111-#120 Showcase GIF"/>
+</p>
+
+<table width="100%">
+  <tr>
+    <td width="20%" align="center" valign="top"><img src="assets/previews/pokemon/111_pikachu.gif" width="145" alt="111 Pikachu"/><br/><b>111. ⚡ Pikachu Pokédex</b><br/><sub>Đèn LED Pokédex<br/><i>Thunderbolt Surge</i></sub></td>
+    <td width="20%" align="center" valign="top"><img src="assets/previews/pokemon/112_charmander.gif" width="145" alt="112 Charmander"/><br/><b>112. 🔥 Charmander Forge</b><br/><sub>Vảy Rồng &amp; HP Bar<br/><i>Blaze Inferno Burst</i></sub></td>
+    <td width="20%" align="center" valign="top"><img src="assets/previews/pokemon/113_bulbasaur.gif" width="145" alt="113 Bulbasaur"/><br/><b>113. 🌿 Bulbasaur Dex</b><br/><sub>Dây Leo &amp; Cánh Hoa<br/><i>Solar Petal Storm</i></sub></td>
+    <td width="20%" align="center" valign="top"><img src="assets/previews/pokemon/114_squirtle.gif" width="145" alt="114 Squirtle"/><br/><b>114. 🌊 Squirtle Hydro</b><br/><sub>Khiên Mai Rùa &amp; Sóng<br/><i>Hydro Cannon Splash</i></sub></td>
+    <td width="20%" align="center" valign="top"><img src="assets/previews/pokemon/115_gengar.gif" width="145" alt="115 Gengar"/><br/><b>115. 👻 Gengar Night</b><br/><sub><b>DARK MODE</b> Khói Ma<br/><i>Shadow Ball &amp; Mist</i></sub></td>
+  </tr>
+  <tr>
+    <td width="20%" align="center" valign="top"><img src="assets/previews/pokemon/116_azumarill.gif" width="145" alt="116 Azumarill"/><br/><b>116. 🫧 Azumarill Fairy</b><br/><sub>Chuỗi Bong Bóng Tiên<br/><i>Aqua Fairy Bubbles</i></sub></td>
+    <td width="20%" align="center" valign="top"><img src="assets/previews/pokemon/117_blissey.gif" width="145" alt="117 Blissey"/><br/><b>117. 💗 Blissey Center</b><br/><sub>Cánh Thiên Thần &amp; Chữ Thập<br/><i>Soft-Boiled Aura</i></sub></td>
+    <td width="20%" align="center" valign="top"><img src="assets/previews/pokemon/118_aggron.gif" width="145" alt="118 Aggron"/><br/><b>118. 🛡️ Aggron Steel</b><br/><sub>Giáp Vát 45° Đinh Tán<br/><i>Iron Tail Shockwave</i></sub></td>
+    <td width="20%" align="center" valign="top"><img src="assets/previews/pokemon/119_swampert.gif" width="145" alt="119 Swampert"/><br/><b>119. 🧭 Swampert Hoenn</b><br/><sub>Bản Đồ Địa Hình &amp; Vây<br/><i>Muddy Surf Surge</i></sub></td>
+    <td width="20%" align="center" valign="top"><img src="assets/previews/pokemon/120_serperior.gif" width="145" alt="120 Serperior"/><br/><b>120. 👑 Serperior 120</b><br/><sub><b>BOSS #120</b> Art-Nouveau<br/><i>Leaf Storm Crown</i></sub></td>
+  </tr>
+</table>
+
+<details>
+<summary>🎨 Xem trọn bộ Contact Sheet 60 Sprites Pokémon 800×800 (#111–#120, kèm preview 44px)</summary>
+
+![Pokémon Evolution Final Collection Contact Sheet #111-#120](previews/assets_contact_sheet_pokemon_111_120.jpg)
+
+</details>
 
 ---
 
@@ -841,7 +878,7 @@ Tiến hóa nhân vật Digimon chuẩn canon qua **7 giai đoạn** (`0% Digi-E
 
 ---
 
-## 📋 Bảng Tải Trực Tiếp Toàn Bộ 110 Mẫu Template (Đủ 4 Phiên Bản — 440 Tệp)
+## 📋 Bảng Tải Trực Tiếp Toàn Bộ 120 Mẫu Template (Đủ 4 Phiên Bản — 480 Tệp)
 
 > 💡 **Mẹo tải nhanh không cần gõ lệnh:** Bấm vào link bạn chọn bên dưới → bấm biểu tượng **mũi tên tải xuống (`⬇ Download raw file`)** ở góc trên bên phải!
 
@@ -957,6 +994,16 @@ Tiến hóa nhân vật Digimon chuẩn canon qua **7 giai đoạn** (`0% Digi-E
 | **108** | 🌊 **Shisa Okinawa Beach** *(v5.0 Finale — Tropical Aqua & Ocean Wave Sine FX)* | [`_Pro.xlsm`](templates/pro_macro/108_Shisa_Okinawa_Beach_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/108_Shisa_Okinawa_Beach.xlsx) | [Desktop](templates/google_sheets_edition/108_Shisa_Okinawa_Beach.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/108_Shisa_Okinawa_Beach_Mobile.xlsx) |
 | **109** | 🎀 **Kani Vintage Manga Studio** *(v5.0 Finale — **B&W Manga** + Speedlines & Stamp FX)* | [`_Pro.xlsm`](templates/pro_macro/109_Kani_Vintage_Manga_Studio_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/109_Kani_Vintage_Manga_Studio.xlsx) | [Desktop](templates/google_sheets_edition/109_Kani_Vintage_Manga_Studio.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/109_Kani_Vintage_Manga_Studio_Mobile.xlsx) |
 | **110** | 🎆 **Chiikawa All-Stars Grand Finale** *(v5.0 **BOSS #110** — Spotlights, 3-Wave Fireworks & **6-Frame Dance!**)* | [`_Pro.xlsm`](templates/pro_macro/110_Chiikawa_AllStars_Grand_Finale_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/110_Chiikawa_AllStars_Grand_Finale.xlsx) | [Desktop](templates/google_sheets_edition/110_Chiikawa_AllStars_Grand_Finale.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/110_Chiikawa_AllStars_Grand_Finale_Mobile.xlsx) |
+| **111** | ⚡ **Pokémon Pikachu Electric Pokédex** *(v5.1 Final — Khung Pokédex 3 LED & Thunderbolt Surge FX)* | [`_Pro.xlsm`](templates/pro_macro/111_Pokemon_Pikachu_Electric_Pokedex_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/111_Pokemon_Pikachu_Electric_Pokedex.xlsx) | [Desktop](templates/google_sheets_edition/111_Pokemon_Pikachu_Electric_Pokedex.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/111_Pokemon_Pikachu_Electric_Pokedex_Mobile.xlsx) |
+| **112** | 🔥 **Pokémon Charmander Volcano Forge** *(v5.1 Final — Vảy Rồng, HP Bar & Blaze Inferno FX)* | [`_Pro.xlsm`](templates/pro_macro/112_Pokemon_Charmander_Volcano_Forge_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/112_Pokemon_Charmander_Volcano_Forge.xlsx) | [Desktop](templates/google_sheets_edition/112_Pokemon_Charmander_Volcano_Forge.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/112_Pokemon_Charmander_Volcano_Forge_Mobile.xlsx) |
+| **113** | 🌿 **Pokémon Bulbasaur Botanical Dex** *(v5.1 Final — Dây Leo Thực Vật & Solar Petal Storm FX)* | [`_Pro.xlsm`](templates/pro_macro/113_Pokemon_Bulbasaur_Botanical_Dex_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/113_Pokemon_Bulbasaur_Botanical_Dex.xlsx) | [Desktop](templates/google_sheets_edition/113_Pokemon_Bulbasaur_Botanical_Dex.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/113_Pokemon_Bulbasaur_Botanical_Dex_Mobile.xlsx) |
+| **114** | 🌊 **Pokémon Squirtle Hydro Tide** *(v5.1 Final — Sóng Thủy Quân, Mai Rùa & Hydro Cannon FX)* | [`_Pro.xlsm`](templates/pro_macro/114_Pokemon_Squirtle_Hydro_Tide_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/114_Pokemon_Squirtle_Hydro_Tide.xlsx) | [Desktop](templates/google_sheets_edition/114_Pokemon_Squirtle_Hydro_Tide.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/114_Pokemon_Squirtle_Hydro_Tide_Mobile.xlsx) |
+| **115** | 👻 **Pokémon Gengar Shadow Night** *(v5.1 Final — **DARK MODE** Khói Ma Tím & Shadow Ball FX)* | [`_Pro.xlsm`](templates/pro_macro/115_Pokemon_Gengar_Shadow_Night_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/115_Pokemon_Gengar_Shadow_Night.xlsx) | [Desktop](templates/google_sheets_edition/115_Pokemon_Gengar_Shadow_Night.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/115_Pokemon_Gengar_Shadow_Night_Mobile.xlsx) |
+| **116** | 🫧 **Pokémon Azumarill Bubble Fairy** *(v5.1 Final — Chuỗi Bong Bóng & Aqua Fairy Bubbles FX)* | [`_Pro.xlsm`](templates/pro_macro/116_Pokemon_Azumarill_Bubble_Fairy_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/116_Pokemon_Azumarill_Bubble_Fairy.xlsx) | [Desktop](templates/google_sheets_edition/116_Pokemon_Azumarill_Bubble_Fairy.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/116_Pokemon_Azumarill_Bubble_Fairy_Mobile.xlsx) |
+| **117** | 💗 **Pokémon Blissey Center Wellness** *(v5.1 Final — Cánh Thiên Thần, Chữ Thập & Soft-Boiled FX)* | [`_Pro.xlsm`](templates/pro_macro/117_Pokemon_Blissey_Center_Wellness_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/117_Pokemon_Blissey_Center_Wellness.xlsx) | [Desktop](templates/google_sheets_edition/117_Pokemon_Blissey_Center_Wellness.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/117_Pokemon_Blissey_Center_Wellness_Mobile.xlsx) |
+| **118** | 🛡️ **Pokémon Aggron Steel Blueprint** *(v5.1 Final — Giáp Đinh Tán 45° & Iron Tail Shockwave FX)* | [`_Pro.xlsm`](templates/pro_macro/118_Pokemon_Aggron_Steel_Blueprint_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/118_Pokemon_Aggron_Steel_Blueprint.xlsx) | [Desktop](templates/google_sheets_edition/118_Pokemon_Aggron_Steel_Blueprint.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/118_Pokemon_Aggron_Steel_Blueprint_Mobile.xlsx) |
+| **119** | 🧭 **Pokémon Swampert Hoenn Lagoon** *(v5.1 Final — Bản Đồ Hoenn, Vây Sóng & Muddy Surf FX)* | [`_Pro.xlsm`](templates/pro_macro/119_Pokemon_Swampert_Hoenn_Lagoon_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/119_Pokemon_Swampert_Hoenn_Lagoon.xlsx) | [Desktop](templates/google_sheets_edition/119_Pokemon_Swampert_Hoenn_Lagoon.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/119_Pokemon_Swampert_Hoenn_Lagoon_Mobile.xlsx) |
+| **120** | 👑 **Pokémon Serperior Unova Royalty** *(v5.1 **BOSS #120** — Art-Nouveau Vàng Kim & Leaf Storm Crown!)* | [`_Pro.xlsm`](templates/pro_macro/120_Pokemon_Serperior_Unova_Royalty_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/120_Pokemon_Serperior_Unova_Royalty.xlsx) | [Desktop](templates/google_sheets_edition/120_Pokemon_Serperior_Unova_Royalty.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/120_Pokemon_Serperior_Unova_Royalty_Mobile.xlsx) |
 
 ---
 
@@ -999,6 +1046,14 @@ python scripts/audit_batch_81_100.py
 ```
 
 </details>
+
+---
+
+## 🎨 Credits / Nguồn Tài Nguyên
+
+- **Bộ Pokémon Evolution Final Collection (`#111`–`#120`):** Artwork: **In-Progress Pokémon** ([inprogresspokemon.tumblr.com](https://inprogresspokemon.tumblr.com/)) • Fan-made phi thương mại (Pokémon © Nintendo / Creatures Inc. / GAME FREAK).
+- **Bộ Chiikawa Vocabulary (`#96`–`#100`) & Chiikawa Grand Finale (`#102`–`#110`):** Tư liệu minh họa từ [chiikawawallpaper.com](https://chiikawawallpaper.com/) (Chiikawa © Nagano) — sử dụng phi thương mại chia sẻ miễn phí cho cộng đồng.
+- **Thiết kế hệ thống bảng tính, công thức, Typography & động cơ VBA:** `© 2026 Dyu (Thân Trọng Duy)` — phát hành **miễn phí 100% phi thương mại** cho cộng đồng.
 
 ---
 

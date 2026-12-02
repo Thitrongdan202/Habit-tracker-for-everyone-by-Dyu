@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================================
-#  Habit & Vocabulary Tracker Collection v5.0 (110 Themes) — Interactive Downloader (macOS/Linux)
+#  Habit & Vocabulary Tracker Collection v5.1 Final (120 Themes) — Interactive Downloader (macOS/Linux)
 #  Run in 1 line:
 #    curl -fsSL https://raw.githubusercontent.com/Thitrongdan202/Habit-tracker-for-everyone-by-Dyu/main/install.sh | bash
 # ============================================================================
@@ -127,6 +127,16 @@ STEMS=(
   "108_Shisa_Okinawa_Beach"
   "109_Kani_Vintage_Manga_Studio"
   "110_Chiikawa_AllStars_Grand_Finale"
+  "111_Pokemon_Pikachu_Electric_Pokedex"
+  "112_Pokemon_Charmander_Volcano_Forge"
+  "113_Pokemon_Bulbasaur_Botanical_Dex"
+  "114_Pokemon_Squirtle_Hydro_Tide"
+  "115_Pokemon_Gengar_Shadow_Night"
+  "116_Pokemon_Azumarill_Bubble_Fairy"
+  "117_Pokemon_Blissey_Center_Wellness"
+  "118_Pokemon_Aggron_Steel_Blueprint"
+  "119_Pokemon_Swampert_Hoenn_Lagoon"
+  "120_Pokemon_Serperior_Unova_Royalty"
 )
 
 TITLES=(
@@ -241,6 +251,16 @@ TITLES=(
   "[v5.0 FINALE] Shisa Okinawa Beach (Tropical Aqua + Ocean Wave FX)"
   "[v5.0 FINALE] Kani Vintage Manga Studio (B&W Manga + Speedlines FX)"
   "[v5.0 BOSS #110] Chiikawa All-Stars Finale (Fireworks + 6-Frame Dance!)"
+  "[v5.1 FINAL] Pikachu Electric Pokédex (LED Frame + Thunderbolt Surge FX)"
+  "[v5.1 FINAL] Charmander Volcano Forge (Dragon Scales + Blaze Inferno FX)"
+  "[v5.1 FINAL] Bulbasaur Botanical Dex (Vines + Solar Petal Storm FX)"
+  "[v5.1 FINAL] Squirtle Hydro Tide (Shell Shield + Hydro Cannon Splash FX)"
+  "[v5.1 FINAL] Gengar Shadow Night (DARK MODE + Shadow Ball & Mist FX)"
+  "[v5.1 FINAL] Azumarill Bubble Fairy (Bubbles + Aqua Fairy Stars FX)"
+  "[v5.1 FINAL] Blissey Center Wellness (Angel Wings + Soft-Boiled Aura FX)"
+  "[v5.1 FINAL] Aggron Steel Blueprint (Rivets + Iron Tail Shockwave FX)"
+  "[v5.1 FINAL] Swampert Hoenn Lagoon (Explorer Map + Muddy Surf Surge FX)"
+  "[v5.1 BOSS #120] Serperior Unova Royalty (Art-Nouveau + Leaf Storm 120!)"
 )
 
 resolve_out_dir() {
@@ -307,14 +327,14 @@ OUT_DIR="$(resolve_out_dir)"
 mkdir -p "$OUT_DIR"
 
 printf "\n%s========================================================================%s\n" "$C_MAGENTA" "$C_RESET"
-printf "%s   HABIT & VOCAB TRACKER COLLECTION v5.0 — BY DYU (110 THEMES × 4)%s\n" "$C_YELLOW" "$C_RESET"
-printf "%s   Chiikawa Grand Finale (#102–#110) • 9 Unique VBA Engines • 4K Banners%s\n" "$C_CYAN" "$C_RESET"
+printf "%s   HABIT & VOCAB TRACKER COLLECTION v5.1 FINAL — BY DYU (120 THEMES × 4)%s\n" "$C_YELLOW" "$C_RESET"
+printf "%s   Pokémon Final (#111–#120) • Chiikawa Finale • 19 Custom VBA Engines%s\n" "$C_CYAN" "$C_RESET"
 printf "%s========================================================================%s\n" "$C_MAGENTA" "$C_RESET"
 printf "  %sThư mục lưu file:%s %s\n\n" "$C_GREEN" "$C_RESET" "$OUT_DIR"
 
 printf "  %sBƯỚC 1 — CHỌN PHIÊN BẢN PHÙ HỢP (THEO THỨ TỰ ƯU TIÊN):%s\n" "$C_BOLD" "$C_RESET"
 printf "  %s----------------------------------------------------------------------%s\n" "$C_DIM" "$C_RESET"
-printf "  %s[1] Pro Interactive (.xlsm)  [⭐ KHUYÊN DÙNG SỐ 1 — EXCEL 365 TURBO v5.0]%s\n" "$C_GREEN" "$C_RESET"
+printf "  %s[1] Pro Interactive (.xlsm)  [⭐ KHUYÊN DÙNG SỐ 1 — EXCEL 365 TURBO v5.1]%s\n" "$C_GREEN" "$C_RESET"
 printf "      %s-> Siêu tốc ~25–54ms + Full FX Nảy/Pháo hoa/Toast góc trái dưới + Ctrl+Z Undo%s\n" "$C_DIM" "$C_RESET"
 printf "         %s+ Khóa bảo vệ công thức + Tự lưu Đa Ngày/Tháng/Năm (100%% Offline)!%s\n" "$C_DIM" "$C_RESET"
 printf "  %s[2] Excel Universal Offline (.xlsx)  [Excel 2016/2019/2021/365]%s\n" "$C_CYAN" "$C_RESET"
@@ -345,8 +365,12 @@ case "$ED_CHOICE" in
   *) ED_CHOICE="1" ;;
 esac
 
-printf "\n  %sBƯỚC 2 — CHỌN MẪU (110 CHỦ ĐỀ: CHIIKAWA FINALE #102–#110, SHOTA #101, VOCAB, LỄ HỘI, LOTSO...):%s\n" "$C_BOLD" "$C_RESET"
+printf "\n  %sBƯỚC 2 — CHỌN MẪU (120 CHỦ ĐỀ: POKÉMON #111–#120, CHIIKAWA #102–#110, SHOTA #101, VOCAB, LỄ HỘI...):%s\n" "$C_BOLD" "$C_RESET"
 printf "  %s----------------------------------------------------------------------%s\n" "$C_DIM" "$C_RESET"
+printf "  %s--- ⚡👑 [v5.1 FINAL] 10 BỘ POKÉMON EVOLUTION ĐỘC BẢN (#111–#120: DARK MODE, BOSS #120) ---%s\n" "$C_GREEN" "$C_RESET"
+for i in 111 112 113 114 115 116 117 118 119 120; do
+  printf "  [%-3d] %-38s — %s\n" "$i" "${STEMS[$i]}" "${TITLES[$i]}"
+done
 printf "  %s--- 🌟🎆 [v5.0 GRAND FINALE] 9 BỘ CHIIKAWA ĐỘC BẢN (#102–#110: DARK MODE, MANGA, BOSS #110) ---%s\n" "$C_YELLOW" "$C_RESET"
 for i in 102 103 104 105 106 107 108 109 110; do
   printf "  [%-3d] %-38s — %s\n" "$i" "${STEMS[$i]}" "${TITLES[$i]}"
@@ -394,9 +418,9 @@ for i in 4 6 7 20 24; do
   printf "  [%-2d] %-38s — %s\n" "$i" "${STEMS[$i]}" "${TITLES[$i]}"
 done
 printf "  %s----------------------------------------------------------------------%s\n" "$C_DIM" "$C_RESET"
-printf "  %s[A]%s  Tải TOÀN BỘ 110 mẫu (Download All 110)\n" "$C_GREEN" "$C_RESET"
+printf "  %s[A]%s  Tải TOÀN BỘ 120 mẫu (Download All 120)\n" "$C_GREEN" "$C_RESET"
 printf "  %s[0]%s  Thoát\n\n" "$C_DIM" "$C_RESET"
-printf "  %sGợi ý: Nhập 1 số (vd: 110), nhiều số (vd: 103,109,110), dải (vd: 102-110), hoặc A%s\n" "$C_YELLOW" "$C_RESET"
+printf "  %sGợi ý: Nhập 1 số (vd: 120), nhiều số (vd: 111,115,120), dải (vd: 111-120), hoặc A%s\n" "$C_YELLOW" "$C_RESET"
 
 CHOICE=""
 if [ -n "${HABIT_CHOICE:-}" ]; then
@@ -423,12 +447,12 @@ for tok in $CLEAN; do
       if [[ "$a" =~ ^[0-9]+$ ]] && [[ "$b" =~ ^[0-9]+$ ]]; then
         [ "$a" -gt "$b" ] && { t="$a"; a="$b"; b="$t"; }
         for ((n=a; n<=b; n++)); do
-          [ "$n" -ge 1 ] && [ "$n" -le 110 ] && SEL_IDS+=("$n")
+          [ "$n" -ge 1 ] && [ "$n" -le 120 ] && SEL_IDS+=("$n")
         done
       fi
       ;;
     *)
-      if [[ "$up" =~ ^[0-9]+$ ]] && [ "$up" -ge 1 ] && [ "$up" -le 110 ]; then
+      if [[ "$up" =~ ^[0-9]+$ ]] && [ "$up" -ge 1 ] && [ "$up" -le 120 ]; then
         SEL_IDS+=("$up")
       fi
       ;;
@@ -437,7 +461,7 @@ done
 
 if [ "$DO_ALL" -eq 1 ]; then
   SEL_IDS=()
-  for ((n=1; n<=110; n++)); do SEL_IDS+=("$n"); done
+  for ((n=1; n<=120; n++)); do SEL_IDS+=("$n"); done
 fi
 
 UNIQUE_IDS=()

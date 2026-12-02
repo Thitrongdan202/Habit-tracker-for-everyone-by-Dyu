@@ -419,6 +419,88 @@ def add_chiikawa_v50_visuals(wb, meta: dict):
     print(f"      [CHIIKAWA v5.0] BG tiles={bg_cnt}, Banner HD=1, DanceFrames={dance_cnt}", flush=True)
 
 
+def add_pokemon_v51_borders(wb, meta: dict):
+    """Mount Pokémon Final Collection v5.1 (#111-#120) Bespoke Decorative Borders & Annual FX Button:
+    1. Theme-unique PNG RGBA corner borders on `📖 Hướng Dẫn` banner (`B2`/`G2`) & `🏆 Tổng Kết` banner (`D2`/`S2`).
+    2. Open-center bespoke Hero Frame (`<slug>_hero_frame.png`) hugging Monthly Hero (`B10:B14`) & Annual Hero (`O15:S25`).
+    3. For Pro `.xlsm`: add `BTN_ANNUAL_FX` pill button on `🏆 Tổng Kết & Thành Tựu Năm` (`Q2:S2`)!
+    ZERO overlap with text, dropdowns, checkboxes, or numbers!"""
+    slug = str(meta.get("slug", ""))
+    if not slug.startswith("pkm_"):
+        return
+    b_dir = ASSETS_DIR / "_pokemon_borders"
+    tl_p = (b_dir / f"{slug}_banner_tl.png").resolve()
+    tr_p = (b_dir / f"{slug}_banner_tr.png").resolve()
+    hf_p = (b_dir / f"{slug}_hero_frame.png").resolve()
+    is_pro = (meta.get("edition") == "pro_xlsm")
+
+    def _put_img(ws, img_path: Path, name: str, left: float, top: float, w: float, h: float):
+        shp = ws.Shapes.AddPicture(
+            Filename=str(img_path), LinkToFile=False, SaveWithDocument=True,
+            Left=left, Top=top, Width=w, Height=h,
+        )
+        shp.Name = name
+        shp.Placement = 1
+        shp.LockAspectRatio = -1
+        shp.Line.Visible = False
+        return shp
+
+    cnt = 0
+    if tl_p.exists() and tr_p.exists():
+        # 1a. Guide banner corners (B2 left & G2 right — clear of centered title text!)
+        ws_g = wb.Worksheets(GUIDE_SHEET)
+        g_l = ws_g.Range("B2")
+        g_r = ws_g.Range("G2")
+        gh = min(38.0, g_l.Height - 3.0)
+        gw = gh * (340.0 / 120.0)
+        _put_img(ws_g, tl_p, "PKM_GUIDE_TL", g_l.Left + 2.0, g_l.Top + 1.5, gw, gh); cnt += 1
+        _put_img(ws_g, tr_p, "PKM_GUIDE_TR", g_r.Left + g_r.Width - gw - 2.0, g_r.Top + 1.5, gw, gh); cnt += 1
+
+        # 1b. Annual Achievements banner left corner (`D2` — keep right `Q2:S2` clear for BTN_ANNUAL_FX!)
+        ws_ann = wb.Worksheets(ANNUAL_SHEET)
+        a_l = ws_ann.Range("D2")
+        ah = min(32.0, a_l.Height - 2.0)
+        aw = ah * (340.0 / 120.0)
+        _put_img(ws_ann, tl_p, "PKM_ANN_TL", a_l.Left + 2.0, a_l.Top + 1.0, aw, ah); cnt += 1
+        if not is_pro:
+            a_r = ws_ann.Range("S2")
+            _put_img(ws_ann, tr_p, "PKM_ANN_TR", a_r.Left + a_r.Width - aw - 2.0, a_r.Top + 1.0, aw, ah); cnt += 1
+
+    if hf_p.exists():
+        # 2a. Open-center bespoke Pokémon Hero Frame on Monthly Tracker Hero (`B10:B14`)
+        ws_tr = wb.Worksheets(meta["tracker_sheet"])
+        hb = ws_tr.Range("B10:B14")
+        hside = min(hb.Width - 6.0, hb.Height - 4.0)
+        _put_img(ws_tr, hf_p, "PKM_HERO_FRAME_M",
+                 hb.Left + (hb.Width - hside) / 2.0, hb.Top + (hb.Height - hside) / 2.0, hside, hside)
+        cnt += 1
+        # 2b. Open-center bespoke Pokémon Hero Frame on Annual Hero (`O15:S25`)
+        ws_ann = wb.Worksheets(ANNUAL_SHEET)
+        ab = ws_ann.Range("O15:S25")
+        aside = min(ab.Width - 8.0, ab.Height - 8.0)
+        _put_img(ws_ann, hf_p, "PKM_HERO_FRAME_A",
+                 ab.Left + (ab.Width - aside) / 2.0, ab.Top + (ab.Height - aside) / 2.0, aside, aside)
+        cnt += 1
+
+    # 3. For Pro `.xlsm`: add Achievement FX button on Annual Achievements (`Q2:S2`)!
+    if is_pro:
+        ws_ann = wb.Worksheets(ANNUAL_SHEET)
+        bgr_pri = _hex_to_bgr(meta.get("theme_primary", "#047857"))
+        bgr_dk = _hex_to_bgr(meta.get("theme_primary_dark", "#065F46"))
+        bgr_onp = _hex_to_bgr(meta.get("theme_on_primary", "#FFFFFF"))
+        top_r = ws_ann.Range("Q2:S2")
+        bw = min(136.0, max(106.0, top_r.Width - 4.0))
+        bh = min(22.0, max(17.0, top_r.Height - 6.0))
+        bl = top_r.Left + top_r.Width - bw - 4.0
+        bt = top_r.Top + (top_r.Height - bh) / 2.0
+        _add_pill_button(
+            ws_ann, "BTN_ANNUAL_FX", "✨ Hiệu Ứng Thành Tựu",
+            bl, bt, bw, bh, bgr_pri, bgr_dk, bgr_onp, "BtnAnnualMilestoneFX", font_size=7.8,
+        )
+
+    print(f"      [POKEMON v5.1] Bespoke Borders={cnt}, AnnualFXBtn={int(is_pro)}", flush=True)
+
+
 def _map_anim_to_stack_info(anim_name: str) -> tuple[str, str, bool]:
     """Map legacy `Anim_*` manifest names to v3.6 Pure-ASCII Sprite Stack prefix & `_Calc` stage cell."""
     if anim_name.startswith("Anim_Day"):
@@ -991,6 +1073,7 @@ def enhance_one(xl, meta: dict, capture_previews: bool = True):
         # 6b. Mount Exclusive Holiday Corner Decorations & Chiikawa v5.0 HD Visuals (Banner + Seamless BG Tile + #110 Dance Frames!)
         add_holiday_decor_overlays(wb, meta)
         add_chiikawa_v50_visuals(wb, meta)
+        add_pokemon_v51_borders(wb, meta)
         if edition == "pro_xlsm":
             if stack_slots:
                 sync_initial_pro_sprite_visibility(wb, stack_slots, n_stages=n_stages)

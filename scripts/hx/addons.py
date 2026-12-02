@@ -269,6 +269,143 @@ def add_chiikawa_finale_block(wb, cv: Canvas, tr: TrackerRefs):
 
 
 # --------------------------------------------------------------------------- #
+#  Batch 12 (v5.1 Final): 10 Unique Pokémon Evolution Addon Blocks (#111-#120)
+# --------------------------------------------------------------------------- #
+_PKM_FINAL_COPY = {
+    "pkm_pikachu": (
+        "⚡  PIKACHU ELECTRIC POKÉDEX  •  TIẾN ĐỘ SẠC ĐIỆN 5 TUẦN (PICHU → RAICHU)",
+        "⚡ Ngày Raichu Sạc Đầy (≥75%):", "⚡ Đầy Điện!", "🔋 Ổn Định", "⚡ Sạc Thêm",
+        "⚡ \"Mỗi ô tick là một tia điện nhỏ — tích đủ điện năng để Pichu tiến hóa thành Raichu bùng nổ!\" — Pokédex #111",
+        "⚡  ĐIỂM NHẤN POKÉDEX #111",
+    ),
+    "pkm_charmander": (
+        "🔥  CHARMANDER VOLCANO FORGE  •  NGỌN LỬA KỶ LUẬT 5 TUẦN (CHARMANDER → CHARIZARD)",
+        "🔥 Ngày Lửa Rực Cháy (≥75%):", "🔥 Bùng Cháy!", "🌋 Giữ Lửa", "🔥 Nhóm Lửa",
+        "🔥 \"Ngọn lửa trên đuôi Charmander không bao giờ tắt — rèn kỷ luật mỗi ngày để tung cánh như Charizard!\" — Pokédex #112",
+        "🔥  ĐIỂM NHẤN VOLCANO #112",
+    ),
+    "pkm_bulbasaur": (
+        "🌿  BULBASAUR BOTANICAL DEX  •  NHẬT KÝ THỰC VẬT 5 TUẦN (BULBASAUR → VENUSAUR)",
+        "🌸 Ngày Hoa Nở Rộ (≥75%):", "🌸 Nở Rộ!", "🌿 Xanh Tốt", "🌱 Gieo Mầm",
+        "🌿 \"Hấp thụ ánh nắng kỷ luật từng ngày — nụ hoa nhỏ trên lưng sẽ nở thành đóa Venusaur rực rỡ!\" — Pokédex #113",
+        "🌿  ĐIỂM NHẤN BOTANICAL #113",
+    ),
+    "pkm_squirtle": (
+        "🌊  SQUIRTLE HYDRO TIDE  •  HẢI TRÌNH THỦY QUÂN 5 TUẦN (SQUIRTLE → BLASTOISE)",
+        "🌊 Ngày Sóng Lớn (≥75%):", "🌊 Thủy Pháo!", "💧 Xuôi Dòng", "💧 Khởi Thủy",
+        "🌊 \"Bền bỉ như dòng nước và vững chãi như mai rùa — sẵn sàng khai hỏa Hydro Cannon cùng Blastoise!\" — Pokédex #114",
+        "🌊  ĐIỂM NHẤN HYDRO #114",
+    ),
+    "pkm_gengar": (
+        "👻  GENGAR SHADOW NIGHT (DARK MODE)  •  NHẬT KÝ ĐÊM BÓNG MA 5 TUẦN (GASTLY → GENGAR)",
+        "👻 Ngày Bóng Ma Đỉnh (≥75%):", "👻 Phá Đảo!", "🟣 Lướt Đêm", "🌙 Thức Giấc",
+        "👻 \"Âm thầm rèn kỷ luật trong màn đêm yên tĩnh — để nụ cười Gengar bừng sáng khi chạm mốc 100%!\" — Pokédex #115",
+        "👻  ĐIỂM NHẤN SHADOW #115",
+    ),
+    "pkm_azumarill": (
+        "🫧  AZUMARILL BUBBLE FAIRY  •  NHẬT KÝ BONG BÓNG TIÊN 5 TUẦN (AZURILL → AZUMARILL)",
+        "🫧 Ngày Bong Bóng Sao (≥75%):", "✨ Tỏa Sáng!", "🫧 Êm Dịu", "💧 Bọt Nhẹ",
+        "🫧 \"Nhẹ nhàng, trong trẻo và bền bỉ — mỗi thói quen tốt là một bong bóng tiên đưa bạn bay cao!\" — Pokédex #116",
+        "🫧  ĐIỂM NHẤN FAIRY #116",
+    ),
+    "pkm_blissey": (
+        "💗  BLISSEY POKÉMON CENTER WELLNESS  •  NHẬT KÝ HỒI PHỤC HP 5 TUẦN (HAPPINY → BLISSEY)",
+        "💗 Ngày Đầy HP Wellness (≥75%):", "💗 Đầy HP!", "🩺 Hồi Phục", "🥚 Nghỉ Ngơi",
+        "💗 \"Yêu thương cơ thể & chăm sóc tinh thần mỗi ngày — Blissey luôn sẵn sàng hồi đầy 100% HP cho bạn!\" — Pokédex #117",
+        "💗  ĐIỂM NHẤN WELLNESS #117",
+    ),
+    "pkm_aggron": (
+        "🛡️  AGGRON STEEL BLUEPRINT  •  BẢN VẼ GIÁP THÉP 5 TUẦN (ARON → AGGRON)",
+        "🛡️ Ngày Giáp Titan (≥75%):", "🛡️ Bất Bại!", "⚙️ Rèn Thép", "🔩 Khởi Công",
+        "🛡️ \"Kỷ luật không phải cảm hứng nhất thời — mà là bộ giáp thép titan Aggron được rèn từng ngày!\" — Pokédex #118",
+        "🛡️  ĐIỂM NHẤN STEEL #118",
+    ),
+    "pkm_swampert": (
+        "🧭  SWAMPERT HOENN LAGOON  •  HÀNH TRÌNH ĐẦM PHÁ 5 TUẦN (MUDKIP → SWAMPERT)",
+        "🌊 Ngày Vượt Sóng Hoenn (≥75%):", "🧭 Chinh Phục!", "🌊 Vững Tay", "💧 Xuất Phát",
+        "🧭 \"Dù bão gió hay bùn lầy, Swampert vẫn cảm nhận nhịp sóng và tiến thẳng về đích không chùn bước!\" — Pokédex #119",
+        "🧭  ĐIỂM NHẤN HOENN #119",
+    ),
+    "pkm_serperior": (
+        "👑  SERPERIOR UNOVA ROYALTY (MỐC 120)  •  BIÊN NIÊN SỬ HOÀNG GIA 5 TUẦN (SNIVY → SERPERIOR)",
+        "👑 Ngày Hoàng Gia 120 (≥75%):", "👑 Đăng Quang!", "🌿 Thanh Lịch", "🌱 Vươn Mình",
+        "👑 \"Chốt hạ mốc 120 Template! Giữ phong thái điềm tĩnh, sang trọng và kiên định tuyệt đối như Serperior!\" — Pokédex #120",
+        "👑  ĐIỂM NHẤN ROYALTY #120",
+    ),
+}
+
+
+def add_pokemon_final_block(wb, cv: Canvas, tr: TrackerRefs):
+    t = cv.t
+    r = R_EXTRA
+    cv.row(r, 23)
+    cv.row(r + 1, 26)
+    cv.row(r + 2, 23)
+    cv.row(r + 3, 21)
+    cv.row(r + 4, 21)
+
+    is_dark = (t.slug == "pkm_gengar")
+    hdr_mid, grown_txt, wk_hi, wk_mid, wk_lo, note_txt, hdr_right = _PKM_FINAL_COPY[t.slug]
+    ov = tr.s["overall"]
+
+    # Left Card: Xem Nhanh Tháng Này
+    cv.merge(r, C_NAME, r, C_NAME, f"{t.emoji}  XEM NHANH THÁNG NÀY", bold=True, font_size=9.5, align="center",
+             bg_color=t.primary, font_color=("#F8F7FF" if is_dark else t.on_primary))
+    cv.merge(r + 1, C_NAME, r + 4, C_NAME,
+             f'="Tổng hoàn thành: "&{tr.s["tdone"]}&" / "&{tr.s["tgoal"]}&CHAR(10)&'
+             f'"Hiệu suất TB: "&TEXT({tr.s["avg"]},"0%")&CHAR(10)&'
+             f'"Ngày 100%: "&{tr.s["perfect"]}&" ngày {t.emoji}"',
+             font_size=9.2, bold=True, align="center", text_wrap=True, bg_color=t.card, font_color=t.ink)
+    cv.box(r, C_NAME, r + 4, C_NAME, t.line)
+
+    # Center Header + Live Pokémon Motto Strip
+    cv.merge(r, C_D0, r, C_D31, hdr_mid, bold=True, font_size=9.0, align="center",
+             bg_color=t.primary, font_color=t.on_primary)
+    cv.merge(r + 1, C_D0, r + 1, C_D31, note_txt, bold=True, italic=True, font_size=9.4, align="center",
+             bg_color=t.soft, font_color=(t.primary_dark if is_dark else t.ink))
+    cv.box(r, C_D0, r + 1, C_D31, t.line)
+
+    # 5 Weekly Progress Cards (TUẦN 1..5)
+    rb = tr.calc_row_base
+    for w in range(5):
+        days = week_days(w)
+        c1, c2 = day_col(days[0]), day_col(days[-1])
+        hc = CALC_WK_COL0 + w
+        pct_ref = f"{tr.calc_q}!{acell(rb + 2, hc)}"
+        done_ref = f"{tr.calc_q}!{acell(rb + 0, hc)}"
+        tot_ref = f"{tr.calc_q}!{acell(rb + 1, hc)}"
+        cv.merge(r + 2, c1, r + 2, c2, f"TUẦN {w + 1}  ({days[0]}–{days[-1]})", bold=True, font_size=8.5,
+                 align="center", bg_color=t.week_head[w], font_color=t.week_on[w])
+        cv.merge(r + 3, c1, r + 3, c2, f"={pct_ref}", bold=True, font_size=12, align="center",
+                 num_format="0%", bg_color=t.card, font_color=t.ink)
+        cv.merge(r + 4, c1, r + 4, c2,
+                 f'=IF({pct_ref}>=0.85,"{wk_hi}",IF({pct_ref}>=0.55,"{wk_mid}","{wk_lo}"))&" ("&{done_ref}&"/"&{tot_ref}&")"',
+                 font_size=8.0, bold=True, align="center", bg_color=t.week_tint[w], font_color=t.ink)
+        cv.box(r + 2, c1, r + 4, c2, t.line)
+
+    # Right Side Stats Card (100% Pokémon-Specific & Dark-Mode Safe!)
+    C_RE = tr.c_right_end
+    cv.merge(r, C_R0, r, C_RE, hdr_right, bold=True, font_size=8.6, align="center",
+             bg_color=("#6D28D9" if is_dark else t.primary), font_color="#FFFFFF")
+    cv.merge(r + 1, C_R0, r + 1, C_R0 + 2, grown_txt, font_size=8.6, bold=True, align="left",
+             indent=1, bg_color=t.card, font_color=t.primary_dark)
+    cv.merge(r + 1, C_R0 + 3, r + 1, C_RE, f'={tr.s["grown"]}&" / "&{tr.s["dim"]}', bold=True,
+             font_size=10.5, align="center", bg_color=t.card, font_color=t.ink)
+    cv.merge(r + 2, C_R0, r + 2, C_R0 + 2, "Chuỗi kỷ luật cao nhất:", font_size=8.8, align="left",
+             indent=1, bg_color=t.card, font_color=t.muted)
+    cv.merge(r + 2, C_R0 + 3, r + 2, C_RE, f'={tr.s["best"]}&" ngày 🔥"', bold=True, font_size=10,
+             align="center", bg_color=t.card, font_color=t.ink)
+    cv.merge(r + 3, C_R0, r + 3, C_R0 + 2, "Chuỗi hiện tại tốt nhất:", font_size=8.8, align="left",
+             indent=1, bg_color=t.card, font_color=t.muted)
+    cv.merge(r + 3, C_R0 + 3, r + 3, C_RE, f'={tr.s["bestcur"]}&" ngày"', bold=True, font_size=10,
+             align="center", bg_color=t.card, font_color=t.ink)
+    cv.merge(r + 4, C_R0, r + 4, C_RE,
+             f'=IF({ov}>=0.8,"🏆 Xuất sắc ("&TEXT({ov},"0%")&")!",IF({ov}>=0.5,"✨ Đang tiến hóa ("&TEXT({ov},"0%")&")","{t.emoji} Tiếp tục rèn luyện!"))',
+             italic=True, bold=True, font_size=8.4, align="center", bg_color=t.soft, font_color=t.primary_dark)
+    cv.box(r, C_R0, r + 4, C_RE, t.line)
+
+
+# --------------------------------------------------------------------------- #
 #  Template 3 (Rainbow Executive): 5 Weekly Donut Charts + Weekly Habits + Notes
 # --------------------------------------------------------------------------- #
 def add_rainbow_bottom_blocks(wb, cv: Canvas, tr: TrackerRefs):
