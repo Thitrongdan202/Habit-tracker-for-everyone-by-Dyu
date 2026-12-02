@@ -2158,7 +2158,7 @@ ANNUAL_LORE: dict[str, dict] = {
             ("🎯  Chinh Phục Mục Tiêu Năm", "Hoàn thành ≥ 50% mục tiêu Yearly Goals"),
             ("👑  Bậc Thầy Điện Quang Raichu", "Đạt ≥ 80% cả năm hoặc ≥ 250 ngày ≥ 75%"),
         ],
-        ("⚡ Who's That Pokémon? Khởi động nào!", "🔋 Đang nạp đầy thanh năng lượng!", "⚡ Pikachu tăng tốc tia sét!", "👑 RAICHU THUNDERBOLT 100%!"),
+        ("🥚 Trứng điện Pikachu đã sẵn sàng!", "🔋 Đang nạp đầy thanh năng lượng!", "⚡ Pikachu tăng tốc tia sét!", "👑 RAICHU THUNDERBOLT 100%!"),
     ),
     # 112 - Charmander Volcano Forge
     "pkm_charmander": _lore(

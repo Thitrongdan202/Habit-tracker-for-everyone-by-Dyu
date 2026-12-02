@@ -227,46 +227,21 @@ def make_theme_borders(slug: str, pri: tuple, sec: tuple, kind: str):
     # 2) Banner Top-Right = crisp horizontal mirror of TL
     tr_out = tl_out.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
     tr_out.save(BORDER_DIR / f"{slug}_banner_tr.png", optimize=True)
-
-    # 3) Hero Open-Center Frame (720x720 -> 360x360) with matching corner trims (center 100% transparent!)
-    S = 720
-    hf = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    hd = ImageDraw.Draw(hf)
-    # Thin outer double frame
-    hd.rounded_rectangle([14, 14, S - 14, S - 14], radius=34, outline=(*pri, 215), width=8)
-    hd.rounded_rectangle([28, 28, S - 28, S - 28], radius=26, outline=(*sec, 175), width=4)
-    # Corner accents on all 4 corners (open center stays 100% clear for Pokémon Hero!)
-    corners = [(48, 48), (S - 48, 48), (48, S - 48), (S - 48, S - 48)]
-    for cx, cy in corners:
-        if kind == "electric":
-            hd.ellipse([cx - 22, cy - 22, cx + 22, cy + 22], fill=(*sec, 235), outline=(*pri, 245), width=4)
-            _draw_star(hd, cx, cy, 13, (255, 255, 255, 245))
-        elif kind == "steel":
-            hd.polygon([(cx, cy - 22), (cx + 22, cy), (cx, cy + 22), (cx - 22, cy)], fill=(*pri, 240), outline=(*sec, 245))
-            hd.ellipse([cx - 7, cy - 7, cx + 7, cy + 7], fill=(*sec, 250))
-        elif kind == "heal":
-            hd.ellipse([cx - 22, cy - 22, cx + 22, cy + 22], fill=(255, 255, 255, 240), outline=(*pri, 245), width=4)
-            hd.rectangle([cx - 5, cy - 13, cx + 5, cy + 13], fill=(*pri, 245))
-            hd.rectangle([cx - 13, cy - 5, cx + 13, cy + 5], fill=(*pri, 245))
-        elif kind in ("grass", "royal"):
-            hd.ellipse([cx - 20, cy - 20, cx + 20, cy + 20], fill=(*sec, 230), outline=(*pri, 245), width=4)
-            _draw_star(hd, cx, cy, 14, (255, 251, 235, 245))
-        else:
-            hd.ellipse([cx - 18, cy - 18, cx + 18, cy + 18], fill=(*sec, 215), outline=(*pri, 245), width=4)
-            hd.ellipse([cx - 7, cy - 7, cx + 7, cy + 7], fill=(255, 255, 255, 230))
-    hf.resize((360, 360), Image.Resampling.LANCZOS).save(BORDER_DIR / f"{slug}_hero_frame.png", optimize=True)
+    # Remove any old hero_frame PNG (floating hero frames are strictly banned!)
+    old_hf = BORDER_DIR / f"{slug}_hero_frame.png"
+    if old_hf.exists():
+        old_hf.unlink()
 
 
 def build_single_pokemon_gif(out_name: str, slug: str, title: str, bg_rgb: tuple, pri: tuple, sec: tuple, ink: tuple, kind: str) -> Path:
-    """Create <= 250 KB animated evolution GIF showing S0 (Silhouette) -> S5 (Ultimate + elemental sparks)."""
+    """Create <= 250 KB animated evolution GIF showing S0 (Pokémon Egg) -> S5 (Ultimate + elemental sparks)."""
     GIF_DIR.mkdir(parents=True, exist_ok=True)
     W, H = 300, 340
     stages = [Image.open(ASSETS_DIR / slug / f"stage_{k}.png").convert("RGBA") for k in range(6)]
-    hero_frame = Image.open(BORDER_DIR / f"{slug}_hero_frame.png").convert("RGBA").resize((226, 226), Image.Resampling.LANCZOS)
     pcts = [0, 20, 45, 70, 90, 100]
     st_labels = [
-        "0% — Who's That Pokémon?",
-        "20% — Stage 1 Awakened!",
+        "0% — Pokémon Egg Ready!",
+        "20% — Stage 1 Hatched!",
         "45% — Stage 2 Evolving...",
         "70% — Stage 3 Growing Strong!",
         "90% — Stage 4 Almost Max!",
@@ -284,16 +259,12 @@ def build_single_pokemon_gif(out_name: str, slug: str, title: str, bg_rgb: tuple
     def _render_frame(st_idx: int, bounce_dy: int = 0, spark_phase: int = -1) -> Image.Image:
         im = Image.new("RGBA", (W, H), (*bg_rgb, 255))
         dr = ImageDraw.Draw(im)
-        # Top header pill
         dr.rounded_rectangle([10, 8, W - 10, 36], radius=10, fill=(*pri, 255))
         dr.text((18, 13), title[:34], fill=(255, 255, 255), font=f_title)
-        # Hero card backdrop
-        card_bg = (34, 28, 61, 255) if kind == "ghost" else (255, 255, 255, 235)
-        dr.rounded_rectangle([37, 46, 263, 272], radius=18, fill=card_bg)
-        # Sprite centered
-        sp = stages[st_idx].resize((202, 202), Image.Resampling.LANCZOS)
-        im.alpha_composite(sp, (49, 58 + bounce_dy))
-        im.alpha_composite(hero_frame, (37, 46))
+        card_bg = (34, 28, 61, 255) if kind == "ghost" else (255, 255, 255, 240)
+        dr.rounded_rectangle([35, 44, 265, 274], radius=18, fill=card_bg, outline=(*pri, 225), width=3)
+        sp = stages[st_idx].resize((208, 208), Image.Resampling.LANCZOS)
+        im.alpha_composite(sp, (46, 55 + bounce_dy))
 
         # Elemental spark burst on S5 celebration frames!
         if spark_phase >= 0:
@@ -386,10 +357,10 @@ def build_master_showcase_gif() -> Path:
 
 
 def main():
-    print("=== 1) GENERATING 10 UNIQUE POKEMON BORDER SETS (30 PNG RGBA) ===")
+    print("=== 1) GENERATING 10 UNIQUE POKEMON BANNER CORNER SETS (20 PNG RGBA, 0 hero_frame) ===")
     for out_name, slug, title, bg_rgb, pri, sec, ink, kind in PKM_THEMES:
         make_theme_borders(slug, pri, sec, kind)
-        print(f"  ✓ {slug}: banner_tl + banner_tr + hero_frame")
+        print(f"  ✓ {slug}: banner_tl + banner_tr (no hero_frame)")
 
     print("\n=== 2) GENERATING 10 EVOLUTION GIFs (<= 250 KB EACH) + 1 MASTER SHOWCASE GIF ===")
     for out_name, slug, title, bg_rgb, pri, sec, ink, kind in PKM_THEMES:

@@ -322,8 +322,8 @@ def audit_pc_static(path: Path, num: int, slug: str, is_pro: bool) -> list[str]:
     errs = []
     with zipfile.ZipFile(path, "r") as zf:
         media = [n for n in zf.namelist() if n.startswith("xl/media/")]
-        if len(media) < 9:  # 6 sprites + 3 bespoke Pokémon border PNGs (tl, tr, hero_frame)
-            errs.append(f"{path.name}: media count {len(media)} < 9")
+        if len(media) < 8:  # 6 sprites + 2 compact banner corner PNGs (tl, tr)
+            errs.append(f"{path.name}: media count {len(media)} < 8")
 
     wb = openpyxl.load_workbook(path, data_only=False)
     try:
@@ -479,7 +479,10 @@ def audit_live_com_and_vba() -> tuple[list[str], dict]:
                         errs.append(f"[PROT] {src.name}::{ws.Name} ProtectContents=False")
                     if kind in ("pro", "offline"):
                         for j in range(1, ws.Shapes.Count + 1):
-                            if str(ws.Shapes(j).Name or "").startswith("PKM_"):
+                            sn = str(ws.Shapes(j).Name or "")
+                            if sn.startswith("PKM_HERO_FRAME"):
+                                errs.append(f"[BANNED FRAME] {src.name}::{ws.Name} still has {sn}!")
+                            elif sn.startswith("PKM_"):
                                 border_hits += 1
 
                     ur = ws.UsedRange
@@ -506,8 +509,8 @@ def audit_live_com_and_vba() -> tuple[list[str], dict]:
                                 )
 
                 if kind in ("pro", "offline"):
-                    if border_hits < 5:
-                        errs.append(f"[BORDERS] {src.name}: PKM_* border shapes={border_hits} < 5")
+                    if border_hits < 3:
+                        errs.append(f"[BORDERS] {src.name}: PKM_* banner accent shapes={border_hits} < 3")
                     else:
                         summary["borders_verified"] += 1
 
@@ -544,16 +547,109 @@ def audit_live_com_and_vba() -> tuple[list[str], dict]:
     return errs, summary
 
 
+def capture_verify_sheet_excel():
+    """Capture live Excel COM screenshots of Monthly B1:P24 + Daily Tasks A1:I28 for #111, #116, #118
+    on isolated %TEMP% copies and stitch into previews/assets_verify_pokemon_fix.jpg!"""
+    from PIL import Image, ImageDraw, ImageFont, ImageGrab
+
+    targets = [
+        ("#111 Pikachu Electric Pokédex (Pro)",   PRO_DIR / "111_Pokemon_Pikachu_Electric_Pokedex_Pro.xlsm"),
+        ("#116 Azumarill Bubble Fairy (Pro)",     PRO_DIR / "116_Pokemon_Azumarill_Bubble_Fairy_Pro.xlsm"),
+        ("#118 Aggron Steel Blueprint (Pro)",     PRO_DIR / "118_Pokemon_Aggron_Steel_Blueprint_Pro.xlsm"),
+    ]
+    tmp_dir = Path(tempfile.mkdtemp(prefix="v51_verify_shot_"))
+    xl = _open_excel()
+    xl.Visible = False
+    panels: list[tuple[str, Image.Image, Image.Image]] = []
+
+    def _grab(ws, rng_str: str) -> Image.Image:
+        ws.Activate()
+        time.sleep(0.18)
+        for _ in range(5):
+            try:
+                ws.Range(rng_str).CopyPicture(Appearance=1, Format=2)
+                time.sleep(0.28)
+                im = ImageGrab.grabclipboard()
+                if isinstance(im, Image.Image):
+                    return im.convert("RGB")
+            except Exception:
+                pass
+            time.sleep(0.3)
+        raise RuntimeError(f"Failed to grab {ws.Name}!{rng_str}")
+
+    try:
+        for label, src in targets:
+            dst = tmp_dir / src.name
+            shutil.copy2(src, dst)
+            wb = xl.Workbooks.Open(str(dst.resolve()), UpdateLinks=0, ReadOnly=True)
+            try:
+                xl.ScreenUpdating = True
+                xl.CalculateFull()
+                time.sleep(0.3)
+                ws_tr = next(
+                    wb.Worksheets(i) for i in range(1, wb.Worksheets.Count + 1)
+                    if wb.Worksheets(i).Name not in HIDDEN_SHEETS
+                    and wb.Worksheets(i).Name not in (GUIDE_SHEET, DAILY_SHEET, GOALS_SHEET, ANNUAL_SHEET)
+                )
+                ws_dt = wb.Worksheets(DAILY_SHEET)
+                im_m = _grab(ws_tr, "B1:P24")
+                im_d = _grab(ws_dt, "A1:I28")
+                panels.append((label, im_m, im_d))
+                print(f"  ✓ Captured live Excel views for {label}: Monthly={im_m.size}, Daily={im_d.size}")
+            finally:
+                wb.Close(SaveChanges=False)
+    finally:
+        _close_excel(xl)
+        shutil.rmtree(tmp_dir, ignore_errors=True)
+
+    # Compose crisp high-res verification sheet
+    row_h = 460
+    pad = 16
+    hdr_h = 56
+    W = 1680
+    H = hdr_h + len(panels) * (row_h + 34 + pad) + 32
+    sheet = Image.new("RGB", (W, H), (242, 245, 250))
+    dr = ImageDraw.Draw(sheet)
+    try:
+        f_t = ImageFont.truetype(r"C:\Windows\Fonts\segoeuib.ttf", 22)
+        f_l = ImageFont.truetype(r"C:\Windows\Fonts\segoeuib.ttf", 16)
+    except Exception:
+        f_t = f_l = ImageFont.load_default()
+
+    dr.rectangle([0, 0, W, hdr_h - 4], fill=(22, 28, 44))
+    dr.text((18, 13), "LIVE EXCEL VERIFICATION (#111 PIKACHU, #116 AZUMARILL, #118 AGGRON) — 0 OVERLAP, EGG S0, 4x ANIME SR", fill=(255, 244, 214), font=f_t)
+
+    for idx, (label, im_m, im_d) in enumerate(panels):
+        y = hdr_h + idx * (row_h + 34 + pad)
+        dr.text((18, y + 4), f"{label}  —  Left: Monthly Tracker (B1:P24)   |   Right: Nhiệm Vụ Ngày (A1:I28)", fill=(24, 32, 48), font=f_l)
+        y_img = y + 30
+        # Fit Monthly into 1040 x row_h, Daily into 580 x row_h
+        for img, x0, max_w in ((im_m, 18, 1040), (im_d, 1076, 586)):
+            sc = min(max_w / img.width, row_h / img.height)
+            nw, nh = int(img.width * sc), int(img.height * sc)
+            r_im = img.resize((nw, nh), Image.Resampling.LANCZOS)
+            sheet.paste(r_im, (x0, y_img))
+            dr.rectangle([x0, y_img, x0 + nw, y_img + nh], outline=(148, 163, 184), width=2)
+
+    out_p = ROOT / "previews" / "assets_verify_pokemon_fix.jpg"
+    sheet.save(out_p, quality=93, optimize=True)
+    print(f"✓ Saved Live Excel Verification Image: {out_p} ({out_p.stat().st_size:,} B, {sheet.size})")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--autofit", action="store_true")
     ap.add_argument("--audit", action="store_true")
+    ap.add_argument("--verify-shot", action="store_true")
     args = ap.parse_args()
-    if not args.autofit and not args.audit:
+    if not args.autofit and not args.audit and not args.verify_shot:
         args.audit = True
 
     if args.autofit:
         run_autofit_pc_v51()
+
+    if args.verify_shot:
+        capture_verify_sheet_excel()
 
     if args.audit:
         all_errs = []

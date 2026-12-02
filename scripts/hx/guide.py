@@ -396,10 +396,10 @@ def build_guide(wb, styles: Styles, tracker_sheet: str, extra_tabs: list[tuple[s
             ]
             stage_meta = [(f"S{i} • {snames[i]}", pct_subs[i]) for i in range(7)]
         elif is_pkm_v51:
-            snames = t.stage_names or ["Silhouette", "Dạng 1", "Trung Gian 1→2", "Dạng 2", "Trung Gian 2→3", "Tối Thượng"]
+            snames = t.stage_names or ["Trứng Pokémon", "Dạng 1", "Trung Gian 1→2", "Dạng 2", "Trung Gian 2→3", "Tối Thượng"]
             stage_meta = [
-                (f"S0 • {snames[0]}", "0% (Who's That Pokémon?)"),
-                (f"S1 • {snames[1]}", "1% – 24% (Dạng 1 Khởi Đầu)"),
+                (f"S0 • {snames[0]}", "0% (Trứng Pokémon Độc Bản)"),
+                (f"S1 • {snames[1]}", "1% – 24% (Dạng 1 Nở Trứng)"),
                 (f"S2 • {snames[2]}", "25% – 49% (Tiến Hóa 1 → 2)"),
                 (f"S3 • {snames[3]}", "50% – 74% (Dạng 2 Trưởng Thành)"),
                 (f"S4 • {snames[4]}", "75% – 99% (Tiến Hóa 2 → 3)"),

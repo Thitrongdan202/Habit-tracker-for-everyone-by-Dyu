@@ -10,7 +10,7 @@
   <tr>
     <td width="74%" valign="middle">
       <p><b>⚡👑 CHỐT MỐC TRÒN 120 TEMPLATE MIỄN PHÍ MÃI MÃI CHO CỘNG ĐỒNG (480 tệp đủ 4 phiên bản)!</b> — Bộ Digital Planner &amp; Vocabulary Tracker với <b>735 ảnh hoạt ảnh HD</b> tiến hóa <code>0% → 100%</code>: <b>10 Bộ Pokémon Evolution Final (#111–#120)</b>, <b>9 Bộ Chiikawa Grand Finale (#102–#110)</b>, <b>#101 Shota Mèo Cợt Nhả</b>, <b>5 Chiikawa Vocabulary (#96–#100)</b>, <b>15 Lễ Hội (#81–#95)</b>, <b>10 Gấu Dâu Lotso (#71–#80)</b>, <b>10 Hải Ly Loopy (#61–#70)</b>, <b>13 Capybara Chill (#48–#60)</b>, <b>12 Digimon 7–8 cấp (#36–#47)</b>, Thú cưng Kawaii, Alpaca, Gấu trúc, Shiba/Akita &amp; Hoa lá!</p>
-      <p><b>⚡ MỚI v5.1 FINAL — Pokémon Evolution Collection (#111–#120, Mốc 120 Template):</b> Bổ sung <b>10 siêu phẩm tiến hóa Pokémon độc bản</b> (từ <i>Silhouette "Who's That Pokémon?" 0%</i> → 5 dạng tiến hóa liên mạch → <i>Hào quang nguyên tố 100%</i>, artwork fan-art từ <b>In-Progress Pokémon</b>), <b>10 bộ khung viền Pokémon vẽ riêng</b>, <b>#115 Gengar Dark Mode</b>, <b>#120 Serperior Boss Vương Miện Lá Vàng</b> và <b>10 động cơ hiệu ứng VBA hoàn toàn độc lập</b>!</p>
+      <p><b>⚡ MỚI v5.1 FINAL — Pokémon Evolution Collection (#111–#120, Mốc 120 Template):</b> Bổ sung <b>10 siêu phẩm tiến hóa Pokémon độc bản</b> (từ <i>Trứng Pokémon vẽ riêng 0%</i> → 5 dạng tiến hóa <b>upscale 4× Real-ESRGAN Anime</b> sắc nét → <i>Hào quang nguyên tố 100%</i>, artwork fan-art từ <b>In-Progress Pokémon</b>), họa tiết góc banner Pokémon gọn gàng, <b>#115 Gengar Dark Mode</b>, <b>#120 Serperior Boss Vương Miện Lá Vàng</b> và <b>10 động cơ hiệu ứng VBA hoàn toàn độc lập</b>!</p>
       <p><b>Nền tảng v4.2 → v5.1:</b> Hệ thống <b>Typography 3 tầng</b> (chỉ dùng Whitelist font dễ đọc, tự động PIL Auto-Fit <code>≤ 88%</code> chống tràn chữ, chuẩn Unicode tiếng Việt 0 vỡ dấu) và đồng bộ bản quyền <code>© 2026 Dyu (Thân Trọng Duy)</code>.</p>
       <p>Dùng mượt <b>100% Offline trên Microsoft Excel (Windows & Mac)</b> — bản Pro siêu mượt (<code>&lt;150ms</code>, hiệu ứng độc quyền từng theme, tự lưu nhiều Tháng/Ngày/Năm, <code>Ctrl+Z</code> Undo), bản Offline không Macro cho mọi đời Excel 2016–365, kèm bản Google Sheets &amp; Mobile Portrait.</p>
       <p>🌟 Nếu bộ 120 template giúp bạn duy trì thói quen &amp; học tập vui hơn mỗi ngày, hãy bấm tặng repo một nút <b>⭐ Star</b> ở góc trên bên phải để tiếp thêm động lực cho Dyu nhé!</p>
@@ -94,8 +94,8 @@ Nếu bạn không quen mở PowerShell/Terminal, tải trực tiếp ngay trên
 
 > 🎨 **Ghi nguồn Artwork (Credits):** *Artwork: **In-Progress Pokémon** ([inprogresspokemon.tumblr.com](https://inprogresspokemon.tumblr.com/)) • Fan-made phi thương mại (Pokémon © Nintendo / Creatures Inc. / GAME FREAK).*
 
-- **✨ 6 Giai Đoạn Tiến Hóa Liền Mạch (`0% → 100%`, 60 Sprites `800×800` RGBA, KHÔNG dùng Pokéball):** Bắt đầu từ **`S0 (0%)` Silhouette bóng mờ *"Who's That Pokémon?"*** theo bảng màu riêng → tiến hóa mượt qua 4 dạng trung gian → **`S5 (100% MAX)` dạng tối thượng kèm vòng hào quang nguyên tố phát sáng nhẹ**!
-- **🖼️ 10 Bộ Khung Viền Pokémon Vẽ Riêng & 10 Động Cơ VBA Độc Bản (`Pro .xlsm`):** Từ khung máy Pokédex 3 đèn LED (`#111`), vảy rồng & HP Bar (`#112`), dây leo lá xanh (`#113`), **Dark Mode khói ma tím `#115 Gengar`**, cánh thiên thần Pokémon Center (`#117`), giáp thép đinh tán 45° (`#118`) tới **Boss Chốt Hạ `#120 Serperior` viền Art-Nouveau Vàng Kim + Leaf Storm Coronation**!
+- **✨ 6 Giai Đoạn Tiến Hóa Liền Mạch (`0% → 100%`, 60 Sprites `800×800` RGBA, KHÔNG dùng Pokéball):** Bắt đầu từ **`S0 (0%)` Trứng Pokémon độc bản vẽ cel-shading `1600px` siêu nét** theo đúng nguyên tố → tiến hóa mượt qua 5 dạng xử lý **4× `RealESRGAN_x4plus_anime_6B`** sắc nét sạch rác → **`S5 (100% MAX)` dạng tối thượng kèm vòng hào quang nguyên tố phát sáng nhẹ**!
+- **🖼️ Họa Tiết Góc Banner Pokémon Gọn Gàng & 10 Động Cơ VBA Độc Bản (`Pro .xlsm`):** Từ đèn LED Pokédex (`#111`), vảy rồng & HP Bar (`#112`), dây leo lá xanh (`#113`), **Dark Mode khói ma tím `#115 Gengar`**, cánh thiên thần Pokémon Center (`#117`), giáp thép đinh tán 45° (`#118`) tới **Boss Chốt Hạ `#120 Serperior` hoa văn Art-Nouveau Vàng Kim + Leaf Storm Coronation**!
 
 <p align="center">
   <img src="assets/previews/pokemon/pokemon_final_111_120_preview.gif" width="92%" alt="Pokémon Evolution Final Collection #111-#120 Showcase GIF"/>
@@ -121,7 +121,7 @@ Nếu bạn không quen mở PowerShell/Terminal, tải trực tiếp ngay trên
 <details>
 <summary>🎨 Xem trọn bộ Contact Sheet 60 Sprites Pokémon 800×800 (#111–#120, kèm preview 44px)</summary>
 
-![Pokémon Evolution Final Collection Contact Sheet #111-#120](previews/assets_contact_sheet_pokemon_111_120.jpg)
+![Pokémon Evolution Final Collection Contact Sheet #111-#120](previews/assets_contact_sheet_pokemon_111_120_v2.jpg)
 
 </details>
 

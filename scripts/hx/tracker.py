@@ -610,16 +610,16 @@ def build_tracker(wb, styles: Styles, cv: Canvas, spec: TrackerSpec, ws_calc=Non
         elif t.slug.startswith("pkm_"):
             cv.col(C_NAME, 42.5)
             pkm_b6 = {
-                "pkm_pikachu":    ("⚡ 100% Raichu Sạc Đầy!", "⚡ Sét mạnh mẽ", "🔋 Đang tích điện", "⚡ Pichu thức giấc", "⚡ Who's That Pokémon?"),
-                "pkm_charmander": ("🔥 100% Charizard Tung Cánh!", "🔥 Lửa cháy bừng", "🌋 Giữ ngọn lửa", "🔥 Nhóm lửa nhỏ", "🔥 Who's That Pokémon?"),
-                "pkm_bulbasaur":  ("🌸 100% Venusaur Nở Hoa!", "🌿 Nụ hoa hé sắc", "🌱 Lá xanh vươn cao", "🌱 Gieo hạt mầm", "🌿 Who's That Pokémon?"),
-                "pkm_squirtle":   ("🌊 100% Blastoise Thủy Pháo!", "🌊 Sóng lớn dâng cao", "💧 Dòng chảy đều", "💧 Giọt nước đầu", "🌊 Who's That Pokémon?"),
-                "pkm_gengar":     ("👻 100% Gengar Làm Chủ Đêm!", "🟣 Bóng ma bứt phá", "🌙 Haunter tỉnh giấc", "👻 Khói tím lan tỏa", "👻 Who's That Pokémon?"),
-                "pkm_azumarill":  ("🫧 100% Azumarill Tỏa Sáng!", "✨ Bong bóng lấp lánh", "🫧 Marill vui vẻ", "💧 Bọt nước nhẹ", "🫧 Who's That Pokémon?"),
-                "pkm_blissey":    ("💗 100% Blissey Hồi Đầy HP!", "🩺 Năng lượng tràn đầy", "🌸 Chansey chăm sóc", "🥚 Hạt mầm bình an", "💗 Who's That Pokémon?"),
-                "pkm_aggron":     ("🛡️ 100% Aggron Giáp Titan!", "⚙️ Rèn thép cực đỉnh", "🔩 Lairon vững chãi", "⚙️ Aron khởi động", "🛡️ Who's That Pokémon?"),
-                "pkm_swampert":   ("🧭 100% Swampert Vượt Sóng!", "🌊 Đầm phá bùng nổ", "💧 Marshtomp sẵn sàng", "🌊 Mudkip xuất phát", "🧭 Who's That Pokémon?"),
-                "pkm_serperior":  ("👑 100% Serperior Đăng Quang!", "✨ Vương miện lá vàng", "🌿 Servine thanh lịch", "🌱 Snivy vươn mình", "👑 Who's That Pokémon?"),
+                "pkm_pikachu":    ("⚡ 100% Raichu Sạc Đầy!", "⚡ Sét mạnh mẽ", "🔋 Đang tích điện", "⚡ Pichu nở trứng", "🥚 Trứng Điện Sẵn Sàng!"),
+                "pkm_charmander": ("🔥 100% Charizard Tung Cánh!", "🔥 Lửa cháy bừng", "🌋 Giữ ngọn lửa", "🔥 Charmander nở trứng", "🥚 Trứng Lửa Ấm Áp!"),
+                "pkm_bulbasaur":  ("🌸 100% Venusaur Nở Hoa!", "🌿 Nụ hoa hé sắc", "🌱 Lá xanh vươn cao", "🌱 Bulbasaur nở trứng", "🥚 Trứng Mầm Xanh!"),
+                "pkm_squirtle":   ("🌊 100% Blastoise Thủy Pháo!", "🌊 Sóng lớn dâng cao", "💧 Dòng chảy đều", "💧 Squirtle nở trứng", "🥚 Trứng Thủy Quân!"),
+                "pkm_gengar":     ("👻 100% Gengar Làm Chủ Đêm!", "🟣 Bóng ma bứt phá", "🌙 Haunter tỉnh giấc", "👻 Gastly nở trứng", "🥚 Trứng Bóng Ma!"),
+                "pkm_azumarill":  ("🫧 100% Azumarill Tỏa Sáng!", "✨ Bong bóng lấp lánh", "🫧 Marill vui vẻ", "💧 Azurill nở trứng", "🥚 Trứng Bong Bóng!"),
+                "pkm_blissey":    ("💗 100% Blissey Hồi Đầy HP!", "🩺 Năng lượng tràn đầy", "🌸 Chansey chăm sóc", "🥚 Happiny nở trứng", "🥚 Trứng Hồi Phục HP!"),
+                "pkm_aggron":     ("🛡️ 100% Aggron Giáp Titan!", "⚙️ Rèn thép cực đỉnh", "🔩 Lairon vững chãi", "⚙️ Aron nở trứng", "🥚 Trứng Thép Titan!"),
+                "pkm_swampert":   ("🧭 100% Swampert Vượt Sóng!", "🌊 Đầm phá bùng nổ", "💧 Marshtomp sẵn sàng", "🌊 Mudkip nở trứng", "🥚 Trứng Hoenn Lagoon!"),
+                "pkm_serperior":  ("👑 100% Serperior Đăng Quang!", "✨ Vương miện lá vàng", "🌿 Servine thanh lịch", "🌱 Snivy nở trứng", "🥚 Trứng Hoàng Gia 120!"),
             }[t.slug]
             b6_formula = (
                 f'=IF({ov}>=0.999,"{pkm_b6[0]}",'

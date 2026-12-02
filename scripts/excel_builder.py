@@ -4215,7 +4215,7 @@ TEMPLATES: list[TemplateDef] = [
         stem="111_Pokemon_Pikachu_Electric_Pokedex", short_key="111_pkm_pikachu",
         theme=Theme(
             slug="pkm_pikachu", name="PIKACHU ELECTRIC POKÉDEX", emoji="⚡",
-            tagline_vi="Phong cách máy Pokédex đỏ-vàng sét! Tiến hóa 6 cấp từ Silhouette → Pichu → Pikachu → Raichu + Thunderbolt Surge!",
+            tagline_vi="Phong cách máy Pokédex đỏ-vàng sét! Tiến hóa 6 cấp từ Trứng Pokémon → Pichu → Pikachu → Raichu + Thunderbolt Surge!",
             page="#FFFDF2", card="#FFFFFF", ink="#292524", muted="#78716C", line="#FDE68A",
             primary="#DC2626", primary_dark="#991B1B", on_primary="#FFFFFF", soft="#FEF9C3",
             chart_fill="#FDE047", chart_line="#DC2626", chart_kind="area",
@@ -4228,7 +4228,7 @@ TEMPLATES: list[TemplateDef] = [
             hero_header_bg="#DC2626", hero_header_fg="#FEF08A",
             chart_title="PIKACHU ELECTRIC POKÉDEX • CÔNG SUẤT NĂNG LƯỢNG",
             num_stages=6,
-            stage_names=["Who's That?", "Pichu", "Pichu → Pikachu", "Pikachu", "Pikachu → Raichu", "Raichu MAX!"],
+            stage_names=["Trứng Pokémon", "Pichu", "Pichu → Pikachu", "Pikachu", "Pikachu → Raichu", "Raichu MAX!"],
         ),
         tracker_name="⚡ Pikachu Pokédex",
         habits=[
@@ -4250,7 +4250,7 @@ TEMPLATES: list[TemplateDef] = [
         stem="112_Pokemon_Charmander_Volcano_Forge", short_key="112_pkm_charmander",
         theme=Theme(
             slug="pkm_charmander", name="CHARMANDER VOLCANO FORGE", emoji="🔥",
-            tagline_vi="Lò rèn núi lửa rực cháy! Tiến hóa 6 cấp từ Silhouette → Charmander → Charmeleon → Charizard + Blaze Inferno Burst!",
+            tagline_vi="Lò rèn núi lửa rực cháy! Tiến hóa 6 cấp từ Trứng Pokémon → Charmander → Charmeleon → Charizard + Blaze Inferno Burst!",
             page="#FFF7ED", card="#FFFFFF", ink="#3B1A0D", muted="#9A5B3E", line="#FED7AA",
             primary="#EA580C", primary_dark="#9A3412", on_primary="#FFFFFF", soft="#FFEDD5",
             chart_fill="#FDBA74", chart_line="#B91C1C", chart_kind="column",
@@ -4263,7 +4263,7 @@ TEMPLATES: list[TemplateDef] = [
             hero_header_bg="#B91C1C", hero_header_fg="#FEF3C7",
             chart_title="VOLCANO FORGE • CƯỜNG ĐỘ NGỌN LỬA KỶ LUẬT",
             num_stages=6,
-            stage_names=["Who's That?", "Charmander", "Charmander → II", "Charmeleon", "Charmeleon → III", "Charizard MAX!"],
+            stage_names=["Trứng Pokémon", "Charmander", "Charmander → II", "Charmeleon", "Charmeleon → III", "Charizard MAX!"],
         ),
         tracker_name="🔥 Charmander Forge",
         habits=[
@@ -4298,7 +4298,7 @@ TEMPLATES: list[TemplateDef] = [
             hero_header_bg="#15803D", hero_header_fg="#FCE7F3",
             chart_title="BOTANICAL DEX • NHỊP QUANG HỢP & NỞ HOA",
             num_stages=6,
-            stage_names=["Who's That?", "Bulbasaur", "Bulbasaur → II", "Ivysaur", "Ivysaur → III", "Venusaur MAX!"],
+            stage_names=["Trứng Pokémon", "Bulbasaur", "Bulbasaur → II", "Ivysaur", "Ivysaur → III", "Venusaur MAX!"],
         ),
         tracker_name="🌿 Bulbasaur Dex",
         habits=[
@@ -4333,7 +4333,7 @@ TEMPLATES: list[TemplateDef] = [
             hero_header_bg="#0369A1", hero_header_fg="#E0F2FE",
             chart_title="HYDRO TIDE • DÒNG CHẢY THỦY QUÂN MỖI NGÀY",
             num_stages=6,
-            stage_names=["Who's That?", "Squirtle", "Squirtle → II", "Wartortle", "Wartortle → III", "Blastoise MAX!"],
+            stage_names=["Trứng Pokémon", "Squirtle", "Squirtle → II", "Wartortle", "Wartortle → III", "Blastoise MAX!"],
         ),
         tracker_name="🌊 Squirtle Hydro",
         habits=[
@@ -4370,7 +4370,7 @@ TEMPLATES: list[TemplateDef] = [
             warn_fill="#2D2252", warn_line="#A855F7",
             chart_title="SHADOW NIGHT • TẦN SỐ TẬP TRUNG MÀN ĐÊM",
             num_stages=6,
-            stage_names=["Who's That?", "Gastly", "Gastly → II", "Haunter", "Haunter → III", "Gengar MAX!"],
+            stage_names=["Trứng Pokémon", "Gastly", "Gastly → II", "Haunter", "Haunter → III", "Gengar MAX!"],
         ),
         tracker_name="👻 Gengar Night",
         habits=[
@@ -4405,7 +4405,7 @@ TEMPLATES: list[TemplateDef] = [
             hero_header_bg="#0284C7", hero_header_fg="#FCE7F3",
             chart_title="BUBBLE FAIRY • CHUỖI BONG BÓNG HẠNH PHÚC",
             num_stages=6,
-            stage_names=["Who's That?", "Azurill", "Azurill → II", "Marill", "Marill → III", "Azumarill MAX!"],
+            stage_names=["Trứng Pokémon", "Azurill", "Azurill → II", "Marill", "Marill → III", "Azumarill MAX!"],
         ),
         tracker_name="🫧 Azumarill Fairy",
         habits=[
@@ -4440,7 +4440,7 @@ TEMPLATES: list[TemplateDef] = [
             hero_header_bg="#DB2777", hero_header_fg="#FFF1F2",
             chart_title="POKÉMON CENTER • THANH HỒI PHỤC HP WELLNESS",
             num_stages=6,
-            stage_names=["Who's That?", "Happiny", "Happiny → II", "Chansey", "Chansey → III", "Blissey MAX!"],
+            stage_names=["Trứng Pokémon", "Happiny", "Happiny → II", "Chansey", "Chansey → III", "Blissey MAX!"],
         ),
         tracker_name="💗 Blissey Wellness",
         habits=[
@@ -4475,7 +4475,7 @@ TEMPLATES: list[TemplateDef] = [
             hero_header_bg="#1E293B", hero_header_fg="#38BDF8",
             chart_title="STEEL BLUEPRINT • ĐỘ BỀN GIÁP THÉP KỶ LUẬT",
             num_stages=6,
-            stage_names=["Who's That?", "Aron", "Aron → II", "Lairon", "Lairon → III", "Aggron MAX!"],
+            stage_names=["Trứng Pokémon", "Aron", "Aron → II", "Lairon", "Lairon → III", "Aggron MAX!"],
         ),
         tracker_name="🛡️ Aggron Steel",
         habits=[
@@ -4510,7 +4510,7 @@ TEMPLATES: list[TemplateDef] = [
             hero_header_bg="#0369A1", hero_header_fg="#FFEDD5",
             chart_title="HOENN LAGOON • NHỊP VƯỢT SÓNG THÁM HIỂM",
             num_stages=6,
-            stage_names=["Who's That?", "Mudkip", "Mudkip → II", "Marshtomp", "Marshtomp → III", "Swampert MAX!"],
+            stage_names=["Trứng Pokémon", "Mudkip", "Mudkip → II", "Marshtomp", "Marshtomp → III", "Swampert MAX!"],
         ),
         tracker_name="🧭 Swampert Hoenn",
         habits=[
@@ -4545,7 +4545,7 @@ TEMPLATES: list[TemplateDef] = [
             hero_header_bg="#065F46", hero_header_fg="#FEF08A",
             chart_title="UNOVA ROYALTY #120 • VƯƠNG MIỆN LÁ NGỌC LỤC BẢO",
             num_stages=6,
-            stage_names=["Who's That?", "Snivy", "Snivy → II", "Servine", "Servine → III", "Serperior 120!"],
+            stage_names=["Trứng Pokémon", "Snivy", "Snivy → II", "Servine", "Servine → III", "Serperior 120!"],
         ),
         tracker_name="👑 Serperior 120",
         habits=[
