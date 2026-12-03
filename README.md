@@ -107,10 +107,12 @@ Nếu bạn không quen mở PowerShell/Terminal, tải trực tiếp ngay trên
 
 ## ⚡👑 MỚI v5.0 — Pokémon Evolution Finale (`#111`–`#120`, Chốt Mốc 120 Template!)
 
-> 🎨 **Ghi nguồn Artwork (Credits):** *Artwork: Official Pokémon Artwork via **PokéAPI** ([pokeapi.co](https://pokeapi.co/) / [PokeAPI/sprites](https://github.com/PokeAPI/sprites)), Custom HD Multi-Angle Specialty Poké Balls &amp; Google Noto Emoji PNG FX • Fan-made phi thương mại (Pokémon © Nintendo / Creatures Inc. / GAME FREAK).*
+> 🎨 **Ghi nguồn Artwork (Credits):** *Artwork: Official Pokémon Artwork via **PokéAPI** ([pokeapi.co](https://pokeapi.co/) / [PokeAPI/sprites](https://github.com/PokeAPI/sprites)), HD Character Wallpapers via **Wallhaven** ([wallhaven.cc](https://wallhaven.cc/)), Custom HD Multi-Angle Specialty Poké Balls &amp; Google Noto Emoji PNG FX • Fan-made phi thương mại (Pokémon © Nintendo / Creatures Inc. / GAME FREAK).*
 
 - **✨ 6 Giai Đoạn Siêu Nét (`0% → 100%`, 60 Sprites `800×800` RGBA, 0% cắt lỗi):** Bắt đầu từ **`S0 (0%)` 10 quả Specialty Poké Ball đa góc nhìn sắc nét vẽ lại theo phong cách anime collector** (`Fast, Repeat, Friend, Dive, Master, Love, Heal, Heavy, Lure, Luxury Ball`, kèm trạng thái mở nắp phát sáng triệu hồi `S1` ở `#116`–`#120`) → tiến hóa trọn vẹn qua **Official Pokémon Artwork** (`475px → RealESRGAN_x4plus_anime_6B → 800×800` RGBA đủ tay chân đuôi) → **`S5 (100% MAX)` dạng Gigantamax / Mega / Shiny kèm vòng hào quang nguyên tố**!
+- **🖼️ Hình Nền Wallpaper HD/4K Riêng Từng Con &amp; Banner `1800×360`:** Tích hợp **10 bộ Wallpaper nghệ thuật HD/4K (`1920×1080`–`3840×2160`)** hòa màu dịu phủ nền bảng (`SetBackgroundPicture` giữ tương phản chữ cực cao, kể cả **Dark Mode `#115 Gengar`**) kèm **10 Banner HD `1800×360`** gắn trang trọng trên tab `📖 Hướng Dẫn` của đủ 4 phiên bản!
 - **⚡ 10 Động Cơ VBA Rich PNG FX Độc Bản (`Pro .xlsm`):** Dùng bộ sticker PNG Google Noto Emoji (`Shape.Duplicate`, **0 ghi đè Clipboard**) + vòng xung kích lan tỏa + Hero nhún bật, kích hoạt đầy đủ ở cả **Monthly Tracker**, **Nhiệm Vụ Ngày**, **Thành Tựu Năm** &amp; **Hướng Dẫn**!
+- **☁️ Chèn GIF Động Nổi Cho Google Sheets (`Desktop &amp; Mobile #111–#120`):** Dán thêm [`scripts/inject_pokemon_floating_gifs.gs`](scripts/inject_pokemon_floating_gifs.gs) vào Apps Script rồi chạy `injectPokemonFloatingGifs()` để gắn huy hiệu GIF Pokémon động nổi ở góc không đè ô tick!
 
 <p align="center">
   <img src="assets/previews/pokemon/pokemon_final_111_120_preview.gif" width="92%" alt="Pokémon Evolution Finale #111-#120 Showcase GIF"/>
@@ -155,6 +157,13 @@ Nếu bạn không quen mở PowerShell/Terminal, tải trực tiếp ngay trên
 <summary>🎨 Xem trọn bộ Contact Sheet 60 Sprites Pokémon v5.0 (AI Poké Balls + Official PokéAPI Artwork, 800×800 RGBA)</summary>
 
 ![Pokémon Evolution Finale v5.0 Contact Sheet #111-#120](previews/assets_contact_sheet_pokemon_111_120.jpg)
+
+</details>
+
+<details>
+<summary>🖼️ Xem bộ Contact Sheet 10 Hình Nền HD/4K &amp; Banner 1800×360 Pokémon (#111–#120)</summary>
+
+![Pokémon v5.0 HD Wallpapers & Banners Contact Sheet #111-#120](previews/assets_contact_sheet_pokemon_wallpapers_111_120.jpg)
 
 </details>
 
@@ -1082,7 +1091,7 @@ python scripts/audit_v50_all19_fx.py
 
 ## 🎨 Credits / Nguồn Tài Nguyên
 
-- **Bộ Pokémon Evolution Finale (`#111`–`#120`):** Artwork: Official Pokémon Artwork via **PokéAPI** ([pokeapi.co](https://pokeapi.co/) / [PokeAPI/sprites](https://github.com/PokeAPI/sprites)), Custom HD Multi-Angle Specialty Poké Balls • Fan-made phi thương mại (Pokémon © Nintendo / Creatures Inc. / GAME FREAK).
+- **Bộ Pokémon Evolution Finale (`#111`–`#120`):** Artwork: Official Pokémon Artwork via **PokéAPI** ([pokeapi.co](https://pokeapi.co/) / [PokeAPI/sprites](https://github.com/PokeAPI/sprites)), HD Character Wallpapers via **Wallhaven** ([wallhaven.cc](https://wallhaven.cc/) / Zerochan fallback), Custom HD Multi-Angle Specialty Poké Balls • Fan-made phi thương mại (Pokémon © Nintendo / Creatures Inc. / GAME FREAK).
 - **Bộ Chiikawa Vocabulary (`#96`–`#100`) & Chiikawa Grand Finale (`#102`–`#110`):** Tư liệu minh họa từ [chiikawawallpaper.com](https://chiikawawallpaper.com/) (Chiikawa © Nagano) — sử dụng phi thương mại chia sẻ miễn phí cho cộng đồng.
 - **Bộ Sticker PNG Hiệu Ứng (`assets/fx_sprites/`, `#102`–`#120`):** Google Noto Emoji open-source PNGs ([googlefonts/noto-emoji](https://github.com/googlefonts/noto-emoji), giấy phép Apache-2.0).
 - **Thiết kế hệ thống bảng tính, công thức, Typography 3 tầng & động cơ VBA `v5.0`:** `© 2026 Dyu (Thân Trọng Duy)` — phát hành **miễn phí 100% phi thương mại** cho cộng đồng.
