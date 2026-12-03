@@ -78,7 +78,7 @@ MOB_DIR = ROOT / "templates" / "mobile_portrait_sheets"
 
 XL_ERRORS = {"#REF!", "#NAME?", "#VALUE!", "#N/A", "#DIV/0!", "#NUM!", "#NULL!"}
 COM_ERR_CODES = {-2146826281, -2146826265, -2146826259, -2146826246, -2146826252, -2146826288, -2146826273}
-CREDIT_TOKEN = "inprogresspokemon.tumblr.com"
+CREDIT_TOKEN = "pokeapi.co"
 
 _COM_INIT = False
 
@@ -383,7 +383,7 @@ def audit_pc_static(path: Path, num: int, slug: str, is_pro: bool) -> list[str]:
         if not found_dyu:
             errs.append(f"{path.name}: missing Dyu copyright")
         if not found_credit:
-            errs.append(f"{path.name}: missing mandatory In-Progress Pokémon credit in Guide!")
+            errs.append(f"{path.name}: missing mandatory PokéAPI Official Artwork credit in Guide!")
     finally:
         wb.close()
     return errs
@@ -421,7 +421,7 @@ def audit_cloud_mobile_static(path: Path, slug: str, is_mobile: bool) -> list[st
                         if isinstance(v, str) and CREDIT_TOKEN in v.lower():
                             found_credit = True
         if not found_credit:
-            errs.append(f"{path.name}: missing In-Progress Pokémon credit in Guide!")
+            errs.append(f"{path.name}: missing PokéAPI Official Artwork credit in Guide!")
 
         if is_mobile:
             tracker_ws = next(ws for ws in wb.worksheets if ws.title not in HIDDEN_SHEETS and "Hướng Dẫn" not in ws.title)

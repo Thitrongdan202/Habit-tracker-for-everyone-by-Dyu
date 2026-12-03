@@ -234,18 +234,18 @@ def make_theme_borders(slug: str, pri: tuple, sec: tuple, kind: str):
 
 
 def build_single_pokemon_gif(out_name: str, slug: str, title: str, bg_rgb: tuple, pri: tuple, sec: tuple, ink: tuple, kind: str) -> Path:
-    """Create <= 250 KB animated evolution GIF showing S0 (Pokémon Egg) -> S5 (Ultimate + elemental sparks)."""
+    """Create <= 250 KB animated evolution GIF showing S0 (Specialty Poké Ball) -> S5 (Ultimate + elemental sparks)."""
     GIF_DIR.mkdir(parents=True, exist_ok=True)
     W, H = 300, 340
     stages = [Image.open(ASSETS_DIR / slug / f"stage_{k}.png").convert("RGBA") for k in range(6)]
     pcts = [0, 20, 45, 70, 90, 100]
     st_labels = [
-        "0% — Pokémon Egg Ready!",
-        "20% — Stage 1 Hatched!",
+        "0% — Specialty Poké Ball Ready!",
+        "20% — Stage 1 Awakening!",
         "45% — Stage 2 Evolving...",
         "70% — Stage 3 Growing Strong!",
-        "90% — Stage 4 Almost Max!",
-        "100% — FINAL EVOLUTION MAX!",
+        "90% — Stage 4 Mega / Almost Max!",
+        "100% — ULTIMATE FORM MAX!",
     ]
     try:
         f_title = ImageFont.truetype(r"C:\Windows\Fonts\segoeuib.ttf", 14)
@@ -345,8 +345,8 @@ def build_master_showcase_gif() -> Path:
             dr.rounded_rectangle([x + 8, y + tile - 6, x + tile - 8, y + tile + 16], radius=7, fill=badge_col)
             dr.text((x + 16, y + tile - 3), f"#{111+idx} {short}", fill=(255, 255, 255), font=f_cap)
 
-        dr.text((24, H - 24),
-                "Artwork: In-Progress Pokémon (inprogresspokemon.tumblr.com) • Fan-made phi thương mại • © 2026 Dyu",
+        dr.text((20, H - 24),
+                "Artwork: Official Pokémon Artwork & Specialty Poké Balls via PokéAPI (pokeapi.co) • Fan-made phi thương mại • © 2026 Dyu",
                 fill=(180, 192, 216), font=f_cap)
         frames.append(im.convert("RGB").quantize(colors=128, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE))
         durations.append(750 if st_idx < 5 else 1600)

@@ -10,7 +10,7 @@
   <tr>
     <td width="74%" valign="middle">
       <p><b>⚡👑 CHỐT MỐC TRÒN 120 TEMPLATE MIỄN PHÍ MÃI MÃI CHO CỘNG ĐỒNG (480 tệp đủ 4 phiên bản)!</b> — Bộ Digital Planner &amp; Vocabulary Tracker với <b>735 ảnh hoạt ảnh HD</b> tiến hóa <code>0% → 100%</code>: <b>10 Bộ Pokémon Evolution Final (#111–#120)</b>, <b>9 Bộ Chiikawa Grand Finale (#102–#110)</b>, <b>#101 Shota Mèo Cợt Nhả</b>, <b>5 Chiikawa Vocabulary (#96–#100)</b>, <b>15 Lễ Hội (#81–#95)</b>, <b>10 Gấu Dâu Lotso (#71–#80)</b>, <b>10 Hải Ly Loopy (#61–#70)</b>, <b>13 Capybara Chill (#48–#60)</b>, <b>12 Digimon 7–8 cấp (#36–#47)</b>, Thú cưng Kawaii, Alpaca, Gấu trúc, Shiba/Akita &amp; Hoa lá!</p>
-      <p><b>⚡ MỚI v5.1 FINAL — Pokémon Evolution Collection (#111–#120, Mốc 120 Template):</b> Bổ sung <b>10 siêu phẩm tiến hóa Pokémon độc bản</b> (từ <i>Trứng Pokémon vẽ riêng 0%</i> → 5 dạng tiến hóa <b>upscale 4× Real-ESRGAN Anime</b> sắc nét → <i>Hào quang nguyên tố 100%</i>, artwork fan-art từ <b>In-Progress Pokémon</b>), họa tiết góc banner Pokémon gọn gàng, <b>#115 Gengar Dark Mode</b>, <b>#120 Serperior Boss Vương Miện Lá Vàng</b> và <b>10 động cơ hiệu ứng VBA hoàn toàn độc lập</b>!</p>
+      <p><b>⚡ MỚI v5.1 FINAL — Pokémon Evolution Collection (#111–#120, Mốc 120 Template):</b> Bổ sung <b>10 siêu phẩm tiến hóa Pokémon độc bản</b> sử dụng <b>100% Official Pokémon Artwork siêu nét từ PokéAPI</b> (upscale <code>RealESRGAN_x4plus_anime_6B</code> lên <code>800×800</code> RGBA, 0% cắt lỗi) kết hợp <b>10 quả Specialty Poké Ball chính thức (`0%`)</b> (Fast, Repeat, Friend, Dive, Master, Love, Heal, Heavy, Lure, Luxury Ball) → Mega / Shiny / Gigantamax (`100%` + hào quang nguyên tố), <b>#115 Gengar Dark Mode</b>, <b>#120 Serperior Boss Vương Miện Lá Vàng</b> và <b>10 động cơ hiệu ứng VBA hoàn toàn độc lập</b>!</p>
       <p><b>Nền tảng v4.2 → v5.1:</b> Hệ thống <b>Typography 3 tầng</b> (chỉ dùng Whitelist font dễ đọc, tự động PIL Auto-Fit <code>≤ 88%</code> chống tràn chữ, chuẩn Unicode tiếng Việt 0 vỡ dấu) và đồng bộ bản quyền <code>© 2026 Dyu (Thân Trọng Duy)</code>.</p>
       <p>Dùng mượt <b>100% Offline trên Microsoft Excel (Windows & Mac)</b> — bản Pro siêu mượt (<code>&lt;150ms</code>, hiệu ứng độc quyền từng theme, tự lưu nhiều Tháng/Ngày/Năm, <code>Ctrl+Z</code> Undo), bản Offline không Macro cho mọi đời Excel 2016–365, kèm bản Google Sheets &amp; Mobile Portrait.</p>
       <p>🌟 Nếu bộ 120 template giúp bạn duy trì thói quen &amp; học tập vui hơn mỗi ngày, hãy bấm tặng repo một nút <b>⭐ Star</b> ở góc trên bên phải để tiếp thêm động lực cho Dyu nhé!</p>
@@ -92,9 +92,9 @@ Nếu bạn không quen mở PowerShell/Terminal, tải trực tiếp ngay trên
 
 ## ⚡👑 MỚI v5.1 FINAL — Pokémon Evolution Final Collection (`#111`–`#120`, Chốt Mốc 120 Template!)
 
-> 🎨 **Ghi nguồn Artwork (Credits):** *Artwork: **In-Progress Pokémon** ([inprogresspokemon.tumblr.com](https://inprogresspokemon.tumblr.com/)) • Fan-made phi thương mại (Pokémon © Nintendo / Creatures Inc. / GAME FREAK).*
+> 🎨 **Ghi nguồn Artwork (Credits):** *Artwork: Official Pokémon Artwork & Specialty Poké Balls via **PokéAPI** ([pokeapi.co](https://pokeapi.co/) / [PokeAPI/sprites](https://github.com/PokeAPI/sprites)) • Fan-made phi thương mại (Pokémon © Nintendo / Creatures Inc. / GAME FREAK).*
 
-- **✨ 6 Giai Đoạn Tiến Hóa Liền Mạch (`0% → 100%`, 60 Sprites `800×800` RGBA, KHÔNG dùng Pokéball):** Bắt đầu từ **`S0 (0%)` Trứng Pokémon độc bản vẽ cel-shading `1600px` siêu nét** theo đúng nguyên tố → tiến hóa mượt qua 5 dạng xử lý **4× `RealESRGAN_x4plus_anime_6B`** sắc nét sạch rác → **`S5 (100% MAX)` dạng tối thượng kèm vòng hào quang nguyên tố phát sáng nhẹ**!
+- **✨ 6 Giai Đoạn Official Artwork Siêu Nét (`0% → 100%`, 60 Sprites `800×800` RGBA, 0% cắt lỗi):** Bắt đầu từ **`S0 (0%)` 10 quả Specialty Poké Ball HD chính thức** (`Fast, Repeat, Friend, Dive, Master, Love, Heal, Heavy, Lure, Luxury Ball`) → tiến hóa trọn vẹn qua **Official Pokémon Artwork** (`RealESRGAN_x4plus_anime_6B` sắc nét tuyệt đối, đủ tay chân đuôi) → **`S5 (100% MAX)` dạng Gigantamax / Mega / Shiny kèm vòng hào quang nguyên tố**!
 - **🖼️ Họa Tiết Góc Banner Pokémon Gọn Gàng & 10 Động Cơ VBA Độc Bản (`Pro .xlsm`):** Từ đèn LED Pokédex (`#111`), vảy rồng & HP Bar (`#112`), dây leo lá xanh (`#113`), **Dark Mode khói ma tím `#115 Gengar`**, cánh thiên thần Pokémon Center (`#117`), giáp thép đinh tán 45° (`#118`) tới **Boss Chốt Hạ `#120 Serperior` hoa văn Art-Nouveau Vàng Kim + Leaf Storm Coronation**!
 
 <p align="center">
@@ -119,9 +119,9 @@ Nếu bạn không quen mở PowerShell/Terminal, tải trực tiếp ngay trên
 </table>
 
 <details>
-<summary>🎨 Xem trọn bộ Contact Sheet 60 Sprites Pokémon 800×800 (#111–#120, kèm preview 44px)</summary>
+<summary>🎨 Xem trọn bộ Contact Sheet 60 Sprites Official Pokémon Artwork + 10 Specialty Poké Balls (#111–#120, 800×800 RGBA)</summary>
 
-![Pokémon Evolution Final Collection Contact Sheet #111-#120](previews/assets_contact_sheet_pokemon_111_120_v2.jpg)
+![Pokémon Evolution Final Collection Official HD Contact Sheet #111-#120](previews/assets_contact_sheet_pokemon_111_120_v3.jpg)
 
 </details>
 
@@ -1051,7 +1051,7 @@ python scripts/audit_batch_81_100.py
 
 ## 🎨 Credits / Nguồn Tài Nguyên
 
-- **Bộ Pokémon Evolution Final Collection (`#111`–`#120`):** Artwork: **In-Progress Pokémon** ([inprogresspokemon.tumblr.com](https://inprogresspokemon.tumblr.com/)) • Fan-made phi thương mại (Pokémon © Nintendo / Creatures Inc. / GAME FREAK).
+- **Bộ Pokémon Evolution Final Collection (`#111`–`#120`):** Artwork: Official Pokémon Artwork & Specialty Poké Balls via **PokéAPI** ([pokeapi.co](https://pokeapi.co/) / [PokeAPI/sprites](https://github.com/PokeAPI/sprites)) • Fan-made phi thương mại (Pokémon © Nintendo / Creatures Inc. / GAME FREAK).
 - **Bộ Chiikawa Vocabulary (`#96`–`#100`) & Chiikawa Grand Finale (`#102`–`#110`):** Tư liệu minh họa từ [chiikawawallpaper.com](https://chiikawawallpaper.com/) (Chiikawa © Nagano) — sử dụng phi thương mại chia sẻ miễn phí cho cộng đồng.
 - **Thiết kế hệ thống bảng tính, công thức, Typography & động cơ VBA:** `© 2026 Dyu (Thân Trọng Duy)` — phát hành **miễn phí 100% phi thương mại** cho cộng đồng.
 

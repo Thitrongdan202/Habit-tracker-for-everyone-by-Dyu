@@ -1164,8 +1164,8 @@ def build_mobile_workbook(tdef, out_path: Path) -> dict:
         cv3.row(r_cur + 3, 10)
         cv3.merge(
             r_cur + 2, 1, r_cur + 2, 6,
-            "🎨 Artwork: In-Progress Pokémon (inprogresspokemon.tumblr.com) • Fan-made phi thương mại (Pokémon © Nintendo / Creatures Inc. / GAME FREAK)",
-            bold=False, font_size=8.5, italic=True, align="center", text_wrap=True,
+            "🎨 Artwork: Official Pokémon Artwork & Specialty Poké Balls via PokéAPI (pokeapi.co / PokeAPI/sprites) • Fan-made phi thương mại (Pokémon © Nintendo / Creatures Inc. / GAME FREAK).",
+            bold=False, font_size=8.3, italic=True, align="center", text_wrap=True,
             bg_color=t.soft, font_color=t.ink,
         )
         cv3.box(r_cur + 2, 1, r_cur + 2, 6, t.line)

@@ -396,13 +396,13 @@ def build_guide(wb, styles: Styles, tracker_sheet: str, extra_tabs: list[tuple[s
             ]
             stage_meta = [(f"S{i} • {snames[i]}", pct_subs[i]) for i in range(7)]
         elif is_pkm_v51:
-            snames = t.stage_names or ["Trứng Pokémon", "Dạng 1", "Trung Gian 1→2", "Dạng 2", "Trung Gian 2→3", "Tối Thượng"]
+            snames = t.stage_names or ["Specialty Poké Ball", "Cấp 1", "Cấp 2", "Cấp 3", "Mega / Tiến Hóa", "Tối Thượng MAX"]
             stage_meta = [
-                (f"S0 • {snames[0]}", "0% (Trứng Pokémon Độc Bản)"),
-                (f"S1 • {snames[1]}", "1% – 24% (Dạng 1 Nở Trứng)"),
-                (f"S2 • {snames[2]}", "25% – 49% (Tiến Hóa 1 → 2)"),
-                (f"S3 • {snames[3]}", "50% – 74% (Dạng 2 Trưởng Thành)"),
-                (f"S4 • {snames[4]}", "75% – 99% (Tiến Hóa 2 → 3)"),
+                (f"S0 • {snames[0]}", "0% (Specialty Poké Ball)"),
+                (f"S1 • {snames[1]}", "1% – 24% (Khởi Đầu / Triệu Hồi)"),
+                (f"S2 • {snames[2]}", "25% – 49% (Tiến Hóa Sơ Cấp)"),
+                (f"S3 • {snames[3]}", "50% – 74% (Trưởng Thành)"),
+                (f"S4 • {snames[4]}", "75% – 99% (Tiến Hóa Cao Cấp)"),
                 (f"S5 • {snames[5]}", "100% (Tối Thượng + Hào Quang ✨)"),
             ]
         else:
@@ -491,8 +491,8 @@ def build_guide(wb, styles: Styles, tracker_sheet: str, extra_tabs: list[tuple[s
         cv.row(r_cred + 1, 10)
         cv.merge(
             r_cred, 1, r_cred, last_c,
-            "🎨  Artwork: In-Progress Pokémon (inprogresspokemon.tumblr.com) • Fan-made phi thương mại (Pokémon © Nintendo / Creatures Inc. / GAME FREAK)",
-            bold=False, font_size=8.6, italic=True, align="center",
+            "🎨  Artwork: Official Pokémon Artwork & Specialty Poké Balls via PokéAPI (pokeapi.co / PokeAPI/sprites) • Fan-made phi thương mại (Pokémon © Nintendo / Creatures Inc. / GAME FREAK).",
+            bold=False, font_size=8.4, italic=True, align="center",
             bg_color=t.soft, font_color=t.ink,
         )
         cv.box(r_cred, 1, r_cred, last_c, t.line)
