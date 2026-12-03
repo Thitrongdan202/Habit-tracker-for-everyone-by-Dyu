@@ -480,7 +480,51 @@ def add_pokemon_v51_borders(wb, meta: dict):
             bl, bt, bw, bh, bgr_pri, bgr_dk, bgr_onp, "BtnAnnualMilestoneFX", font_size=7.8,
         )
 
-    print(f"      [POKEMON v5.1] Compact Banner Accents={cnt}, HeroFrames=0, AnnualFXBtn={int(is_pro)}", flush=True)
+    print(f"      [POKEMON v5.0] Compact Banner Accents={cnt}, HeroFrames=0, AnnualFXBtn={int(is_pro)}", flush=True)
+
+
+def add_v50_fx_png_pool(wb, meta: dict):
+    """Embed 4 hidden open-API 96x96 PNG FX source stickers (`FXSRC_1..4`) on visible sheets for
+    Zero-Clipboard Shape.Duplicate rich celebrations across all 19 templates (#102-#120 Pro .xlsm)."""
+    if meta.get("edition") != "pro_xlsm":
+        return
+    slug = str(meta.get("slug", ""))
+    from fetch_fx_sprites import FX_DIR, THEME_FX_POOL
+    names = THEME_FX_POOL.get(slug)
+    if not names:
+        return
+    sheet_names = [
+        meta["tracker_sheet"],
+        DAILY_TASKS_SHEET,
+        YEARLY_GOALS_SHEET,
+        ANNUAL_SHEET,
+        GUIDE_SHEET,
+    ]
+    added = 0
+    for s_name in sheet_names:
+        try:
+            ws = wb.Worksheets(s_name)
+        except Exception:
+            continue
+        for idx, fx_nm in enumerate(names[:4], start=1):
+            p = (FX_DIR / f"{fx_nm}.png").resolve()
+            if not p.exists():
+                continue
+            shp_name = f"FXSRC_{idx}"
+            try:
+                ws.Shapes(shp_name).Delete()
+            except Exception:
+                pass
+            shp = ws.Shapes.AddPicture(
+                Filename=str(p), LinkToFile=False, SaveWithDocument=True,
+                Left=2.0, Top=2.0, Width=26.0, Height=26.0,
+            )
+            shp.Name = shp_name
+            shp.LockAspectRatio = -1
+            shp.Line.Visible = False
+            shp.Visible = False
+            added += 1
+    print(f"      [FX PNG POOL v5.0] Embedded {added} hidden FXSRC_1..4 shapes ({', '.join(names[:4])})", flush=True)
 
 
 def _map_anim_to_stack_info(anim_name: str) -> tuple[str, str, bool]:
@@ -1040,6 +1084,8 @@ def enhance_one(xl, meta: dict, capture_previews: bool = True):
 
             # Mount Quick-Action Pastel Pill Buttons (Tracker, Daily Tasks, Guide, _Assets)
             add_pro_pill_buttons(wb, meta)
+            # Mount v5.0 hidden PNG FX Sprite Pool (`FXSRC_1..4`) for #102-#120
+            add_v50_fx_png_pool(wb, meta)
 
         # Disable Page Breaks on every worksheet for zero-lag scrolling & ticking!
         for ws in wb.Worksheets:

@@ -332,7 +332,7 @@ def build_master_showcase_gif() -> Path:
         dr = ImageDraw.Draw(im)
         dr.rounded_rectangle([14, 10, W - 14, 54], radius=14, fill=(38, 42, 68, 255), outline=(250, 204, 21, 210), width=2)
         dr.text((28, 19), f"POKEMON EVOLUTION FINAL (#111-#120)  •  STAGE S{st_idx} ({pcts[st_idx]}%)", fill=(255, 247, 214), font=f_h1)
-        dr.text((W - 265, 24), "120 Templates Milestone v5.1", fill=(148, 197, 255), font=f_sub)
+        dr.text((W - 265, 24), "120 Templates Complete v5.0", fill=(148, 197, 255), font=f_sub)
 
         for idx, (out_name, slug, title, bg_rgb, pri, sec, ink, kind) in enumerate(PKM_THEMES):
             r, c = divmod(idx, 5)

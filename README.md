@@ -1,6 +1,6 @@
-# 🍓🎀 Habit & Vocabulary Tracker Collection for Everyone — by Dyu (v5.1 Final — 120 Themes × 4 Editions)
+# 🍓🎀 Habit & Vocabulary Tracker Collection for Everyone — by Dyu (v5.0 Complete Edition — 120 Templates × 4 Editions)
 
-![Version 5.1 Final - 120 Themes](https://img.shields.io/badge/v5.1_Final_Milestone-120_Themes_(480_Files)-E56B8C?style=for-the-badge)
+![Version 5.0 Complete - 120 Templates](https://img.shields.io/badge/v5.0_Complete_Edition-120_Templates_(480_Files)-E56B8C?style=for-the-badge)
 ![Pro #1 Recommended](https://img.shields.io/badge/⭐_KHUYÊN_DÙNG_%231-Pro_.XLSM_(Excel_365)-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white)
 ![Zero Macro Offline](https://img.shields.io/badge/%232_Offline_No--Macro-.XLSX_(Excel_2016--365)-4E9F76?style=for-the-badge)
 ![Google Sheets Beta](https://img.shields.io/badge/%233_Google_Sheets-Beta_(Đang_thử_nghiệm)-F59E0B?style=for-the-badge&logo=googlesheets&logoColor=white)
@@ -9,10 +9,10 @@
 <table width="100%">
   <tr>
     <td width="74%" valign="middle">
-      <p><b>⚡👑 CHỐT MỐC TRÒN 120 TEMPLATE MIỄN PHÍ MÃI MÃI CHO CỘNG ĐỒNG (480 tệp đủ 4 phiên bản)!</b> — Bộ Digital Planner &amp; Vocabulary Tracker với <b>735 ảnh hoạt ảnh HD</b> tiến hóa <code>0% → 100%</code>: <b>10 Bộ Pokémon Evolution Final (#111–#120)</b>, <b>9 Bộ Chiikawa Grand Finale (#102–#110)</b>, <b>#101 Shota Mèo Cợt Nhả</b>, <b>5 Chiikawa Vocabulary (#96–#100)</b>, <b>15 Lễ Hội (#81–#95)</b>, <b>10 Gấu Dâu Lotso (#71–#80)</b>, <b>10 Hải Ly Loopy (#61–#70)</b>, <b>13 Capybara Chill (#48–#60)</b>, <b>12 Digimon 7–8 cấp (#36–#47)</b>, Thú cưng Kawaii, Alpaca, Gấu trúc, Shiba/Akita &amp; Hoa lá!</p>
-      <p><b>⚡ MỚI v5.1 FINAL — Pokémon Evolution Collection (#111–#120, Mốc 120 Template):</b> Bổ sung <b>10 siêu phẩm tiến hóa Pokémon độc bản</b> sử dụng <b>100% Official Pokémon Artwork siêu nét từ PokéAPI</b> (upscale <code>RealESRGAN_x4plus_anime_6B</code> lên <code>800×800</code> RGBA, 0% cắt lỗi) kết hợp <b>10 quả Specialty Poké Ball chính thức (`0%`)</b> (Fast, Repeat, Friend, Dive, Master, Love, Heal, Heavy, Lure, Luxury Ball) → Mega / Shiny / Gigantamax (`100%` + hào quang nguyên tố), <b>#115 Gengar Dark Mode</b>, <b>#120 Serperior Boss Vương Miện Lá Vàng</b> và <b>10 động cơ hiệu ứng VBA hoàn toàn độc lập</b>!</p>
-      <p><b>Nền tảng v4.2 → v5.1:</b> Hệ thống <b>Typography 3 tầng</b> (chỉ dùng Whitelist font dễ đọc, tự động PIL Auto-Fit <code>≤ 88%</code> chống tràn chữ, chuẩn Unicode tiếng Việt 0 vỡ dấu) và đồng bộ bản quyền <code>© 2026 Dyu (Thân Trọng Duy)</code>.</p>
-      <p>Dùng mượt <b>100% Offline trên Microsoft Excel (Windows & Mac)</b> — bản Pro siêu mượt (<code>&lt;150ms</code>, hiệu ứng độc quyền từng theme, tự lưu nhiều Tháng/Ngày/Năm, <code>Ctrl+Z</code> Undo), bản Offline không Macro cho mọi đời Excel 2016–365, kèm bản Google Sheets &amp; Mobile Portrait.</p>
+      <p><b>⚡👑 v5.0 COMPLETE EDITION — TRÒN 120 TEMPLATE MIỄN PHÍ MÃI MÃI CHO CỘNG ĐỒNG (480 tệp đủ 4 phiên bản)!</b> — Bộ Digital Planner &amp; Vocabulary Tracker với <b>735 ảnh hoạt ảnh HD</b> tiến hóa <code>0% → 100%</code>: <b>10 Pokémon Evolution Finale (#111–#120)</b>, <b>9 Chiikawa Grand Finale (#102–#110)</b>, <b>#101 Shota Mèo Cợt Nhả</b>, <b>5 Chiikawa Vocabulary (#96–#100)</b>, <b>15 Lễ Hội (#81–#95)</b>, <b>20 Hải Ly Loopy &amp; Gấu Dâu Lotso (#61–#80)</b> và <b>60 Core Collection (#01–#60)</b>!</p>
+      <p><b>⚡ ĐỈNH CAO v5.0 — Pokémon Evolution Finale (#111–#120) &amp; Rich Open-API PNG FX Engine (#102–#120):</b> <b>100% Official Pokémon Artwork từ PokéAPI</b> (upscale <code>RealESRGAN_x4plus_anime_6B</code> lên <code>800×800</code> RGBA, 0% cắt lỗi) kết hợp <b>10 quả Specialty Poké Ball đa góc nhìn sắc nét (`0%`)</b> + <b>19 động cơ hiệu ứng VBA PNG FX hoàn toàn độc lập</b> (dùng sticker PNG Google Noto Emoji, vòng xung kích phát sáng, Hero nhún bật, 0 ghi đè Clipboard, chạy mượt trên cả <i>Monthly Tracker</i>, <i>Nhiệm Vụ Ngày</i>, <i>Thành Tựu Năm</i> &amp; <i>Hướng Dẫn</i>)!</p>
+      <p><b>Nền tảng v5.0:</b> Hệ thống <b>Typography 3 tầng</b> (Whitelist font dễ đọc, tự động PIL Auto-Fit <code>≤ 88%</code> chống tràn chữ, chuẩn Unicode tiếng Việt 0 vỡ dấu), 2 mẫu <b>Dark Mode độc bản (`#103 Hachiware` &amp; `#115 Gengar`)</b> và bản quyền cộng đồng <code>© 2026 Dyu (Thân Trọng Duy)</code>.</p>
+      <p>Dùng mượt <b>100% Offline trên Microsoft Excel (Windows &amp; Mac)</b> — bản Pro siêu mượt (<code>&lt;40ms</code>, hiệu ứng độc quyền từng theme, tự lưu nhiều Tháng/Ngày/Năm, <code>Ctrl+Z</code> Undo), bản Offline không Macro cho mọi đời Excel 2016–365, kèm bản Google Sheets &amp; Mobile Portrait.</p>
       <p>🌟 Nếu bộ 120 template giúp bạn duy trì thói quen &amp; học tập vui hơn mỗi ngày, hãy bấm tặng repo một nút <b>⭐ Star</b> ở góc trên bên phải để tiếp thêm động lực cho Dyu nhé!</p>
     </td>
     <td width="26%" align="center" valign="middle">
@@ -22,6 +22,21 @@
     </td>
   </tr>
 </table>
+
+---
+
+## 🗂️ Mục Lục Nhảy Nhanh (`v5.0` — 7 Bộ Sưu Tập • 120 Templates)
+
+| # | Bộ Sưu Tập | Dải Mẫu | Số lượng | Điểm nhấn nổi bật |
+|:-:|---|:-:|:-:|---|
+| **1** | [⚡👑 Pokémon Evolution Finale](#-mới-v50--pokémon-evolution-finale-111120-chốt-mốc-120-template) | `#111`–`#120` | **10** | AI Specialty Poké Balls đa góc nhìn + PokéAPI Official Artwork + 10 PNG FX Engines + `#115` Dark Mode + Boss `#120` |
+| **2** | [🌟🎆 Chiikawa Grand Finale](#-mới-v50--bộ-sưu-tập-chốt-hạ-huyền-thoại-chiikawa-grand-finale-edition-102110) | `#102`–`#110` | **9** | 9 phong cách nghệ thuật riêng + Banner 4K + `#103` Dark Mode + 9 PNG FX Engines + Boss `#110` nhảy 6 khung |
+| **3** | [🐱⚡ Bonus Meme — Shota Cat](#-mẫu-thưởng-đặc-biệt-101--shota-mèo-cợt-nhả-101_shota_sassy_meme_cat) | `#101` | **1** | 6 biểu cảm Meme cợt nhả từ Deadpan → Pure Chaos + hiệu ứng chớp Laser |
+| **4** | [🎀📚 Chiikawa Vocabulary Trackers](#-bộ-sưu-tập-chiikawa--friends-vocabulary-tracker-96100) | `#96`–`#100` | **5** | 5 kiến trúc học từ vựng khác biệt (SRS, IELTS, Flashcard, Media, Exam) + 6 GIF động |
+| **5** | [🎄🧧 Holiday Special (Christmas &amp; New Year)](#-bộ-sưu-tập-tri-ân-mùa-lễ-hội--christmas--new-year-edition-8195) | `#81`–`#95` | **15** | 8 mẫu Giáng Sinh + 7 mẫu Năm Mới kèm tuyết rơi, pháo hoa &amp; khung lễ hội |
+| **6** | [🎀🍓 Loopy &amp; Lotso Collection](#-mới-v40--showcase-bộ-sưu-tập-10-chủ-đề-gấu-dâu-lotso-71--80) | `#61`–`#80` | **20** | 10 Hải Ly Loopy + 10 Gấu Dâu Lotso pastel dễ thương |
+| **7** | [🥑⚡🌸 Core Collection (Classic • Pets • Digimon • Capybara)](#-showcase-bộ-sưu-tập-13-chủ-đề-capybara-chill-collection-48--60) | `#01`–`#60` | **60** | 13 Capybara Chill, 12 Digimon 7–8 cấp Canon, Thú cưng, Alpaca, Shiba/Akita &amp; Hoa lá |
+| **📥** | [Tải 1 Dòng Lệnh &amp; Bảng Tải Trực Tiếp 120 Mẫu](#-bảng-tải-trực-tiếp-toàn-bộ-120-mẫu-template-đủ-4-phiên-bản--480-tệp) | `#01`–`#120` | **480 tệp** | PowerShell / Bash 1 dòng lệnh + Link tải trực tiếp GitHub &amp; Google Drive + [manifest.json](manifest.json) |
 
 ---
 
@@ -71,7 +86,7 @@ Không cần biết kỹ thuật — chỉ cần xem máy tính của bạn đan
 > **Người dùng KHÔNG cần cài Python, KHÔNG cần đăng nhập GitHub!** Bạn chọn 1 trong 2 cách dưới đây:
 
 ### Cách 1 (Khuyên dùng — Tải tự động 1 dòng lệnh, chọn theo số `1–120` hoặc tải hết)
-Trình tải tương tác (`v5.1 Final`) sẽ hỏi bạn muốn bản nào (`[1]`–`[4]`) và mẫu số mấy (`120`, `111-120`, `102-110`, `81-95`, hoặc `A` tải toàn bộ 120 mẫu), rồi tự tải sạch đẹp vào thư mục `template/` trên máy bạn:
+Trình tải tương tác (`v5.0`) sẽ hỏi bạn muốn bản nào (`[1]`–`[4]`) và mẫu số mấy (`120`, `111-120`, `102-110`, `81-95`, hoặc `A` tải toàn bộ 120 mẫu), rồi tự tải sạch đẹp vào thư mục `template/` trên máy bạn:
 
 - **🪟 Windows:** Nhấn phím **Windows** → gõ **`PowerShell`** → mở *Windows PowerShell* → dán dòng lệnh dưới đây → nhấn **Enter**:
 ```powershell
@@ -90,38 +105,56 @@ Nếu bạn không quen mở PowerShell/Terminal, tải trực tiếp ngay trên
 
 ---
 
-## ⚡👑 MỚI v5.1 FINAL — Pokémon Evolution Final Collection (`#111`–`#120`, Chốt Mốc 120 Template!)
+## ⚡👑 MỚI v5.0 — Pokémon Evolution Finale (`#111`–`#120`, Chốt Mốc 120 Template!)
 
-> 🎨 **Ghi nguồn Artwork (Credits):** *Artwork: Official Pokémon Artwork & Specialty Poké Balls via **PokéAPI** ([pokeapi.co](https://pokeapi.co/) / [PokeAPI/sprites](https://github.com/PokeAPI/sprites)) • Fan-made phi thương mại (Pokémon © Nintendo / Creatures Inc. / GAME FREAK).*
+> 🎨 **Ghi nguồn Artwork (Credits):** *Artwork: Official Pokémon Artwork via **PokéAPI** ([pokeapi.co](https://pokeapi.co/) / [PokeAPI/sprites](https://github.com/PokeAPI/sprites)), Custom HD Multi-Angle Specialty Poké Balls &amp; Google Noto Emoji PNG FX • Fan-made phi thương mại (Pokémon © Nintendo / Creatures Inc. / GAME FREAK).*
 
-- **✨ 6 Giai Đoạn Official Artwork Siêu Nét (`0% → 100%`, 60 Sprites `800×800` RGBA, 0% cắt lỗi):** Bắt đầu từ **`S0 (0%)` 10 quả Specialty Poké Ball HD chính thức** (`Fast, Repeat, Friend, Dive, Master, Love, Heal, Heavy, Lure, Luxury Ball`) → tiến hóa trọn vẹn qua **Official Pokémon Artwork** (`RealESRGAN_x4plus_anime_6B` sắc nét tuyệt đối, đủ tay chân đuôi) → **`S5 (100% MAX)` dạng Gigantamax / Mega / Shiny kèm vòng hào quang nguyên tố**!
-- **🖼️ Họa Tiết Góc Banner Pokémon Gọn Gàng & 10 Động Cơ VBA Độc Bản (`Pro .xlsm`):** Từ đèn LED Pokédex (`#111`), vảy rồng & HP Bar (`#112`), dây leo lá xanh (`#113`), **Dark Mode khói ma tím `#115 Gengar`**, cánh thiên thần Pokémon Center (`#117`), giáp thép đinh tán 45° (`#118`) tới **Boss Chốt Hạ `#120 Serperior` hoa văn Art-Nouveau Vàng Kim + Leaf Storm Coronation**!
+- **✨ 6 Giai Đoạn Siêu Nét (`0% → 100%`, 60 Sprites `800×800` RGBA, 0% cắt lỗi):** Bắt đầu từ **`S0 (0%)` 10 quả Specialty Poké Ball đa góc nhìn sắc nét vẽ lại theo phong cách anime collector** (`Fast, Repeat, Friend, Dive, Master, Love, Heal, Heavy, Lure, Luxury Ball`, kèm trạng thái mở nắp phát sáng triệu hồi `S1` ở `#116`–`#120`) → tiến hóa trọn vẹn qua **Official Pokémon Artwork** (`475px → RealESRGAN_x4plus_anime_6B → 800×800` RGBA đủ tay chân đuôi) → **`S5 (100% MAX)` dạng Gigantamax / Mega / Shiny kèm vòng hào quang nguyên tố**!
+- **⚡ 10 Động Cơ VBA Rich PNG FX Độc Bản (`Pro .xlsm`):** Dùng bộ sticker PNG Google Noto Emoji (`Shape.Duplicate`, **0 ghi đè Clipboard**) + vòng xung kích lan tỏa + Hero nhún bật, kích hoạt đầy đủ ở cả **Monthly Tracker**, **Nhiệm Vụ Ngày**, **Thành Tựu Năm** &amp; **Hướng Dẫn**!
 
 <p align="center">
-  <img src="assets/previews/pokemon/pokemon_final_111_120_preview.gif" width="92%" alt="Pokémon Evolution Final Collection #111-#120 Showcase GIF"/>
+  <img src="assets/previews/pokemon/pokemon_final_111_120_preview.gif" width="92%" alt="Pokémon Evolution Finale #111-#120 Showcase GIF"/>
 </p>
 
 <table width="100%">
   <tr>
-    <td width="20%" align="center" valign="top"><img src="assets/previews/pokemon/111_pikachu.gif" width="145" alt="111 Pikachu"/><br/><b>111. ⚡ Pikachu Pokédex</b><br/><sub>Đèn LED Pokédex<br/><i>Thunderbolt Surge</i></sub></td>
-    <td width="20%" align="center" valign="top"><img src="assets/previews/pokemon/112_charmander.gif" width="145" alt="112 Charmander"/><br/><b>112. 🔥 Charmander Forge</b><br/><sub>Vảy Rồng &amp; HP Bar<br/><i>Blaze Inferno Burst</i></sub></td>
-    <td width="20%" align="center" valign="top"><img src="assets/previews/pokemon/113_bulbasaur.gif" width="145" alt="113 Bulbasaur"/><br/><b>113. 🌿 Bulbasaur Dex</b><br/><sub>Dây Leo &amp; Cánh Hoa<br/><i>Solar Petal Storm</i></sub></td>
-    <td width="20%" align="center" valign="top"><img src="assets/previews/pokemon/114_squirtle.gif" width="145" alt="114 Squirtle"/><br/><b>114. 🌊 Squirtle Hydro</b><br/><sub>Khiên Mai Rùa &amp; Sóng<br/><i>Hydro Cannon Splash</i></sub></td>
-    <td width="20%" align="center" valign="top"><img src="assets/previews/pokemon/115_gengar.gif" width="145" alt="115 Gengar"/><br/><b>115. 👻 Gengar Night</b><br/><sub><b>DARK MODE</b> Khói Ma<br/><i>Shadow Ball &amp; Mist</i></sub></td>
+    <td width="20%" align="center" valign="top"><img src="assets/previews/pokemon/111_pikachu.gif" width="145" alt="111 Pikachu"/><br/><b>111. ⚡ Pikachu Pokédex</b><br/><sub>Fast Ball → G-Max Pikachu<br/><i>Thunderbolt Surge PNG FX</i></sub></td>
+    <td width="20%" align="center" valign="top"><img src="assets/previews/pokemon/112_charmander.gif" width="145" alt="112 Charmander"/><br/><b>112. 🔥 Charmander Forge</b><br/><sub>Repeat Ball → G-Max Charizard<br/><i>Blaze Inferno PNG FX</i></sub></td>
+    <td width="20%" align="center" valign="top"><img src="assets/previews/pokemon/113_bulbasaur.gif" width="145" alt="113 Bulbasaur"/><br/><b>113. 🌿 Bulbasaur Dex</b><br/><sub>Friend Ball → G-Max Venusaur<br/><i>Solar Petal PNG FX</i></sub></td>
+    <td width="20%" align="center" valign="top"><img src="assets/previews/pokemon/114_squirtle.gif" width="145" alt="114 Squirtle"/><br/><b>114. 🌊 Squirtle Hydro</b><br/><sub>Dive Ball → G-Max Blastoise<br/><i>Hydro Cannon PNG FX</i></sub></td>
+    <td width="20%" align="center" valign="top"><img src="assets/previews/pokemon/115_gengar.gif" width="145" alt="115 Gengar"/><br/><b>115. 👻 Gengar Night</b><br/><sub><b>DARK MODE</b> Master Ball<br/><i>Shadow Ball PNG FX</i></sub></td>
   </tr>
   <tr>
-    <td width="20%" align="center" valign="top"><img src="assets/previews/pokemon/116_azumarill.gif" width="145" alt="116 Azumarill"/><br/><b>116. 🫧 Azumarill Fairy</b><br/><sub>Chuỗi Bong Bóng Tiên<br/><i>Aqua Fairy Bubbles</i></sub></td>
-    <td width="20%" align="center" valign="top"><img src="assets/previews/pokemon/117_blissey.gif" width="145" alt="117 Blissey"/><br/><b>117. 💗 Blissey Center</b><br/><sub>Cánh Thiên Thần &amp; Chữ Thập<br/><i>Soft-Boiled Aura</i></sub></td>
-    <td width="20%" align="center" valign="top"><img src="assets/previews/pokemon/118_aggron.gif" width="145" alt="118 Aggron"/><br/><b>118. 🛡️ Aggron Steel</b><br/><sub>Giáp Vát 45° Đinh Tán<br/><i>Iron Tail Shockwave</i></sub></td>
-    <td width="20%" align="center" valign="top"><img src="assets/previews/pokemon/119_swampert.gif" width="145" alt="119 Swampert"/><br/><b>119. 🧭 Swampert Hoenn</b><br/><sub>Bản Đồ Địa Hình &amp; Vây<br/><i>Muddy Surf Surge</i></sub></td>
-    <td width="20%" align="center" valign="top"><img src="assets/previews/pokemon/120_serperior.gif" width="145" alt="120 Serperior"/><br/><b>120. 👑 Serperior 120</b><br/><sub><b>BOSS #120</b> Art-Nouveau<br/><i>Leaf Storm Crown</i></sub></td>
+    <td width="20%" align="center" valign="top"><img src="assets/previews/pokemon/116_azumarill.gif" width="145" alt="116 Azumarill"/><br/><b>116. 🫧 Azumarill Fairy</b><br/><sub>Love Ball → Shiny Azumarill<br/><i>Aqua Fairy PNG FX</i></sub></td>
+    <td width="20%" align="center" valign="top"><img src="assets/previews/pokemon/117_blissey.gif" width="145" alt="117 Blissey"/><br/><b>117. 💗 Blissey Center</b><br/><sub>Heal Ball → Blissey Halo<br/><i>Soft-Boiled PNG FX</i></sub></td>
+    <td width="20%" align="center" valign="top"><img src="assets/previews/pokemon/118_aggron.gif" width="145" alt="118 Aggron"/><br/><b>118. 🛡️ Aggron Steel</b><br/><sub>Heavy Ball → Mega Aggron<br/><i>Iron Tail PNG FX</i></sub></td>
+    <td width="20%" align="center" valign="top"><img src="assets/previews/pokemon/119_swampert.gif" width="145" alt="119 Swampert"/><br/><b>119. 🧭 Swampert Hoenn</b><br/><sub>Lure Ball → Mega Swampert<br/><i>Muddy Surf PNG FX</i></sub></td>
+    <td width="20%" align="center" valign="top"><img src="assets/previews/pokemon/120_serperior.gif" width="145" alt="120 Serperior"/><br/><b>120. 👑 Serperior 120</b><br/><sub><b>BOSS #120</b> Luxury Ball<br/><i>Leaf Storm PNG FX</i></sub></td>
   </tr>
 </table>
 
 <details>
-<summary>🎨 Xem trọn bộ Contact Sheet 60 Sprites Official Pokémon Artwork + 10 Specialty Poké Balls (#111–#120, 800×800 RGBA)</summary>
+<summary>⚡ Xem Bảng 10 Hiệu Ứng Độc Bản PNG FX (`#111`–`#120`) &amp; Lộ Trình Tiến Hóa Official Artwork</summary>
 
-![Pokémon Evolution Final Collection Official HD Contact Sheet #111-#120](previews/assets_contact_sheet_pokemon_111_120_v3.jpg)
+| # | Chủ Đề | Specialty Poké Ball (`S0`) | Chuỗi Tiến Hóa Official Artwork (`S1` → `S5`) | Hiệu Ứng VBA Rich PNG FX (`v5.0`) |
+|:-:|---|---|---|---|
+| **111** | ⚡ Pikachu Pokédex | Fast Ball | Pichu → Pikachu → Raichu → Alolan Raichu → G-Max Pikachu | Chớp 6 tia sét + 16 hạt điện/ngôi sao xoay quanh Hero |
+| **112** | 🔥 Charmander Forge | Repeat Ball | Charmander → Charmeleon → Charizard → Mega X → G-Max | Vòng xoáy lửa rực &amp; sao chổi bốc lên quanh Hero |
+| **113** | 🌿 Bulbasaur Dex | Friend Ball | Bulbasaur → Ivysaur → Venusaur → Mega → G-Max | Bùng nở hoa anh đào, cỏ 4 lá, lá xanh &amp; tia nắng |
+| **114** | 🌊 Squirtle Hydro | Dive Ball | Squirtle → Wartortle → Blastoise → Mega → G-Max | 2 luồng sóng thủy pháo đối xứng + giọt nước &amp; bong bóng |
+| **115** | 👻 Gengar Night *(Dark)* | Master Ball | Gastly → Haunter → Gengar → Mega → G-Max | Bóng ma tím, tim tím &amp; trăng phát quang rực trên Dark Mode |
+| **116** | 🫧 Azumarill Fairy | Love Ball (+ Mở sáng) | Azurill → Marill → Azumarill → Shiny Azumarill | Bong bóng tiên &amp; tim lấp lánh bay lượn nhẹ nhàng |
+| **117** | 💗 Blissey Center | Heal Ball (+ Mở sáng) | Happiny → Chansey → Blissey → Blissey Halo | Vòng hào quang hồi phục đôi + tim hồng &amp; nơ bay lên |
+| **118** | 🛡️ Aggron Steel | Heavy Ball (+ Mở sáng) | Aron → Lairon → Aggron → Mega Aggron | Nhát chém thép bạc chéo + tia hàn khiên, kim cương &amp; sét |
+| **119** | 🧭 Swampert Hoenn | Lure Ball (+ Mở sáng) | Mudkip → Marshtomp → Swampert → Mega Swampert | Sóng thần đầm phá hình sin + la bàn &amp; bọt nước bắn tung |
+| **120** | 👑 Serperior Royalty | Luxury Ball (+ Mở sáng) | Snivy → Servine → Serperior → Shiny Serperior | Xoắn ốc kép vương miện vàng, cỏ ngọc &amp; hồng ngọc quý tộc |
+
+</details>
+
+<details>
+<summary>🎨 Xem trọn bộ Contact Sheet 60 Sprites Pokémon v5.0 (AI Poké Balls + Official PokéAPI Artwork, 800×800 RGBA)</summary>
+
+![Pokémon Evolution Finale v5.0 Contact Sheet #111-#120](previews/assets_contact_sheet_pokemon_111_120.jpg)
 
 </details>
 
@@ -994,16 +1027,16 @@ Tiến hóa nhân vật Digimon chuẩn canon qua **7 giai đoạn** (`0% Digi-E
 | **108** | 🌊 **Shisa Okinawa Beach** *(v5.0 Finale — Tropical Aqua & Ocean Wave Sine FX)* | [`_Pro.xlsm`](templates/pro_macro/108_Shisa_Okinawa_Beach_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/108_Shisa_Okinawa_Beach.xlsx) | [Desktop](templates/google_sheets_edition/108_Shisa_Okinawa_Beach.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/108_Shisa_Okinawa_Beach_Mobile.xlsx) |
 | **109** | 🎀 **Kani Vintage Manga Studio** *(v5.0 Finale — **B&W Manga** + Speedlines & Stamp FX)* | [`_Pro.xlsm`](templates/pro_macro/109_Kani_Vintage_Manga_Studio_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/109_Kani_Vintage_Manga_Studio.xlsx) | [Desktop](templates/google_sheets_edition/109_Kani_Vintage_Manga_Studio.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/109_Kani_Vintage_Manga_Studio_Mobile.xlsx) |
 | **110** | 🎆 **Chiikawa All-Stars Grand Finale** *(v5.0 **BOSS #110** — Spotlights, 3-Wave Fireworks & **6-Frame Dance!**)* | [`_Pro.xlsm`](templates/pro_macro/110_Chiikawa_AllStars_Grand_Finale_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/110_Chiikawa_AllStars_Grand_Finale.xlsx) | [Desktop](templates/google_sheets_edition/110_Chiikawa_AllStars_Grand_Finale.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/110_Chiikawa_AllStars_Grand_Finale_Mobile.xlsx) |
-| **111** | ⚡ **Pokémon Pikachu Electric Pokédex** *(v5.1 Final — Khung Pokédex 3 LED & Thunderbolt Surge FX)* | [`_Pro.xlsm`](templates/pro_macro/111_Pokemon_Pikachu_Electric_Pokedex_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/111_Pokemon_Pikachu_Electric_Pokedex.xlsx) | [Desktop](templates/google_sheets_edition/111_Pokemon_Pikachu_Electric_Pokedex.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/111_Pokemon_Pikachu_Electric_Pokedex_Mobile.xlsx) |
-| **112** | 🔥 **Pokémon Charmander Volcano Forge** *(v5.1 Final — Vảy Rồng, HP Bar & Blaze Inferno FX)* | [`_Pro.xlsm`](templates/pro_macro/112_Pokemon_Charmander_Volcano_Forge_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/112_Pokemon_Charmander_Volcano_Forge.xlsx) | [Desktop](templates/google_sheets_edition/112_Pokemon_Charmander_Volcano_Forge.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/112_Pokemon_Charmander_Volcano_Forge_Mobile.xlsx) |
-| **113** | 🌿 **Pokémon Bulbasaur Botanical Dex** *(v5.1 Final — Dây Leo Thực Vật & Solar Petal Storm FX)* | [`_Pro.xlsm`](templates/pro_macro/113_Pokemon_Bulbasaur_Botanical_Dex_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/113_Pokemon_Bulbasaur_Botanical_Dex.xlsx) | [Desktop](templates/google_sheets_edition/113_Pokemon_Bulbasaur_Botanical_Dex.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/113_Pokemon_Bulbasaur_Botanical_Dex_Mobile.xlsx) |
-| **114** | 🌊 **Pokémon Squirtle Hydro Tide** *(v5.1 Final — Sóng Thủy Quân, Mai Rùa & Hydro Cannon FX)* | [`_Pro.xlsm`](templates/pro_macro/114_Pokemon_Squirtle_Hydro_Tide_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/114_Pokemon_Squirtle_Hydro_Tide.xlsx) | [Desktop](templates/google_sheets_edition/114_Pokemon_Squirtle_Hydro_Tide.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/114_Pokemon_Squirtle_Hydro_Tide_Mobile.xlsx) |
-| **115** | 👻 **Pokémon Gengar Shadow Night** *(v5.1 Final — **DARK MODE** Khói Ma Tím & Shadow Ball FX)* | [`_Pro.xlsm`](templates/pro_macro/115_Pokemon_Gengar_Shadow_Night_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/115_Pokemon_Gengar_Shadow_Night.xlsx) | [Desktop](templates/google_sheets_edition/115_Pokemon_Gengar_Shadow_Night.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/115_Pokemon_Gengar_Shadow_Night_Mobile.xlsx) |
-| **116** | 🫧 **Pokémon Azumarill Bubble Fairy** *(v5.1 Final — Chuỗi Bong Bóng & Aqua Fairy Bubbles FX)* | [`_Pro.xlsm`](templates/pro_macro/116_Pokemon_Azumarill_Bubble_Fairy_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/116_Pokemon_Azumarill_Bubble_Fairy.xlsx) | [Desktop](templates/google_sheets_edition/116_Pokemon_Azumarill_Bubble_Fairy.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/116_Pokemon_Azumarill_Bubble_Fairy_Mobile.xlsx) |
-| **117** | 💗 **Pokémon Blissey Center Wellness** *(v5.1 Final — Cánh Thiên Thần, Chữ Thập & Soft-Boiled FX)* | [`_Pro.xlsm`](templates/pro_macro/117_Pokemon_Blissey_Center_Wellness_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/117_Pokemon_Blissey_Center_Wellness.xlsx) | [Desktop](templates/google_sheets_edition/117_Pokemon_Blissey_Center_Wellness.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/117_Pokemon_Blissey_Center_Wellness_Mobile.xlsx) |
-| **118** | 🛡️ **Pokémon Aggron Steel Blueprint** *(v5.1 Final — Giáp Đinh Tán 45° & Iron Tail Shockwave FX)* | [`_Pro.xlsm`](templates/pro_macro/118_Pokemon_Aggron_Steel_Blueprint_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/118_Pokemon_Aggron_Steel_Blueprint.xlsx) | [Desktop](templates/google_sheets_edition/118_Pokemon_Aggron_Steel_Blueprint.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/118_Pokemon_Aggron_Steel_Blueprint_Mobile.xlsx) |
-| **119** | 🧭 **Pokémon Swampert Hoenn Lagoon** *(v5.1 Final — Bản Đồ Hoenn, Vây Sóng & Muddy Surf FX)* | [`_Pro.xlsm`](templates/pro_macro/119_Pokemon_Swampert_Hoenn_Lagoon_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/119_Pokemon_Swampert_Hoenn_Lagoon.xlsx) | [Desktop](templates/google_sheets_edition/119_Pokemon_Swampert_Hoenn_Lagoon.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/119_Pokemon_Swampert_Hoenn_Lagoon_Mobile.xlsx) |
-| **120** | 👑 **Pokémon Serperior Unova Royalty** *(v5.1 **BOSS #120** — Art-Nouveau Vàng Kim & Leaf Storm Crown!)* | [`_Pro.xlsm`](templates/pro_macro/120_Pokemon_Serperior_Unova_Royalty_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/120_Pokemon_Serperior_Unova_Royalty.xlsx) | [Desktop](templates/google_sheets_edition/120_Pokemon_Serperior_Unova_Royalty.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/120_Pokemon_Serperior_Unova_Royalty_Mobile.xlsx) |
+| **111** | ⚡ **Pokémon Pikachu Electric Pokédex** *(v5.0 — Khung Pokédex 3 LED & Thunderbolt Surge FX)* | [`_Pro.xlsm`](templates/pro_macro/111_Pokemon_Pikachu_Electric_Pokedex_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/111_Pokemon_Pikachu_Electric_Pokedex.xlsx) | [Desktop](templates/google_sheets_edition/111_Pokemon_Pikachu_Electric_Pokedex.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/111_Pokemon_Pikachu_Electric_Pokedex_Mobile.xlsx) |
+| **112** | 🔥 **Pokémon Charmander Volcano Forge** *(v5.0 — Vảy Rồng, HP Bar & Blaze Inferno FX)* | [`_Pro.xlsm`](templates/pro_macro/112_Pokemon_Charmander_Volcano_Forge_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/112_Pokemon_Charmander_Volcano_Forge.xlsx) | [Desktop](templates/google_sheets_edition/112_Pokemon_Charmander_Volcano_Forge.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/112_Pokemon_Charmander_Volcano_Forge_Mobile.xlsx) |
+| **113** | 🌿 **Pokémon Bulbasaur Botanical Dex** *(v5.0 — Dây Leo Thực Vật & Solar Petal Storm FX)* | [`_Pro.xlsm`](templates/pro_macro/113_Pokemon_Bulbasaur_Botanical_Dex_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/113_Pokemon_Bulbasaur_Botanical_Dex.xlsx) | [Desktop](templates/google_sheets_edition/113_Pokemon_Bulbasaur_Botanical_Dex.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/113_Pokemon_Bulbasaur_Botanical_Dex_Mobile.xlsx) |
+| **114** | 🌊 **Pokémon Squirtle Hydro Tide** *(v5.0 — Sóng Thủy Quân, Mai Rùa & Hydro Cannon FX)* | [`_Pro.xlsm`](templates/pro_macro/114_Pokemon_Squirtle_Hydro_Tide_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/114_Pokemon_Squirtle_Hydro_Tide.xlsx) | [Desktop](templates/google_sheets_edition/114_Pokemon_Squirtle_Hydro_Tide.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/114_Pokemon_Squirtle_Hydro_Tide_Mobile.xlsx) |
+| **115** | 👻 **Pokémon Gengar Shadow Night** *(v5.0 — **DARK MODE** Khói Ma Tím & Shadow Ball FX)* | [`_Pro.xlsm`](templates/pro_macro/115_Pokemon_Gengar_Shadow_Night_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/115_Pokemon_Gengar_Shadow_Night.xlsx) | [Desktop](templates/google_sheets_edition/115_Pokemon_Gengar_Shadow_Night.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/115_Pokemon_Gengar_Shadow_Night_Mobile.xlsx) |
+| **116** | 🫧 **Pokémon Azumarill Bubble Fairy** *(v5.0 — Chuỗi Bong Bóng & Aqua Fairy Bubbles FX)* | [`_Pro.xlsm`](templates/pro_macro/116_Pokemon_Azumarill_Bubble_Fairy_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/116_Pokemon_Azumarill_Bubble_Fairy.xlsx) | [Desktop](templates/google_sheets_edition/116_Pokemon_Azumarill_Bubble_Fairy.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/116_Pokemon_Azumarill_Bubble_Fairy_Mobile.xlsx) |
+| **117** | 💗 **Pokémon Blissey Center Wellness** *(v5.0 — Cánh Thiên Thần, Chữ Thập & Soft-Boiled FX)* | [`_Pro.xlsm`](templates/pro_macro/117_Pokemon_Blissey_Center_Wellness_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/117_Pokemon_Blissey_Center_Wellness.xlsx) | [Desktop](templates/google_sheets_edition/117_Pokemon_Blissey_Center_Wellness.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/117_Pokemon_Blissey_Center_Wellness_Mobile.xlsx) |
+| **118** | 🛡️ **Pokémon Aggron Steel Blueprint** *(v5.0 — Giáp Đinh Tán 45° & Iron Tail Shockwave FX)* | [`_Pro.xlsm`](templates/pro_macro/118_Pokemon_Aggron_Steel_Blueprint_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/118_Pokemon_Aggron_Steel_Blueprint.xlsx) | [Desktop](templates/google_sheets_edition/118_Pokemon_Aggron_Steel_Blueprint.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/118_Pokemon_Aggron_Steel_Blueprint_Mobile.xlsx) |
+| **119** | 🧭 **Pokémon Swampert Hoenn Lagoon** *(v5.0 — Bản Đồ Hoenn, Vây Sóng & Muddy Surf FX)* | [`_Pro.xlsm`](templates/pro_macro/119_Pokemon_Swampert_Hoenn_Lagoon_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/119_Pokemon_Swampert_Hoenn_Lagoon.xlsx) | [Desktop](templates/google_sheets_edition/119_Pokemon_Swampert_Hoenn_Lagoon.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/119_Pokemon_Swampert_Hoenn_Lagoon_Mobile.xlsx) |
+| **120** | 👑 **Pokémon Serperior Unova Royalty** *(v5.0 **BOSS #120** — Art-Nouveau Vàng Kim & Leaf Storm Crown!)* | [`_Pro.xlsm`](templates/pro_macro/120_Pokemon_Serperior_Unova_Royalty_Pro.xlsm) | [`.xlsx`](templates/excel_universal_offline/120_Pokemon_Serperior_Unova_Royalty.xlsx) | [Desktop](templates/google_sheets_edition/120_Pokemon_Serperior_Unova_Royalty.xlsx) | [📱 Mobile](templates/mobile_portrait_sheets/120_Pokemon_Serperior_Unova_Royalty_Mobile.xlsx) |
 
 ---
 
@@ -1021,10 +1054,10 @@ Tiến hóa nhân vật Digimon chuẩn canon qua **7 giai đoạn** (`0% Digi-E
 ---
 
 <details>
-<summary>🛠️ Dành Cho Người Yêu Kỹ Thuật & Developer (Benchmark v4.3 Turbo & Lệnh Build 100 Mẫu)</summary>
+<summary>🛠️ Dành Cho Người Yêu Kỹ Thuật & Developer (Benchmark v5.0 Turbo & Lệnh Build 120 Mẫu)</summary>
 
-### 📊 Benchmark Tốc Độ Thực Tế Excel COM (`Linked Pictures cũ` vs `v4.3 Turbo`)
-| Thao tác thực tế | Linked Pictures cũ | `48_Capybara_Avocado` **v4.3 Turbo** | `44_Digimon_Guilmon` **v4.3 (8-Stage)** | Tăng tốc |
+### 📊 Benchmark Tốc Độ Thực Tế Excel COM (`Linked Pictures cũ` vs `v5.0 Turbo`)
+| Thao tác thực tế | Linked Pictures cũ | `48_Capybara_Avocado` **v5.0 Turbo** | `44_Digimon_Guilmon` **v5.0 (8-Stage)** | Tăng tốc |
 |---|---:|---:|---:|---:|
 | **1. Tick 1 ô Checkbox (`Monthly Tracker`)** | 347.3 ms | **< 40 ms** | **< 40 ms** | **~8–10× nhanh hơn** |
 | **2a. Đổi Tháng bằng Dropdown (`B3`)** | 4,137.1 ms | **21 – 40 ms** | **25 – 47 ms** | **~88–190× nhanh hơn!** |
@@ -1034,15 +1067,13 @@ Tiến hóa nhân vật Digimon chuẩn canon qua **7 giai đoạn** (`0% Digi-E
 | **Số ảnh nén trong `xl/media/`** | 54 bản sao | **6 PNG duy nhất** | **8 PNG duy nhất** | **Siêu gọn nhẹ!** |
 
 ```powershell
-# Build trọn bộ Lễ Hội (#81–#95) & Chiikawa Vocabulary (#96–#100) đủ 4 phiên bản:
-python scripts/build_v30_batch.py --start 81 --end 100
+# Tải bộ Official Artwork từ PokéAPI + xử lý 10 Specialty Poké Balls (#111–#120):
+python scripts/fetch_pokemon_official_111_120.py
+python scripts/process_ai_pokeballs_111_120.py
 
-# Xuất bộ GIF preview động Lễ Hội (17 GIF) & Chiikawa Vocabulary (6 GIF):
-python scripts/holiday_gif_maker.py all
-python scripts/vocab_gif_maker.py
-
-# Chạy bộ kiểm toán Excel COM + Live VBA trên toàn bộ 80 file mới (#81–#100):
-python scripts/audit_batch_81_100.py
+# Tải 34 sticker PNG hiệu ứng mở (Google Noto Emoji) & kiểm toán 19/19 hiệu ứng (#102–#120):
+python scripts/fetch_fx_sprites.py
+python scripts/audit_v50_all19_fx.py
 ```
 
 </details>
@@ -1051,9 +1082,10 @@ python scripts/audit_batch_81_100.py
 
 ## 🎨 Credits / Nguồn Tài Nguyên
 
-- **Bộ Pokémon Evolution Final Collection (`#111`–`#120`):** Artwork: Official Pokémon Artwork & Specialty Poké Balls via **PokéAPI** ([pokeapi.co](https://pokeapi.co/) / [PokeAPI/sprites](https://github.com/PokeAPI/sprites)) • Fan-made phi thương mại (Pokémon © Nintendo / Creatures Inc. / GAME FREAK).
+- **Bộ Pokémon Evolution Finale (`#111`–`#120`):** Artwork: Official Pokémon Artwork via **PokéAPI** ([pokeapi.co](https://pokeapi.co/) / [PokeAPI/sprites](https://github.com/PokeAPI/sprites)), Custom HD Multi-Angle Specialty Poké Balls • Fan-made phi thương mại (Pokémon © Nintendo / Creatures Inc. / GAME FREAK).
 - **Bộ Chiikawa Vocabulary (`#96`–`#100`) & Chiikawa Grand Finale (`#102`–`#110`):** Tư liệu minh họa từ [chiikawawallpaper.com](https://chiikawawallpaper.com/) (Chiikawa © Nagano) — sử dụng phi thương mại chia sẻ miễn phí cho cộng đồng.
-- **Thiết kế hệ thống bảng tính, công thức, Typography & động cơ VBA:** `© 2026 Dyu (Thân Trọng Duy)` — phát hành **miễn phí 100% phi thương mại** cho cộng đồng.
+- **Bộ Sticker PNG Hiệu Ứng (`assets/fx_sprites/`, `#102`–`#120`):** Google Noto Emoji open-source PNGs ([googlefonts/noto-emoji](https://github.com/googlefonts/noto-emoji), giấy phép Apache-2.0).
+- **Thiết kế hệ thống bảng tính, công thức, Typography 3 tầng & động cơ VBA `v5.0`:** `© 2026 Dyu (Thân Trọng Duy)` — phát hành **miễn phí 100% phi thương mại** cho cộng đồng.
 
 ---
 

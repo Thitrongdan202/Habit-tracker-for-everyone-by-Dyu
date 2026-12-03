@@ -46,23 +46,11 @@ def build_guide(wb, styles: Styles, tracker_sheet: str, extra_tabs: list[tuple[s
     cv.row(3, 24)
     is_pkm_v51 = t.slug.startswith("pkm_")
     if edition == "pro_xlsm":
-        ver_tag = "v5.1 Final" if is_pkm_v51 else ("v5.0 Grand Finale" if t.slug in (
-            "chii_cloud_dreamland", "hachi_starry_midnight", "usagi_yaha_popart",
-            "momo_velvet_y2k", "kuri_golden_sunset", "rakko_royal_chronicle",
-            "shisa_okinawa_beach", "kani_vintage_manga", "chii_allstars_finale",
-        ) else "v4.3 Turbo")
+        ver_tag = "v5.0 Complete"
     elif edition == "offline":
-        ver_tag = "v5.1 Universal" if is_pkm_v51 else ("v5.0 Universal" if t.slug in (
-            "chii_cloud_dreamland", "hachi_starry_midnight", "usagi_yaha_popart",
-            "momo_velvet_y2k", "kuri_golden_sunset", "rakko_royal_chronicle",
-            "shisa_okinawa_beach", "kani_vintage_manga", "chii_allstars_finale",
-        ) else "v4.3 Universal")
+        ver_tag = "v5.0 Universal"
     else:
-        ver_tag = "v5.1 Final" if is_pkm_v51 else ("v5.0" if t.slug in (
-            "chii_cloud_dreamland", "hachi_starry_midnight", "usagi_yaha_popart",
-            "momo_velvet_y2k", "kuri_golden_sunset", "rakko_royal_chronicle",
-            "shisa_okinawa_beach", "kani_vintage_manga", "chii_allstars_finale",
-        ) else "v4.3")
+        ver_tag = "v5.0"
     cv.merge(1, 1, 1, last_c, f"{t.emoji}  {t.name}  —  HƯỚNG DẪN SỬ DỤNG ({ver_tag})",
              font_name=title_f, font_size=(16.5 if universal else 15.5), bold=True, italic=title_it,
              align="center", bg_color=t.primary, font_color=t.on_primary)
@@ -466,17 +454,9 @@ def build_guide(wb, styles: Styles, tracker_sheet: str, extra_tabs: list[tuple[s
     cv.row(r_foot, 30 if universal else 28)
     cv.row(r_foot + 1, 12)
     if edition == "pro_xlsm":
-        foot_txt = (
-            f"💛  © 2026 Dyu (Thân Trọng Duy)  •  Habit Tracker Collection v5.1 Final Pro  •  {REPO_URL}"
-            if is_pkm_v51 else
-            f"💛  © 2026 Dyu (Thân Trọng Duy)  •  Habit Tracker Collection v4.3 Pro Turbo  •  {REPO_URL}"
-        )
+        foot_txt = f"💛  © 2026 Dyu (Thân Trọng Duy)  •  Habit Tracker Collection v5.0 Complete Pro  •  {REPO_URL}"
     elif edition == "offline":
-        foot_txt = (
-            f"💛  © 2026 Dyu (Thân Trọng Duy)  •  Habit Tracker Collection v5.1 Final Universal  •  {REPO_URL}"
-            if is_pkm_v51 else
-            f"💛  © 2026 Dyu (Thân Trọng Duy)  •  Habit Tracker Collection v4.3 Universal  •  {REPO_URL}"
-        )
+        foot_txt = f"💛  © 2026 Dyu (Thân Trọng Duy)  •  Habit Tracker Collection v5.0 Universal  •  {REPO_URL}"
     else:
         foot_txt = f"💛  Habit Tracker Collection {ver_tag} by Dyu  •  Unified 5-Tab Habit Tracker Collection  •  {REPO_URL}"
     cv.merge(r_foot, 1, r_foot, last_c, foot_txt,

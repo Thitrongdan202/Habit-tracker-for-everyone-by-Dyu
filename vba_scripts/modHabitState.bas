@@ -35,7 +35,7 @@ Private Const MSO_HEART As Long = 21
 Private Const MSO_LIGHTNING As Long = 22
 Private Const MSO_STAR_5 As Long = 92
 Private Const MSO_CLOUD As Long = 179
-Private Const MSO_STAR_4 As Long = 187
+Private Const MSO_STAR_4 As Long = 91
 Private Const MSO_FALSE As Long = 0
 Private Const MSO_TRUE As Long = -1
 
@@ -90,6 +90,9 @@ Private gWsCalc As Worksheet
 Private gWsDb As Worksheet
 Private gFXCached As Boolean
 Private gFXVal As Boolean
+Public gLastFxCount As Long
+Public gLastToastText As String
+Public gLastFxMode As String
 
 ' ---- Real Ctrl+Z Undo Engine (In-Memory Shadow Snapshots + Application.OnUndo) ----
 Private gSnapTrReady As Boolean
@@ -1477,7 +1480,7 @@ WipeParticles:
 End Sub
 
 ' =============================================================================
-'  HOLIDAY EXCLUSIVE FINALES (#81-#95 ONLY — 100% PURE ASCII, ZERO ORPHANS!)
+'  HOLIDAY EXCLUSIVE FINALES (#81-#95 ONLY -- 100% PURE ASCII, ZERO ORPHANS!)
 ' =============================================================================
 Private Sub GetViewportBounds(ByVal ws As Worksheet, ByRef vL As Single, ByRef vT As Single, _
                               ByRef vW As Single, ByRef vH As Single)
@@ -1916,572 +1919,388 @@ Private Sub RestoreHeroGeom(ByVal shp As Shape, ByVal oL As Single, ByVal oT As 
     On Error GoTo 0
 End Sub
 
-' --- #102 Chiikawa Cloud Dreamland: Bubble & Cloud Ascent ---
-Public Sub PlayChii102BubbleCloud(ByVal ws As Worksheet, ByVal anchorName As String, Optional ByVal isAch As Boolean = False)
-    If Not IsFXEnabled() Then Exit Sub
-    CleanupParticles ws
-    Dim vL As Single, vT As Single, vW As Single, vH As Single
-    GetViewportBounds ws, vL, vT, vW, vH
-    Dim hShp As Shape, oL As Single, oT As Single, oW As Single, oH As Single, hasH As Boolean
-    CaptureHeroGeom ws, anchorName, hShp, oL, oT, oW, oH, hasH
-    On Error GoTo Wipe102
+' =============================================================================
+'  v5.0 COMPLETE: RICH OPEN-API PNG FX ENGINE FOR ALL 19 THEMES (#102-#120)
+'  - Zero Clipboard overwrite (uses hidden FXSRC_1..4 Shape.Duplicate!)
+'  - Expanding Shockwave Ring + Theme Accent Beams + Hero Bounce + 19 Choreographies
+'  - Strict ActiveWindow.VisibleRange clamping + 100% CleanupParticles guarantee
+' =============================================================================
+Public Function GetLastFxCount() As Long
+    GetLastFxCount = gLastFxCount
+End Function
 
-    Const N_BUB As Long = 16
-    Dim bShp(1 To N_BUB) As Shape
-    Dim bX(1 To N_BUB) As Single, bY(1 To N_BUB) As Single, bSpd(1 To N_BUB) As Single, bPh(1 To N_BUB) As Double
-    Dim pal As Variant
-    pal = Array(RGB(186, 230, 253), RGB(251, 207, 232), RGB(255, 255, 255), RGB(147, 197, 253))
-    Dim k As Long, sz As Single, f As Long
+Public Function GetLastToastText() As String
+    GetLastToastText = gLastToastText
+End Function
 
-    Application.ScreenUpdating = False
-    For k = 1 To N_BUB
-        bX(k) = vL + 24! + (vW - 48!) * (CSng((k * 41) Mod 97) / 97!)
-        bY(k) = vT + vH - 22! - (vH * 0.35!) * (CSng((k * 19) Mod 43) / 43!)
-        bSpd(k) = 5.5! + CSng(k Mod 4) * 2.1!
-        bPh(k) = CDbl(k) * 0.65#
-        sz = 10! + CSng(k Mod 4) * 4.5!
-        Set bShp(k) = ws.Shapes.AddShape(MSO_OVAL, bX(k), bY(k), sz * IIf((k Mod 3) = 0, 1.55!, 1!), sz)
-        bShp(k).Name = "FX_HOL_CL_" & CStr(k)
-        bShp(k).Fill.Solid
-        bShp(k).Fill.ForeColor.RGB = CLng(pal((k - 1) Mod 4))
-        bShp(k).Line.Visible = MSO_TRUE
-        bShp(k).Line.ForeColor.RGB = RGB(125, 211, 252)
-        bShp(k).Line.Weight = 0.8
-    Next k
-    If isAch Then
-        Dim halo As Shape
-        Set halo = ws.Shapes.AddShape(MSO_OVAL, vL + vW * 0.35!, vT + vH * 0.2!, vW * 0.3!, vH * 0.45!)
-        halo.Name = "FX_HOL_HALO"
-        halo.Fill.Visible = MSO_FALSE
-        halo.Line.Visible = MSO_TRUE
-        halo.Line.ForeColor.RGB = RGB(186, 230, 253)
-        halo.Line.Weight = 3.5
-    End If
-    Application.ScreenUpdating = True
+Public Function GetLastFxMode() As String
+    GetLastFxMode = gLastFxMode
+End Function
 
-    For f = 1 To 24
-        For k = 1 To N_BUB
-            bY(k) = bY(k) - bSpd(k)
-            If bY(k) < vT + 6! Then bY(k) = vT + vH - 20!
-            bShp(k).Top = bY(k)
-            bShp(k).Left = bX(k) + CSng(Sin(bPh(k) + CDbl(f) * 0.3#) * 10#)
-        Next k
-        If hasH Then hShp.Top = oT + CSng(Sin(CDbl(f) * 0.45#) * 5.5#)
-        DoEvents
-        WaitSec 0.04
-    Next f
-Wipe102:
-    RestoreHeroGeom hShp, oL, oT, oW, oH, hasH
-    CleanupParticles ws
-End Sub
-
-' --- #103 Hachiware Starry Midnight: 45-Deg Meteor Shower & Glowing Gold Melody ---
-Public Sub PlayChii103MeteorMelody(ByVal ws As Worksheet, ByVal anchorName As String, Optional ByVal isAch As Boolean = False)
-    If Not IsFXEnabled() Then Exit Sub
-    CleanupParticles ws
-    Dim vL As Single, vT As Single, vW As Single, vH As Single
-    GetViewportBounds ws, vL, vT, vW, vH
-    Dim hShp As Shape, oL As Single, oT As Single, oW As Single, oH As Single, hasH As Boolean
-    CaptureHeroGeom ws, anchorName, hShp, oL, oT, oW, oH, hasH
-    On Error GoTo Wipe103
-
-    Const N_MET As Long = 10
-    Const N_STAR As Long = 10
-    Dim mShp(1 To N_MET) As Shape, mX(1 To N_MET) As Single, mY(1 To N_MET) As Single, mSpd(1 To N_MET) As Single
-    Dim sShp(1 To N_STAR) As Shape
-    Dim k As Long, f As Long, sz As Single
-
-    Application.ScreenUpdating = False
-    For k = 1 To N_MET
-        mX(k) = vL + 10! + (vW * 0.72!) * (CSng((k * 31) Mod 83) / 83!)
-        mY(k) = vT + 6! + (vH * 0.35!) * (CSng((k * 17) Mod 41) / 41!)
-        mSpd(k) = 13! + CSng(k Mod 3) * 4!
-        Set mShp(k) = ws.Shapes.AddShape(MSO_ROUNDED_RECT, mX(k), mY(k), 34! + CSng(k Mod 3) * 12!, 3.2!)
-        mShp(k).Name = "FX_HOL_MT_" & CStr(k)
-        mShp(k).Rotation = 45
-        mShp(k).Fill.Solid
-        mShp(k).Fill.ForeColor.RGB = IIf((k Mod 2) = 0, RGB(250, 204, 21), RGB(56, 189, 248))
-        mShp(k).Line.Visible = MSO_FALSE
-    Next k
-    For k = 1 To N_STAR
-        sz = 9! + CSng(k Mod 3) * 3.5!
-        Set sShp(k) = ws.Shapes.AddShape(IIf((k Mod 2) = 0, MSO_STAR_4, MSO_STAR_5), _
-            vL + 26! + (vW - 52!) * (CSng((k * 53) Mod 97) / 97!), _
-            vT + 18! + (vH - 64!) * (CSng((k * 29) Mod 71) / 71!), sz, sz)
-        sShp(k).Name = "FX_HOL_NS_" & CStr(k)
-        sShp(k).Fill.Solid
-        sShp(k).Fill.ForeColor.RGB = IIf((k Mod 3) = 0, RGB(56, 189, 248), RGB(250, 204, 21))
-        sShp(k).Line.Visible = MSO_FALSE
-    Next k
-    Application.ScreenUpdating = True
-
-    For f = 1 To 24
-        For k = 1 To N_MET
-            mX(k) = mX(k) + mSpd(k)
-            mY(k) = mY(k) + mSpd(k)
-            If mX(k) > vL + vW - 24! Or mY(k) > vT + vH - 24! Then
-                mX(k) = vL + 12! + (vW * 0.55!) * (CSng(((k + f) * 23) Mod 67) / 67!)
-                mY(k) = vT + 6!
-            End If
-            mShp(k).Left = mX(k): mShp(k).Top = mY(k)
-        Next k
-        For k = 1 To N_STAR
-            sShp(k).Top = sShp(k).Top - 1.4!
-            If isAch Then sShp(k).Visible = IIf(((f + k) Mod 2) = 0, MSO_TRUE, MSO_FALSE)
-        Next k
-        If hasH Then hShp.Top = oT + CSng(Sin(CDbl(f) * 0.5#) * 4!)
-        DoEvents
-        WaitSec 0.04
-    Next f
-Wipe103:
-    RestoreHeroGeom hShp, oL, oT, oW, oH, hasH
-    CleanupParticles ws
-End Sub
-
-' --- #104 Usagi Yaha Pop-Art Arcade: Comic Burst + Gravity Physics Bounce ---
-Public Sub PlayChii104YahaPopArt(ByVal ws As Worksheet, ByVal anchorName As String, Optional ByVal isAch As Boolean = False)
-    If Not IsFXEnabled() Then Exit Sub
-    CleanupParticles ws
-    Dim vL As Single, vT As Single, vW As Single, vH As Single
-    GetViewportBounds ws, vL, vT, vW, vH
-    Dim hShp As Shape, oL As Single, oT As Single, oW As Single, oH As Single, hasH As Boolean
-    CaptureHeroGeom ws, anchorName, hShp, oL, oT, oW, oH, hasH
-    On Error GoTo Wipe104
-
-    Const N_POP As Long = 14
-    Dim pShp(1 To N_POP) As Shape
-    Dim pX(1 To N_POP) As Single, pY(1 To N_POP) As Single, pVx(1 To N_POP) As Single, pVy(1 To N_POP) As Single
-    Dim pal As Variant
-    pal = Array(RGB(254, 240, 138), RGB(251, 146, 60), RGB(225, 29, 72), RGB(255, 255, 255))
-    Dim k As Long, f As Long, floorY As Single, sz As Single
-    floorY = vT + vH - 36!
-
-    Application.ScreenUpdating = False
-    For k = 1 To N_POP
-        pX(k) = vL + vW * 0.5! + CSng((k - 7) * 26!)
-        pY(k) = vT + 20! + CSng((k Mod 4) * 18!)
-        pVx(k) = CSng((k - 7) * 1.8!)
-        pVy(k) = -3! - CSng(k Mod 4) * 2.5!
-        sz = 12! + CSng(k Mod 3) * 4!
-        Set pShp(k) = ws.Shapes.AddShape(IIf((k Mod 2) = 0, MSO_STAR_5, MSO_ROUNDED_RECT), pX(k), pY(k), sz, sz)
-        pShp(k).Name = "FX_HOL_YH_" & CStr(k)
-        pShp(k).Fill.Solid
-        pShp(k).Fill.ForeColor.RGB = CLng(pal((k - 1) Mod 4))
-        pShp(k).Line.Visible = MSO_TRUE
-        pShp(k).Line.ForeColor.RGB = RGB(69, 26, 3)
-        pShp(k).Line.Weight = 1.4
-    Next k
-    Dim burst As Shape
-    Set burst = ws.Shapes.AddShape(MSO_STAR_5, vL + vW * 0.42!, vT + vH * 0.25!, 120!, 72!)
-    burst.Name = "FX_HOL_YAHA"
-    burst.Fill.Solid
-    burst.Fill.ForeColor.RGB = RGB(254, 240, 138)
-    burst.Line.ForeColor.RGB = RGB(69, 26, 3)
-    burst.Line.Weight = 2#
-    burst.TextFrame2.TextRange.Text = IIf(isAch, "UNLOCK! YAHA!", "YAHA!!")
-    burst.TextFrame2.TextRange.Font.Bold = MSO_TRUE
-    burst.TextFrame2.TextRange.Font.Size = 14
-    burst.TextFrame2.TextRange.Font.Fill.ForeColor.RGB = RGB(225, 29, 72)
-    Application.ScreenUpdating = True
-
-    Dim sc As Single
-    For f = 1 To 24
-        For k = 1 To N_POP
-            pVy(k) = pVy(k) + 2.4!
-            pX(k) = pX(k) + pVx(k)
-            pY(k) = pY(k) + pVy(k)
-            If pY(k) > floorY Then
-                pY(k) = floorY
-                pVy(k) = -Abs(pVy(k)) * 0.72!
-            End If
-            pShp(k).Left = pX(k): pShp(k).Top = pY(k)
-        Next k
-        If hasH Then
-            sc = 1! + 0.14! * CSng(Abs(Sin(CDbl(f) * 0.85#)))
-            hShp.Width = oW * sc: hShp.Height = oH * sc
-            hShp.Left = oL - (hShp.Width - oW) / 2!
-            hShp.Top = oT - (hShp.Height - oH) / 2! - CSng(Abs(Sin(CDbl(f) * 0.85#)) * 9!)
-        End If
-        burst.Rotation = IIf((f Mod 2) = 0, 6, -6)
-        DoEvents
-        WaitSec 0.04
-    Next f
-Wipe104:
-    RestoreHeroGeom hShp, oL, oT, oW, oH, hasH
-    CleanupParticles ws
-End Sub
-
-' --- #105 Momonga Velvet Berry Y2K: Expanding Lavender Spiral Vortex ---
-Public Sub PlayChii105LavenderVortex(ByVal ws As Worksheet, ByVal anchorName As String, Optional ByVal isAch As Boolean = False)
-    If Not IsFXEnabled() Then Exit Sub
-    CleanupParticles ws
-    Dim vL As Single, vT As Single, vW As Single, vH As Single
-    GetViewportBounds ws, vL, vT, vW, vH
-    Dim cx As Single, cy As Single
-    cx = vL + vW * 0.5!: cy = vT + vH * 0.45!
-    Dim hShp As Shape, oL As Single, oT As Single, oW As Single, oH As Single, hasH As Boolean
-    CaptureHeroGeom ws, anchorName, hShp, oL, oT, oW, oH, hasH
-    On Error GoTo Wipe105
-
-    Const N_VTX As Long = 16
-    Dim vShp(1 To N_VTX) As Shape
-    Dim pal As Variant
-    pal = Array(RGB(237, 233, 254), RGB(244, 114, 182), RGB(91, 33, 182), RGB(226, 232, 240))
-    Dim k As Long, f As Long, sz As Single, ang As Double, rad As Single
-
-    Application.ScreenUpdating = False
-    For k = 1 To N_VTX
-        sz = 10! + CSng(k Mod 4) * 3.5!
-        Set vShp(k) = ws.Shapes.AddShape(IIf((k Mod 2) = 0, MSO_STAR_4, MSO_HEART), cx, cy, sz, sz)
-        vShp(k).Name = "FX_HOL_VX_" & CStr(k)
-        vShp(k).Fill.Solid
-        vShp(k).Fill.ForeColor.RGB = CLng(pal((k - 1) Mod 4))
-        vShp(k).Line.Visible = MSO_TRUE
-        vShp(k).Line.ForeColor.RGB = RGB(255, 255, 255)
-        vShp(k).Line.Weight = 0.75
-    Next k
-    Application.ScreenUpdating = True
-
-    For f = 1 To 24
-        rad = 18! + CSng(f) * IIf(isAch, 11!, 9.5!)
-        For k = 1 To N_VTX
-            ang = CDbl(k) * (6.2831853# / CDbl(N_VTX)) + CDbl(f) * 0.32#
-            vShp(k).Left = cx + CSng(Cos(ang) * rad * 1.45!)
-            vShp(k).Top = cy + CSng(Sin(ang) * rad * 0.78!)
-            vShp(k).Rotation = (f * 15 + k * 20) Mod 360
-        Next k
-        If hasH Then hShp.Top = oT + CSng(Sin(CDbl(f) * 0.55#) * 5!)
-        DoEvents
-        WaitSec 0.04
-    Next f
-Wipe105:
-    RestoreHeroGeom hShp, oL, oT, oW, oH, hasH
-    CleanupParticles ws
-End Sub
-
-' --- #106 Kurimanju Golden Sunset: Swaying Lanterns + Embers & Autumn Leaves ---
-Public Sub PlayChii106SunsetLantern(ByVal ws As Worksheet, ByVal anchorName As String, Optional ByVal isAch As Boolean = False)
-    If Not IsFXEnabled() Then Exit Sub
-    CleanupParticles ws
-    Dim vL As Single, vT As Single, vW As Single, vH As Single
-    GetViewportBounds ws, vL, vT, vW, vH
-    Dim hShp As Shape, oL As Single, oT As Single, oW As Single, oH As Single, hasH As Boolean
-    CaptureHeroGeom ws, anchorName, hShp, oL, oT, oW, oH, hasH
-    On Error GoTo Wipe106
-
-    Const N_LAN As Long = 6
-    Const N_LEAF As Long = 12
-    Dim lShp(1 To N_LAN) As Shape, lX0(1 To N_LAN) As Single
-    Dim lfShp(1 To N_LEAF) As Shape, lfX(1 To N_LEAF) As Single, lfY(1 To N_LEAF) As Single
-    Dim k As Long, f As Long, isLeft As Boolean
-
-    Application.ScreenUpdating = False
-    For k = 1 To N_LAN
-        isLeft = (k <= 3)
-        lX0(k) = IIf(isLeft, vL + 14! + CSng((k - 1) * 28!), vL + vW - 44! - CSng((k - 4) * 28!))
-        Set lShp(k) = ws.Shapes.AddShape(MSO_OVAL, lX0(k), vT + 14! + CSng((k Mod 3) * 44!), 22!, 28!)
-        lShp(k).Name = "FX_HOL_LN_" & CStr(k)
-        lShp(k).Fill.Solid
-        lShp(k).Fill.ForeColor.RGB = IIf((k Mod 2) = 0, RGB(234, 88, 12), RGB(217, 119, 6))
-        lShp(k).Line.Visible = MSO_TRUE
-        lShp(k).Line.ForeColor.RGB = RGB(254, 240, 138)
-        lShp(k).Line.Weight = 1.5
-    Next k
-    For k = 1 To N_LEAF
-        lfX(k) = vL + 18! + (vW * 0.35!) * (CSng((k * 23) Mod 47) / 47!)
-        lfY(k) = vT + 20! + (vH - 70!) * (CSng((k * 37) Mod 73) / 73!)
-        Set lfShp(k) = ws.Shapes.AddShape(IIf((k Mod 2) = 0, MSO_STAR_4, MSO_OVAL), lfX(k), lfY(k), 10!, 7!)
-        lfShp(k).Name = "FX_HOL_LF_" & CStr(k)
-        lfShp(k).Fill.Solid
-        lfShp(k).Fill.ForeColor.RGB = IIf((k Mod 3) = 0, RGB(251, 191, 36), RGB(234, 88, 12))
-        lfShp(k).Line.Visible = MSO_FALSE
-    Next k
-    Application.ScreenUpdating = True
-
-    For f = 1 To 24
-        For k = 1 To N_LAN
-            lShp(k).Left = lX0(k) + CSng(Sin(CDbl(f) * 0.35# + CDbl(k)) * 6!)
-            If isAch Then lShp(k).Fill.ForeColor.RGB = IIf(((f + k) Mod 2) = 0, RGB(254, 240, 138), RGB(234, 88, 12))
-        Next k
-        For k = 1 To N_LEAF
-            lfX(k) = lfX(k) + 12! + CSng(k Mod 4) * 3!
-            lfY(k) = lfY(k) + CSng(Sin(CDbl(f + k) * 0.45#) * 3.5!)
-            If lfX(k) > vL + vW - 20! Then lfX(k) = vL + 14!
-            lfShp(k).Left = lfX(k): lfShp(k).Top = lfY(k)
-        Next k
-        If hasH Then hShp.Top = oT + CSng(Sin(CDbl(f) * 0.35#) * 3.5!)
-        DoEvents
-        WaitSec 0.042
-    Next f
-Wipe106:
-    RestoreHeroGeom hShp, oL, oT, oW, oH, hasH
-    CleanupParticles ws
-End Sub
-
-' --- #107 Rakko Royal Chronicle: Diagonal Golden Blade Slash + Royal Medals ---
-Public Sub PlayChii107RoyalBlade(ByVal ws As Worksheet, ByVal anchorName As String, Optional ByVal isAch As Boolean = False)
-    If Not IsFXEnabled() Then Exit Sub
-    CleanupParticles ws
-    Dim vL As Single, vT As Single, vW As Single, vH As Single
-    GetViewportBounds ws, vL, vT, vW, vH
-    Dim hShp As Shape, oL As Single, oT As Single, oW As Single, oH As Single, hasH As Boolean
-    CaptureHeroGeom ws, anchorName, hShp, oL, oT, oW, oH, hasH
-    On Error GoTo Wipe107
-
-    Dim slash As Shape
-    Const N_MED As Long = 14
-    Dim mdShp(1 To N_MED) As Shape, mdY(1 To N_MED) As Single
-    Dim k As Long, f As Long, sz As Single
-
-    Application.ScreenUpdating = False
-    Set slash = ws.Shapes.AddShape(MSO_ROUNDED_RECT, vL + 10!, vT + vH * 0.45!, vW * 0.65!, 8!)
-    slash.Name = "FX_HOL_BLADE"
-    slash.Rotation = 335
-    slash.Fill.Solid
-    slash.Fill.ForeColor.RGB = RGB(254, 240, 138)
-    slash.Line.Visible = MSO_TRUE
-    slash.Line.ForeColor.RGB = RGB(180, 83, 9)
-    slash.Line.Weight = 2#
-
-    For k = 1 To N_MED
-        mdY(k) = vT + 10! + (vH * 0.4!) * (CSng((k * 19) Mod 43) / 43!)
-        sz = 11! + CSng(k Mod 3) * 3!
-        Set mdShp(k) = ws.Shapes.AddShape(IIf((k Mod 2) = 0, MSO_OVAL, MSO_STAR_5), _
-            vL + 24! + (vW - 48!) * (CSng((k * 47) Mod 97) / 97!), mdY(k), sz, sz)
-        mdShp(k).Name = "FX_HOL_MD_" & CStr(k)
-        mdShp(k).Fill.Solid
-        mdShp(k).Fill.ForeColor.RGB = IIf((k Mod 3) = 0, RGB(6, 95, 70), RGB(217, 119, 6))
-        mdShp(k).Line.Visible = MSO_TRUE
-        mdShp(k).Line.ForeColor.RGB = RGB(254, 240, 138)
-        mdShp(k).Line.Weight = 1.2
-    Next k
-    If isAch Then
-        Dim shld As Shape
-        Set shld = ws.Shapes.AddShape(MSO_ROUNDED_RECT, vL + vW * 0.42!, vT + vH * 0.25!, 92!, 92!)
-        shld.Name = "FX_HOL_SHIELD"
-        shld.Fill.Visible = MSO_FALSE
-        shld.Line.Visible = MSO_TRUE
-        shld.Line.ForeColor.RGB = RGB(217, 119, 6)
-        shld.Line.Weight = 4#
-    End If
-    Application.ScreenUpdating = True
-
-    For f = 1 To 22
-        If f <= 8 Then
-            slash.Left = vL + CSng(f - 1) * (vW * 0.08!)
-            slash.Top = vT + vH * 0.62! - CSng(f) * (vH * 0.05!)
-        Else
-            slash.Visible = MSO_FALSE
-        End If
-        For k = 1 To N_MED
-            mdY(k) = mdY(k) + 4.5! + CSng(k Mod 3) * 1.5!
-            If mdY(k) > vT + vH - 22! Then mdY(k) = vT + 10!
-            mdShp(k).Top = mdY(k)
-        Next k
-        If hasH And f <= 10 Then hShp.Left = oL + IIf((f Mod 2) = 0, 3.5!, -3.5!)
-        DoEvents
-        WaitSec 0.042
-    Next f
-Wipe107:
-    RestoreHeroGeom hShp, oL, oT, oW, oH, hasH
-    CleanupParticles ws
-End Sub
-
-' --- #108 Shisa Okinawa Beach: Pastel Ocean Wave Pulse & Tropical Drift ---
-Public Sub PlayChii108OceanWave(ByVal ws As Worksheet, ByVal anchorName As String, Optional ByVal isAch As Boolean = False)
-    If Not IsFXEnabled() Then Exit Sub
-    CleanupParticles ws
-    Dim vL As Single, vT As Single, vW As Single, vH As Single
-    GetViewportBounds ws, vL, vT, vW, vH
-    Dim hShp As Shape, oL As Single, oT As Single, oW As Single, oH As Single, hasH As Boolean
-    CaptureHeroGeom ws, anchorName, hShp, oL, oT, oW, oH, hasH
-    On Error GoTo Wipe108
-
-    Const N_WV As Long = 16
-    Dim wShp(1 To N_WV) As Shape, wX(1 To N_WV) As Single, wY0(1 To N_WV) As Single
-    Dim pal As Variant
-    pal = Array(RGB(20, 184, 166), RGB(153, 246, 228), RGB(251, 113, 133), RGB(255, 255, 255))
-    Dim k As Long, f As Long, sz As Single
-
-    Application.ScreenUpdating = False
-    For k = 1 To N_WV
-        wX(k) = vL + 16! + (vW - 32!) * (CSng(k - 1) / CDbl(N_WV))
-        wY0(k) = vT + vH * IIf((k Mod 2) = 0, 0.38!, 0.64!)
-        sz = IIf((k Mod 3) = 0, 13!, 9!)
-        Set wShp(k) = ws.Shapes.AddShape(IIf((k Mod 3) = 0, MSO_STAR_5, MSO_OVAL), wX(k), wY0(k), sz * 1.4!, sz)
-        wShp(k).Name = "FX_HOL_OC_" & CStr(k)
-        wShp(k).Fill.Solid
-        wShp(k).Fill.ForeColor.RGB = CLng(pal((k - 1) Mod 4))
-        wShp(k).Line.Visible = MSO_FALSE
-    Next k
-    Application.ScreenUpdating = True
-
-    For f = 1 To 24
-        For k = 1 To N_WV
-            wX(k) = wX(k) + 10!
-            If wX(k) > vL + vW - 22! Then wX(k) = vL + 14!
-            wShp(k).Left = wX(k)
-            wShp(k).Top = wY0(k) + CSng(Sin(CDbl(f) * 0.45# + CDbl(k) * 0.65#) * IIf(isAch, 26!, 18!))
-        Next k
-        If hasH Then hShp.Top = oT + CSng(Sin(CDbl(f) * 0.5#) * 5!)
-        DoEvents
-        WaitSec 0.04
-    Next f
-Wipe108:
-    RestoreHeroGeom hShp, oL, oT, oW, oH, hasH
-    CleanupParticles ws
-End Sub
-
-' --- #109 Kani Vintage Manga Studio: Radial Speedlines + Pink Ribbons + COMPLETE! Stamp ---
-Public Sub PlayChii109MangaSpeedlines(ByVal ws As Worksheet, ByVal anchorName As String, Optional ByVal isAch As Boolean = False)
-    If Not IsFXEnabled() Then Exit Sub
-    CleanupParticles ws
-    Dim vL As Single, vT As Single, vW As Single, vH As Single
-    GetViewportBounds ws, vL, vT, vW, vH
-    Dim hShp As Shape, oL As Single, oT As Single, oW As Single, oH As Single, hasH As Boolean
-    CaptureHeroGeom ws, anchorName, hShp, oL, oT, oW, oH, hasH
-    On Error GoTo Wipe109
-
-    Const N_LINE As Long = 10
-    Const N_RIB As Long = 10
-    Dim lnShp(1 To N_LINE) As Shape
-    Dim rbShp(1 To N_RIB) As Shape, rbX(1 To N_RIB) As Single, rbY(1 To N_RIB) As Single
-    Dim k As Long, f As Long
-
-    Application.ScreenUpdating = False
-    For k = 1 To N_LINE
-        Set lnShp(k) = ws.Shapes.AddShape(MSO_ROUNDED_RECT, _
-            vL + IIf((k Mod 2) = 0, 14!, vW - 92!), vT + 18! + CSng((k - 1) * (vH * 0.08!)), 78!, 2.6!)
-        lnShp(k).Name = "FX_HOL_SP_" & CStr(k)
-        lnShp(k).Rotation = IIf((k Mod 2) = 0, 14, 346)
-        lnShp(k).Fill.Solid
-        lnShp(k).Fill.ForeColor.RGB = IIf((k Mod 3) = 0, RGB(251, 113, 133), RGB(24, 24, 27))
-        lnShp(k).Line.Visible = MSO_FALSE
-    Next k
-    For k = 1 To N_RIB
-        rbX(k) = vL + 26! + (vW - 52!) * (CSng((k * 43) Mod 97) / 97!)
-        rbY(k) = vT + 8! + (vH * 0.35!) * (CSng((k * 17) Mod 41) / 41!)
-        Set rbShp(k) = ws.Shapes.AddShape(IIf((k Mod 2) = 0, MSO_HEART, MSO_STAR_4), rbX(k), rbY(k), 11!, 11!)
-        rbShp(k).Name = "FX_HOL_RB_" & CStr(k)
-        rbShp(k).Fill.Solid
-        rbShp(k).Fill.ForeColor.RGB = IIf((k Mod 2) = 0, RGB(251, 113, 133), RGB(24, 24, 27))
-        rbShp(k).Line.Visible = MSO_FALSE
-    Next k
-    Dim stmp As Shape
-    Set stmp = ws.Shapes.AddShape(MSO_ROUNDED_RECT, vL + vW * 0.36!, vT + vH * 0.32!, 150!, 44!)
-    stmp.Name = "FX_HOL_STAMP"
-    stmp.Rotation = 352
-    stmp.Fill.Solid
-    stmp.Fill.ForeColor.RGB = RGB(255, 255, 255)
-    stmp.Line.ForeColor.RGB = RGB(225, 29, 72)
-    stmp.Line.Weight = 2.6
-    stmp.TextFrame2.TextRange.Text = IIf(isAch, "CHAPTER COMPLETE!", "COMPLETE!")
-    stmp.TextFrame2.TextRange.Font.Bold = MSO_TRUE
-    stmp.TextFrame2.TextRange.Font.Size = 13
-    stmp.TextFrame2.TextRange.Font.Fill.ForeColor.RGB = RGB(225, 29, 72)
-    Application.ScreenUpdating = True
-
-    For f = 1 To 22
-        For k = 1 To N_LINE
-            lnShp(k).Visible = IIf(((f + k) Mod 2) = 0, MSO_TRUE, MSO_FALSE)
-        Next k
-        For k = 1 To N_RIB
-            rbX(k) = rbX(k) + 4!
-            rbY(k) = rbY(k) + 7!
-            If rbY(k) > vT + vH - 22! Then rbY(k) = vT + 10!
-            rbShp(k).Left = rbX(k): rbShp(k).Top = rbY(k)
-        Next k
-        If hasH Then hShp.Top = oT + CSng(Sin(CDbl(f) * 0.7#) * 4!)
-        DoEvents
-        WaitSec 0.042
-    Next f
-Wipe109:
-    RestoreHeroGeom hShp, oL, oT, oW, oH, hasH
-    CleanupParticles ws
-End Sub
-
-' --- #110 Chiikawa All-Stars Grand Finale: Spotlights + 3-Wave Rainbow Fireworks + VBA Multi-Frame Dance! ---
-Public Sub PlayChii110GrandFinale(ByVal ws As Worksheet, ByVal anchorName As String, Optional ByVal isAch As Boolean = False)
-    If Not IsFXEnabled() Then Exit Sub
-    CleanupParticles ws
-    Dim vL As Single, vT As Single, vW As Single, vH As Single
-    GetViewportBounds ws, vL, vT, vW, vH
-    Dim hShp As Shape, oL As Single, oT As Single, oW As Single, oH As Single, hasH As Boolean
-    CaptureHeroGeom ws, anchorName, hShp, oL, oT, oW, oH, hasH
-    On Error GoTo Wipe110
-
-    ' Check if pre-mounted 6 GIF dance frames (SPR_DANCE_0..5) exist on this sheet!
-    Dim dShp(0 To 5) As Shape, hasDance As Boolean, di As Long
-    hasDance = True
+Private Sub EnsureSheetMacroWritable(ByVal ws As Worksheet)
     On Error Resume Next
-    For di = 0 To 5
-        Set dShp(di) = ws.Shapes("SPR_DANCE_" & CStr(di))
-        If dShp(di) Is Nothing Then hasDance = False
-    Next di
-    On Error GoTo Wipe110
+    If ws.ProtectContents Then
+        ws.Protect Password:="", UserInterfaceOnly:=True, _
+                   AllowFormattingCells:=True, AllowFormattingRows:=True, AllowFormattingColumns:=True
+    End If
+    On Error GoTo 0
+End Sub
 
-    Const N_CONF As Long = 20
-    Dim cShp(1 To N_CONF) As Shape, cX(1 To N_CONF) As Single, cY(1 To N_CONF) As Single, cVx(1 To N_CONF) As Single, cVy(1 To N_CONF) As Single
-    Dim pal As Variant
-    pal = Array(RGB(236, 72, 153), RGB(56, 189, 248), RGB(250, 204, 21), RGB(168, 85, 247), RGB(16, 185, 129))
-    Dim spL As Shape, spR As Shape
-    Dim k As Long, f As Long, wave As Long, wx As Single, wy As Single, ang As Double, spd As Single
+Private Function ClampSng(ByVal v As Single, ByVal lo As Single, ByVal hi As Single) As Single
+    If hi < lo Then
+        ClampSng = lo
+    ElseIf v < lo Then
+        ClampSng = lo
+    ElseIf v > hi Then
+        ClampSng = hi
+    Else
+        ClampSng = v
+    End If
+End Function
+
+Private Function SpawnPngFx(ByVal ws As Worksheet, ByVal slotIdx As Long, ByVal nm As String, _
+                            ByVal x As Single, ByVal y As Single, ByVal sz As Single, _
+                            ByVal vL As Single, ByVal vT As Single, ByVal vW As Single, ByVal vH As Single, _
+                            ByVal fbRgb As Long) As Shape
+    Dim src As Shape, shp As Shape
+    Dim cx As Single, cy As Single
+    cx = ClampSng(x, vL + 6!, vL + vW - sz - 6!)
+    cy = ClampSng(y, vT + 6!, vT + vH - sz - 6!)
+
+    On Error Resume Next
+    Set src = ws.Shapes("FXSRC_" & CStr(((slotIdx - 1) Mod 4) + 1))
+    If Not src Is Nothing Then
+        Set shp = src.Duplicate
+    End If
+    On Error GoTo 0
+
+    If Not shp Is Nothing Then
+        shp.Name = nm
+        shp.LockAspectRatio = MSO_TRUE
+        shp.Width = sz
+        shp.Height = sz
+        shp.Left = cx
+        shp.Top = cy
+        shp.Visible = MSO_TRUE
+        On Error Resume Next
+        shp.ZOrder 0
+        On Error GoTo 0
+    Else
+        ' Graceful fallback to guaranteed-valid Office AutoShape (MSO_STAR_5 = 92)
+        Set shp = ws.Shapes.AddShape(MSO_STAR_5, cx, cy, sz, sz)
+        shp.Name = nm
+        shp.Fill.Solid
+        shp.Fill.ForeColor.RGB = fbRgb
+        shp.Line.Visible = MSO_TRUE
+        shp.Line.ForeColor.RGB = RGB(255, 255, 255)
+        shp.Line.Weight = 1!
+    End If
+    gLastFxCount = gLastFxCount + 1
+    Set SpawnPngFx = shp
+End Function
+
+Private Function SpawnShockRing(ByVal ws As Worksheet, ByVal nm As String, _
+                                ByVal cx As Single, ByVal cy As Single, ByVal initSz As Single, _
+                                ByVal ringRgb As Long, ByVal lineWt As Single) As Shape
+    Dim rShp As Shape
+    Set rShp = ws.Shapes.AddShape(MSO_OVAL, cx - initSz / 2!, cy - initSz / 2!, initSz, initSz)
+    rShp.Name = nm
+    rShp.Fill.Visible = MSO_FALSE
+    rShp.Line.Visible = MSO_TRUE
+    rShp.Line.ForeColor.RGB = ringRgb
+    rShp.Line.Weight = lineWt
+    gLastFxCount = gLastFxCount + 1
+    Set SpawnShockRing = rShp
+End Function
+
+Private Sub PlayRichV50Engine(ByVal ws As Worksheet, ByVal anchorName As String, _
+                              ByVal modeTag As String, Optional ByVal isAch As Boolean = False)
+    If Not IsFXEnabled() Then Exit Sub
+    EnsureSheetMacroWritable ws
+    CleanupParticles ws
+    gLastFxCount = 0
+    gLastFxMode = modeTag
+
+    Dim vL As Single, vT As Single, vW As Single, vH As Single
+    GetViewportBounds ws, vL, vT, vW, vH
+    Dim hShp As Shape, oL As Single, oT As Single, oW As Single, oH As Single, hasH As Boolean
+    CaptureHeroGeom ws, anchorName, hShp, oL, oT, oW, oH, hasH
+
+    ' Center origin: Hero if inside visible viewport, otherwise viewport center
+    Dim cx As Single, cy As Single
+    If hasH And (oL + oW / 2! >= vL) And (oL + oW / 2! <= vL + vW) And (oT + oH / 2! >= vT) And (oT + oH / 2! <= vT + vH) Then
+        cx = oL + oW / 2!
+        cy = oT + oH / 2!
+    Else
+        cx = vL + vW * 0.52!
+        cy = vT + vH * 0.44!
+    End If
+
+    ' Theme visual palette (Ring color, Accent beam color, Dark Mode flag)
+    Dim ringRgb As Long, accRgb As Long, isDark As Boolean
+    Select Case modeTag
+        Case "CHII_102": ringRgb = RGB(125, 211, 252): accRgb = RGB(251, 207, 232): isDark = False
+        Case "CHII_103": ringRgb = RGB(56, 189, 248):  accRgb = RGB(250, 204, 21):  isDark = True
+        Case "CHII_104": ringRgb = RGB(251, 146, 60):  accRgb = RGB(225, 29, 72):   isDark = False
+        Case "CHII_105": ringRgb = RGB(192, 132, 252): accRgb = RGB(244, 114, 182): isDark = False
+        Case "CHII_106": ringRgb = RGB(245, 158, 11):  accRgb = RGB(234, 88, 12):   isDark = False
+        Case "CHII_107": ringRgb = RGB(234, 179, 8):   accRgb = RGB(56, 189, 248):  isDark = False
+        Case "CHII_108": ringRgb = RGB(14, 165, 233):  accRgb = RGB(244, 114, 182): isDark = False
+        Case "CHII_109": ringRgb = RGB(244, 114, 182): accRgb = RGB(251, 113, 133): isDark = False
+        Case "CHII_110": ringRgb = RGB(250, 204, 21):  accRgb = RGB(236, 72, 153):  isDark = False
+        Case "PKM_111":  ringRgb = RGB(250, 204, 21):  accRgb = RGB(220, 38, 38):   isDark = False
+        Case "PKM_112":  ringRgb = RGB(249, 115, 22):  accRgb = RGB(239, 68, 68):   isDark = False
+        Case "PKM_113":  ringRgb = RGB(34, 197, 94):   accRgb = RGB(236, 72, 153):  isDark = False
+        Case "PKM_114":  ringRgb = RGB(14, 165, 233):  accRgb = RGB(56, 189, 248):  isDark = False
+        Case "PKM_115":  ringRgb = RGB(192, 132, 252): accRgb = RGB(244, 63, 94):   isDark = True
+        Case "PKM_116":  ringRgb = RGB(56, 189, 248):  accRgb = RGB(244, 114, 182): isDark = False
+        Case "PKM_117":  ringRgb = RGB(244, 114, 182): accRgb = RGB(250, 204, 21):  isDark = False
+        Case "PKM_118":  ringRgb = RGB(56, 189, 248):  accRgb = RGB(226, 232, 240): isDark = False
+        Case "PKM_119":  ringRgb = RGB(2, 132, 199):   accRgb = RGB(249, 115, 22):  isDark = False
+        Case "PKM_120":  ringRgb = RGB(217, 119, 6):   accRgb = RGB(16, 185, 129):  isDark = False
+        Case Else:       ringRgb = RGB(250, 204, 21):  accRgb = RGB(56, 189, 248):  isDark = False
+    End Select
+
+    On Error GoTo WipeV50
+
+    Const N_PNG As Long = 16
+    Dim pShp(1 To N_PNG) As Shape
+    Dim pX(1 To N_PNG) As Single, pY(1 To N_PNG) As Single
+    Dim pVx(1 To N_PNG) As Single, pVy(1 To N_PNG) As Single
+    Dim pSz(1 To N_PNG) As Single, pPh(1 To N_PNG) As Double
+    Dim ring1 As Shape, ring2 As Shape
+    Dim accShp(1 To 6) As Shape, accCnt As Long
+    Dim dShp(0 To 5) As Shape, hasDance As Boolean, di As Long
+    Dim k As Long, f As Long, ang As Double, rad As Double, rSz As Single
+    Dim nx As Single, ny As Single, floorY As Single
+    floorY = vT + vH - 38!
+    accCnt = 0
+    hasDance = False
 
     Application.ScreenUpdating = False
-    ' Dual carnival spotlights from top-left & top-right corners
-    Set spL = ws.Shapes.AddShape(MSO_ROUNDED_RECT, vL + 12!, vT + 6!, 18!, vH * 0.72!)
-    spL.Name = "FX_HOL_SPL": spL.Rotation = 330
-    spL.Fill.Solid: spL.Fill.ForeColor.RGB = RGB(254, 240, 138): spL.Fill.Transparency = 0.65
-    spL.Line.Visible = MSO_FALSE
-    Set spR = ws.Shapes.AddShape(MSO_ROUNDED_RECT, vL + vW - 34!, vT + 6!, 18!, vH * 0.72!)
-    spR.Name = "FX_HOL_SPR": spR.Rotation = 30
-    spR.Fill.Solid: spR.Fill.ForeColor.RGB = RGB(244, 114, 182): spR.Fill.Transparency = 0.65
-    spR.Line.Visible = MSO_FALSE
 
-    For k = 1 To N_CONF
-        Set cShp(k) = ws.Shapes.AddShape(IIf((k Mod 2) = 0, MSO_STAR_5, MSO_ROUNDED_RECT), vL + vW * 0.5!, vT + vH * 0.35!, 10!, 10!)
-        cShp(k).Name = "FX_HOL_CF_" & CStr(k)
-        cShp(k).Fill.Solid
-        cShp(k).Fill.ForeColor.RGB = CLng(pal((k - 1) Mod 5))
-        cShp(k).Line.Visible = MSO_FALSE
+    ' 1) Expanding Luminous Shockwave Ring(s)
+    Set ring1 = SpawnShockRing(ws, "FX_HOL_R1", cx, cy, 30!, ringRgb, IIf(isDark, 4!, 3.25!))
+    If modeTag = "PKM_117" Or modeTag = "PKM_115" Or modeTag = "PKM_120" Or modeTag = "CHII_110" Or isAch Then
+        Set ring2 = SpawnShockRing(ws, "FX_HOL_R2", cx, cy, 18!, accRgb, 2.75!)
+    End If
+
+    ' 2) Signature Accent Shapes (Slash / Lightning Bolts / Meteor Trails / Speedlines)
+    If modeTag = "PKM_111" Then
+        accCnt = 6
+        For k = 1 To accCnt
+            Set accShp(k) = ws.Shapes.AddShape(MSO_LIGHTNING, _
+                ClampSng(vL + 24! + (vW - 80!) * (CSng((k * 37) Mod 89) / 89!), vL + 10!, vL + vW - 44!), _
+                ClampSng(vT + 14! + (vH * 0.55!) * (CSng((k * 23) Mod 59) / 59!), vT + 10!, vT + vH - 48!), _
+                22! + CSng(k Mod 3) * 5!, 34! + CSng(k Mod 2) * 8!)
+            accShp(k).Name = "FX_HOL_AC_" & CStr(k)
+            accShp(k).Fill.Solid: accShp(k).Fill.ForeColor.RGB = RGB(254, 240, 138)
+            accShp(k).Line.ForeColor.RGB = RGB(220, 38, 38): accShp(k).Line.Weight = 1.25
+            gLastFxCount = gLastFxCount + 1
+        Next k
+    ElseIf modeTag = "CHII_103" Or modeTag = "CHII_109" Then
+        accCnt = 6
+        For k = 1 To accCnt
+            Set accShp(k) = ws.Shapes.AddShape(MSO_ROUNDED_RECT, _
+                vL + 14! + (vW * 0.65!) * (CSng((k * 31) Mod 83) / 83!), _
+                vT + 10! + (vH * 0.45!) * (CSng((k * 19) Mod 47) / 47!), _
+                46! + CSng(k Mod 3) * 14!, 4!)
+            accShp(k).Name = "FX_HOL_AC_" & CStr(k)
+            accShp(k).Rotation = IIf(modeTag = "CHII_103", 45, -35)
+            accShp(k).Fill.Solid
+            accShp(k).Fill.ForeColor.RGB = IIf((k Mod 2) = 0, accRgb, ringRgb)
+            accShp(k).Line.Visible = MSO_FALSE
+            gLastFxCount = gLastFxCount + 1
+        Next k
+    ElseIf modeTag = "CHII_107" Or modeTag = "PKM_118" Then
+        accCnt = 2
+        For k = 1 To accCnt
+            Set accShp(k) = ws.Shapes.AddShape(MSO_ROUNDED_RECT, vL + 16!, vT + 20! + CSng(k - 1) * 32!, 118!, 9!)
+            accShp(k).Name = "FX_HOL_AC_" & CStr(k)
+            accShp(k).Rotation = IIf(k = 1, 28, -28)
+            accShp(k).Fill.Solid
+            accShp(k).Fill.ForeColor.RGB = IIf(k = 1, RGB(248, 250, 252), ringRgb)
+            accShp(k).Line.ForeColor.RGB = accRgb: accShp(k).Line.Weight = 1.75
+            gLastFxCount = gLastFxCount + 1
+        Next k
+    End If
+
+    ' 3) Spawn 16 Rich Open-API PNG FX Sprites (Zero-Clipboard Shape.Duplicate!)
+    For k = 1 To N_PNG
+        pSz(k) = 22! + CSng(k Mod 4) * 3.5!
+        pPh(k) = CDbl(k) * 0.62#
+        ang = CDbl(k) * (6.28318# / CDbl(N_PNG))
+
+        Select Case modeTag
+            Case "CHII_102", "PKM_116", "PKM_117"
+                ' Rising bubbles / clouds / healing hearts from lower viewport
+                pX(k) = vL + 22! + (vW - 56!) * (CSng((k * 41) Mod 97) / 97!)
+                pY(k) = vT + vH - 32! - (vH * 0.35!) * (CSng((k * 19) Mod 43) / 43!)
+                pVx(k) = 0!: pVy(k) = -(7.5! + CSng(k Mod 4) * 2.2!)
+            Case "CHII_103"
+                ' 45-degree diagonal meteor melody shower across Dark Mode sky
+                pX(k) = vL + 14! + (vW * 0.72!) * (CSng((k * 37) Mod 89) / 89!)
+                pY(k) = vT + 10! + (vH * 0.42!) * (CSng((k * 23) Mod 53) / 53!)
+                pVx(k) = 11! + CSng(k Mod 3) * 3!: pVy(k) = 8.5! + CSng(k Mod 3) * 2.5!
+            Case "CHII_104", "CHII_110"
+                ' Arcade pop-art gravity bounce / 3-tier grand celebration fountain
+                pX(k) = cx + CSng((k - 8) * 18!)
+                pY(k) = cy - 10! - CSng((k Mod 4) * 14!)
+                pVx(k) = CSng(Cos(ang) * (7# + CDbl(k Mod 4) * 2.5#))
+                pVy(k) = -(9! + CSng(k Mod 4) * 3.2!)
+            Case "CHII_106"
+                ' Autumn maple leaves & lanterns drifting horizontally left -> right
+                pX(k) = vL + 12! + (vW * 0.45!) * (CSng((k * 29) Mod 71) / 71!)
+                pY(k) = vT + 20! + (vH - 72!) * (CSng((k * 43) Mod 89) / 89!)
+                pVx(k) = 9.5! + CSng(k Mod 4) * 2.5!: pVy(k) = 1.5!
+            Case "CHII_108", "PKM_114", "PKM_119"
+                ' Ocean wave / Hydro Cannon twin jets / Hoenn Lagoon splash
+                If (k Mod 2) = 0 Then
+                    pX(k) = vL + 18! + CSng((k Mod 5) * 18!)
+                    pVx(k) = 10.5! + CSng(k Mod 3) * 2.4!
+                Else
+                    pX(k) = vL + vW - 46! - CSng((k Mod 5) * 18!)
+                    pVx(k) = -(10.5! + CSng(k Mod 3) * 2.4!)
+                End If
+                pY(k) = vT + vH * 0.58! + CSng((k Mod 4) * 14!)
+                pVy(k) = -(4.5! + CSng(k Mod 3) * 2!)
+            Case "CHII_105", "PKM_111", "PKM_112", "PKM_115", "PKM_120"
+                ' Orbiting vortex / Thunderbolt / Fire Spiral / Phantom Mist / Leaf Storm Helix
+                pX(k) = cx + CSng(Cos(ang) * 32#)
+                pY(k) = cy + CSng(Sin(ang) * 32#)
+                pVx(k) = CSng(Cos(ang)): pVy(k) = CSng(Sin(ang))
+            Case Else
+                ' Radial explosion (#107 Royal Blade, #109 Manga, #113 Solar Petal, #118 Iron Tail)
+                pX(k) = cx
+                pY(k) = cy
+                pVx(k) = CSng(Cos(ang) * (7.5# + CDbl(k Mod 4) * 2.6#))
+                pVy(k) = CSng(Sin(ang) * (7.5# + CDbl(k Mod 4) * 2.6#))
+        End Select
+
+        Set pShp(k) = SpawnPngFx(ws, k, "FX_HOL_P_" & CStr(k), pX(k), pY(k), pSz(k), vL, vT, vW, vH, ringRgb)
     Next k
-    If hasDance And hasH Then hShp.Visible = MSO_FALSE
+
+    ' Optional multi-stage Hero dance for #110 Grand Finale
+    If modeTag = "CHII_110" And hasH And Left$(anchorName, 9) = "SPR_MHERO" Then
+        On Error Resume Next
+        For di = 0 To 5
+            Set dShp(di) = ws.Shapes("SPR_MHERO_S" & CStr(di))
+        Next di
+        If Not dShp(0) Is Nothing And Not dShp(5) Is Nothing Then hasDance = True
+        On Error GoTo WipeV50
+    End If
+
     Application.ScreenUpdating = True
 
-    ' 3 successive rainbow firework waves + live 6-frame Hero Dance!
-    For wave = 1 To 3
-        wx = vL + vW * IIf(wave = 1, 0.28!, IIf(wave = 2, 0.72!, 0.5!))
-        wy = vT + vH * IIf(wave = 3, 0.28!, 0.38!)
-        For k = 1 To N_CONF
-            ang = CDbl(k) * (6.2831853# / CDbl(N_CONF)) + CDbl(wave) * 0.35#
-            spd = 5.5! + CSng(k Mod 4) * 2.8!
-            cX(k) = wx: cY(k) = wy
-            cVx(k) = CSng(Cos(ang) * spd * 1.35!)
-            cVy(k) = CSng(Sin(ang) * spd - 2.5!)
-        Next k
-        For f = 1 To 9
-            spL.Rotation = 324 + (f Mod 4) * 4
-            spR.Rotation = 36 - (f Mod 4) * 4
-            For k = 1 To N_CONF
-                cVy(k) = cVy(k) + 0.9!
-                cX(k) = cX(k) + cVx(k): cY(k) = cY(k) + cVy(k)
-                cShp(k).Left = cX(k): cShp(k).Top = cY(k)
-            Next k
-            If hasDance Then
-                Dim curD As Long
-                curD = ((wave - 1) * 9 + f) Mod 6
-                For di = 0 To 5
-                    dShp(di).Visible = IIf(di = curD, MSO_TRUE, MSO_FALSE)
-                Next di
-            ElseIf hasH Then
-                hShp.Top = oT + CSng(Sin(CDbl(f) * 0.9#) * 6!)
-            End If
-            DoEvents
-            WaitSec 0.042
-        Next f
-    Next wave
+    ' 4) Smooth 26-frame choreography (~2.4s total, responsive DoEvents!)
+    For f = 1 To 26
+        ' Expand luminous shockwave ring(s) cleanly inside viewport
+        rSz = 30! + CSng(f) * 11.5!
+        ring1.Width = rSz: ring1.Height = rSz
+        ring1.Left = ClampSng(cx - rSz / 2!, vL + 4!, vL + vW - rSz - 4!)
+        ring1.Top = ClampSng(cy - rSz / 2!, vT + 4!, vT + vH - rSz - 4!)
+        ring1.Visible = IIf(f <= 20, MSO_TRUE, MSO_FALSE)
+        If Not ring2 Is Nothing Then
+            rSz = 18! + CSng(f) * 8.2!
+            ring2.Width = rSz: ring2.Height = rSz
+            ring2.Left = ClampSng(cx - rSz / 2!, vL + 4!, vL + vW - rSz - 4!)
+            ring2.Top = ClampSng(cy - rSz / 2!, vT + 4!, vT + vH - rSz - 4!)
+            ring2.Visible = IIf(f <= 22, MSO_TRUE, MSO_FALSE)
+        End If
 
-Wipe110:
+        ' Animate signature accent shapes
+        If accCnt > 0 Then
+            For k = 1 To accCnt
+                If modeTag = "PKM_111" Then
+                    accShp(k).Visible = IIf(((f + k) Mod 2) = 0, MSO_TRUE, MSO_FALSE)
+                    accShp(k).Rotation = CSng(((f * 17 + k * 29) Mod 40) - 20)
+                ElseIf modeTag = "CHII_107" Or modeTag = "PKM_118" Then
+                    accShp(k).Left = ClampSng(vL + 12! + (vW - 140!) * (CSng(f) / 26!), vL + 8!, vL + vW - 124!)
+                    accShp(k).Top = ClampSng(vT + 14! + (vH * 0.55!) * (CSng(f) / 26!) + CSng(k - 1) * 28!, vT + 8!, vT + vH - 22!)
+                Else
+                    nx = accShp(k).Left + 14!
+                    ny = accShp(k).Top + IIf(modeTag = "CHII_103", 12!, -9!)
+                    If nx > vL + vW - 54! Or ny > vT + vH - 20! Or ny < vT + 8! Then
+                        nx = vL + 14! + (vW * 0.45!) * (CSng(((k + f) * 23) Mod 67) / 67!)
+                        ny = IIf(modeTag = "CHII_103", vT + 10!, vT + vH - 36!)
+                    End If
+                    accShp(k).Left = nx: accShp(k).Top = ny
+                End If
+            Next k
+        End If
+
+        ' Animate 16 PNG FX sprites per theme physics
+        For k = 1 To N_PNG
+            Select Case modeTag
+                Case "CHII_102", "PKM_116", "PKM_117"
+                    pY(k) = pY(k) + pVy(k)
+                    If pY(k) < vT + 10! Then pY(k) = vT + vH - 36!
+                    nx = pX(k) + CSng(Sin(CDbl(f) * 0.42# + pPh(k)) * 18#)
+                    ny = pY(k)
+                Case "CHII_103"
+                    pX(k) = pX(k) + pVx(k): pY(k) = pY(k) + pVy(k)
+                    If pX(k) > vL + vW - 34! Or pY(k) > vT + vH - 34! Then
+                        pX(k) = vL + 12! + (vW * 0.55!) * (CSng(((k + f) * 29) Mod 73) / 73!)
+                        pY(k) = vT + 8!
+                    End If
+                    nx = pX(k): ny = pY(k)
+                Case "CHII_104", "CHII_110"
+                    pVy(k) = pVy(k) + 1.15!
+                    pX(k) = pX(k) + pVx(k): pY(k) = pY(k) + pVy(k)
+                    If pY(k) > floorY Then
+                        pY(k) = floorY: pVy(k) = -Abs(pVy(k)) * 0.65!
+                    End If
+                    nx = pX(k): ny = pY(k)
+                Case "CHII_106"
+                    pX(k) = pX(k) + pVx(k)
+                    If pX(k) > vL + vW - 36! Then pX(k) = vL + 12!
+                    nx = pX(k)
+                    ny = pY(k) + CSng(Sin(CDbl(f) * 0.35# + pPh(k)) * 22#)
+                Case "CHII_108", "PKM_114", "PKM_119"
+                    pX(k) = pX(k) + pVx(k)
+                    pVy(k) = pVy(k) + 0.38!
+                    pY(k) = pY(k) + pVy(k)
+                    nx = pX(k)
+                    ny = pY(k) + CSng(Sin(CDbl(f) * 0.45# + pPh(k)) * 16#)
+                Case "CHII_105", "PKM_111", "PKM_112", "PKM_115", "PKM_120"
+                    ang = CDbl(k) * (6.28318# / CDbl(N_PNG)) + CDbl(f) * IIf(modeTag = "PKM_111", 0.36#, 0.28#)
+                    rad = 28# + CDbl(f) * 5.8# + CDbl(k Mod 3) * 14#
+                    nx = cx + CSng(Cos(ang) * rad) - pSz(k) / 2!
+                    If modeTag = "PKM_112" Or modeTag = "PKM_120" Then
+                        ny = cy + CSng(Sin(ang) * rad * 0.65#) - CSng(f) * 4.2! - pSz(k) / 2!
+                    Else
+                        ny = cy + CSng(Sin(ang) * rad * 0.78#) - pSz(k) / 2!
+                    End If
+                Case Else
+                    pX(k) = pX(k) + pVx(k)
+                    pY(k) = pY(k) + pVy(k) + IIf(modeTag = "PKM_118", 0.32! * CSng(f), 0!)
+                    nx = pX(k): ny = pY(k)
+            End Select
+
+            pShp(k).Left = ClampSng(nx, vL + 6!, vL + vW - pSz(k) - 6!)
+            pShp(k).Top = ClampSng(ny, vT + 6!, vT + vH - pSz(k) - 6!)
+            pShp(k).Rotation = CSng(((f * 14 + k * 23) Mod 44) - 22)
+        Next k
+
+        ' Hero celebratory bounce / wiggle
+        If hasDance Then
+            For di = 0 To 5
+                dShp(di).Visible = IIf(di = ((f - 1) Mod 6), MSO_TRUE, MSO_FALSE)
+            Next di
+        ElseIf hasH Then
+            If modeTag = "PKM_111" Or modeTag = "PKM_118" Or modeTag = "CHII_107" Then
+                hShp.Left = oL + CSng(Sin(CDbl(f) * 1.5#) * 5!)
+                hShp.Top = oT - CSng(Abs(Sin(CDbl(f) * 0.55#)) * 6!)
+            Else
+                hShp.Top = oT - CSng(Abs(Sin(CDbl(f) * 0.52#)) * 8.5!)
+            End If
+        End If
+
+        DoEvents
+        WaitSec 0.045
+    Next f
+
+WipeV50:
     On Error Resume Next
     If hasDance Then
         For di = 0 To 5
@@ -2491,669 +2310,75 @@ Wipe110:
     End If
     RestoreHeroGeom hShp, oL, oT, oW, oH, hasH
     CleanupParticles ws
+    Application.ScreenUpdating = True
     On Error GoTo 0
 End Sub
 
+Public Sub PlayChii102BubbleCloud(ByVal ws As Worksheet, ByVal anchorName As String, Optional ByVal isAch As Boolean = False)
+    PlayRichV50Engine ws, anchorName, "CHII_102", isAch
+End Sub
+Public Sub PlayChii103MeteorMelody(ByVal ws As Worksheet, ByVal anchorName As String, Optional ByVal isAch As Boolean = False)
+    PlayRichV50Engine ws, anchorName, "CHII_103", isAch
+End Sub
+Public Sub PlayChii104YahaPopArt(ByVal ws As Worksheet, ByVal anchorName As String, Optional ByVal isAch As Boolean = False)
+    PlayRichV50Engine ws, anchorName, "CHII_104", isAch
+End Sub
+Public Sub PlayChii105LavenderVortex(ByVal ws As Worksheet, ByVal anchorName As String, Optional ByVal isAch As Boolean = False)
+    PlayRichV50Engine ws, anchorName, "CHII_105", isAch
+End Sub
+Public Sub PlayChii106SunsetLantern(ByVal ws As Worksheet, ByVal anchorName As String, Optional ByVal isAch As Boolean = False)
+    PlayRichV50Engine ws, anchorName, "CHII_106", isAch
+End Sub
+Public Sub PlayChii107RoyalBlade(ByVal ws As Worksheet, ByVal anchorName As String, Optional ByVal isAch As Boolean = False)
+    PlayRichV50Engine ws, anchorName, "CHII_107", isAch
+End Sub
+Public Sub PlayChii108OceanWave(ByVal ws As Worksheet, ByVal anchorName As String, Optional ByVal isAch As Boolean = False)
+    PlayRichV50Engine ws, anchorName, "CHII_108", isAch
+End Sub
+Public Sub PlayChii109MangaSpeedlines(ByVal ws As Worksheet, ByVal anchorName As String, Optional ByVal isAch As Boolean = False)
+    PlayRichV50Engine ws, anchorName, "CHII_109", isAch
+End Sub
+Public Sub PlayChii110GrandFinale(ByVal ws As Worksheet, ByVal anchorName As String, Optional ByVal isAch As Boolean = False)
+    PlayRichV50Engine ws, anchorName, "CHII_110", isAch
+End Sub
+
 Public Sub PlayChiikawaFinaleByMode(ByVal ws As Worksheet, ByVal anchorName As String, ByVal modeTag As String, Optional ByVal isAch As Boolean = False)
-    Select Case modeTag
-        Case "CHII_102": PlayChii102BubbleCloud ws, anchorName, isAch
-        Case "CHII_103": PlayChii103MeteorMelody ws, anchorName, isAch
-        Case "CHII_104": PlayChii104YahaPopArt ws, anchorName, isAch
-        Case "CHII_105": PlayChii105LavenderVortex ws, anchorName, isAch
-        Case "CHII_106": PlayChii106SunsetLantern ws, anchorName, isAch
-        Case "CHII_107": PlayChii107RoyalBlade ws, anchorName, isAch
-        Case "CHII_108": PlayChii108OceanWave ws, anchorName, isAch
-        Case "CHII_109": PlayChii109MangaSpeedlines ws, anchorName, isAch
-        Case "CHII_110": PlayChii110GrandFinale ws, anchorName, isAch
-    End Select
+    PlayRichV50Engine ws, anchorName, modeTag, isAch
 End Sub
 
-' =============================================================================
-'  v5.1 FINAL: 10 COMPLETELY UNIQUE POKEMON EVOLUTION VBA ENGINES (#111-#120)
-'  Pure ASCII VBA, smooth DoEvents (~2.4s), 100% CleanupParticles guarantee!
-' =============================================================================
-
-' --- #111 Pikachu Electric Pokedex: Thunderbolt Surge (Zigzag Bolts + Orbiting Sparks) ---
 Public Sub PlayPkm111ThunderboltSurge(ByVal ws As Worksheet, ByVal anchorName As String, Optional ByVal isAch As Boolean = False)
-    If Not IsFXEnabled() Then Exit Sub
-    CleanupParticles ws
-    Dim vL As Single, vT As Single, vW As Single, vH As Single
-    GetViewportBounds ws, vL, vT, vW, vH
-    Dim hShp As Shape, oL As Single, oT As Single, oW As Single, oH As Single, hasH As Boolean
-    CaptureHeroGeom ws, anchorName, hShp, oL, oT, oW, oH, hasH
-    On Error GoTo WipeP111
-
-    Const N_BOLT As Long = 8
-    Const N_SPK As Long = 12
-    Dim bShp(1 To N_BOLT) As Shape, sShp(1 To N_SPK) As Shape
-    Dim cx As Single, cy As Single, k As Long, f As Long, ang As Double, rad As Double
-    cx = IIf(hasH, oL + oW / 2!, vL + vW * 0.5!)
-    cy = IIf(hasH, oT + oH / 2!, vT + vH * 0.45!)
-
-    Application.ScreenUpdating = False
-    For k = 1 To N_BOLT
-        Set bShp(k) = ws.Shapes.AddShape(MSO_LIGHTNING, _
-            vL + 28! + (vW - 80!) * (CSng((k * 37) Mod 89) / 89!), _
-            vT + 14! + (vH * 0.55!) * (CSng((k * 23) Mod 59) / 59!), 20! + CSng(k Mod 3) * 6!, 32! + CSng(k Mod 2) * 10!)
-        bShp(k).Name = "FX_HOL_PB_" & CStr(k)
-        bShp(k).Fill.Solid
-        bShp(k).Fill.ForeColor.RGB = IIf((k Mod 2) = 0, RGB(250, 204, 21), RGB(254, 240, 138))
-        bShp(k).Line.ForeColor.RGB = RGB(220, 38, 38)
-        bShp(k).Line.Weight = 1.25
-    Next k
-    For k = 1 To N_SPK
-        Set sShp(k) = ws.Shapes.AddShape(MSO_STAR_4, cx, cy, 11!, 11!)
-        sShp(k).Name = "FX_HOL_PS_" & CStr(k)
-        sShp(k).Fill.Solid
-        sShp(k).Fill.ForeColor.RGB = IIf((k Mod 3) = 0, RGB(255, 255, 255), RGB(250, 204, 21))
-        sShp(k).Line.Visible = MSO_FALSE
-    Next k
-    Application.ScreenUpdating = True
-
-    For f = 1 To 22
-        For k = 1 To N_BOLT
-            bShp(k).Visible = IIf(((f + k) Mod 2) = 0, MSO_TRUE, MSO_FALSE)
-            bShp(k).Rotation = CSng(((f * 15 + k * 25) Mod 40) - 20)
-        Next k
-        For k = 1 To N_SPK
-            ang = CDbl(k) * 0.5236# + CDbl(f) * 0.32#
-            rad = 26# + CDbl(f) * 3.8# + CDbl(k Mod 3) * 10#
-            sShp(k).Left = cx + CSng(Cos(ang) * rad) - 5.5!
-            sShp(k).Top = cy + CSng(Sin(ang) * rad) - 5.5!
-        Next k
-        If hasH Then hShp.Left = oL + CSng(Sin(CDbl(f) * 1.6#) * 4.5!)
-        DoEvents
-        WaitSec 0.045
-    Next f
-WipeP111:
-    RestoreHeroGeom hShp, oL, oT, oW, oH, hasH
-    CleanupParticles ws
+    PlayRichV50Engine ws, anchorName, "PKM_111", isAch
 End Sub
-
-' --- #112 Charmander Volcano Forge: Blaze Inferno Burst (Rising Embers + Swirling Fire Ring) ---
 Public Sub PlayPkm112BlazeInferno(ByVal ws As Worksheet, ByVal anchorName As String, Optional ByVal isAch As Boolean = False)
-    If Not IsFXEnabled() Then Exit Sub
-    CleanupParticles ws
-    Dim vL As Single, vT As Single, vW As Single, vH As Single
-    GetViewportBounds ws, vL, vT, vW, vH
-    Dim hShp As Shape, oL As Single, oT As Single, oW As Single, oH As Single, hasH As Boolean
-    CaptureHeroGeom ws, anchorName, hShp, oL, oT, oW, oH, hasH
-    On Error GoTo WipeP112
-
-    Const N_EMB As Long = 14
-    Const N_VTX As Long = 10
-    Dim eShp(1 To N_EMB) As Shape, eX(1 To N_EMB) As Single, eY(1 To N_EMB) As Single, eSpd(1 To N_EMB) As Single
-    Dim vShp(1 To N_VTX) As Shape
-    Dim cx As Single, cy As Single, k As Long, f As Long, ang As Double, rad As Double
-    cx = IIf(hasH, oL + oW / 2!, vL + vW * 0.5!)
-    cy = IIf(hasH, oT + oH / 2!, vT + vH * 0.5!)
-
-    Application.ScreenUpdating = False
-    For k = 1 To N_EMB
-        eX(k) = vL + 20! + (vW - 40!) * (CSng((k * 43) Mod 97) / 97!)
-        eY(k) = vT + vH - 18! - CSng((k * 19) Mod 120)
-        eSpd(k) = 6.5! + CSng(k Mod 4) * 2.5!
-        Set eShp(k) = ws.Shapes.AddShape(MSO_DIAMOND, eX(k), eY(k), 10! + CSng(k Mod 3) * 3!, 15! + CSng(k Mod 3) * 4!)
-        eShp(k).Name = "FX_HOL_FE_" & CStr(k)
-        eShp(k).Fill.Solid
-        If (k Mod 3) = 0 Then
-            eShp(k).Fill.ForeColor.RGB = RGB(254, 240, 138)
-        ElseIf (k Mod 3) = 1 Then
-            eShp(k).Fill.ForeColor.RGB = RGB(234, 88, 12)
-        Else
-            eShp(k).Fill.ForeColor.RGB = RGB(185, 28, 28)
-        End If
-        eShp(k).Line.Visible = MSO_FALSE
-    Next k
-    For k = 1 To N_VTX
-        Set vShp(k) = ws.Shapes.AddShape(MSO_STAR_5, cx, cy, 13!, 13!)
-        vShp(k).Name = "FX_HOL_FV_" & CStr(k)
-        vShp(k).Fill.Solid
-        vShp(k).Fill.ForeColor.RGB = IIf((k Mod 2) = 0, RGB(249, 115, 22), RGB(250, 204, 21))
-        vShp(k).Line.Visible = MSO_FALSE
-    Next k
-    Application.ScreenUpdating = True
-
-    For f = 1 To 24
-        For k = 1 To N_EMB
-            eY(k) = eY(k) - eSpd(k)
-            If eY(k) < vT + 6! Then eY(k) = vT + vH - 18!
-            eShp(k).Top = eY(k)
-            eShp(k).Left = eX(k) + CSng(Sin(CDbl(f) * 0.45# + CDbl(k)) * 8#)
-        Next k
-        For k = 1 To N_VTX
-            ang = CDbl(k) * 0.6283# + CDbl(f) * 0.28#
-            rad = 22# + CDbl(f) * 2.8#
-            vShp(k).Left = cx + CSng(Cos(ang) * rad) - 6.5!
-            vShp(k).Top = cy + CSng(Sin(ang) * rad * 0.72#) - 6.5!
-        Next k
-        If hasH Then hShp.Top = oT - CSng(Abs(Sin(CDbl(f) * 0.4#)) * 7!)
-        DoEvents
-        WaitSec 0.042
-    Next f
-WipeP112:
-    RestoreHeroGeom hShp, oL, oT, oW, oH, hasH
-    CleanupParticles ws
+    PlayRichV50Engine ws, anchorName, "PKM_112", isAch
 End Sub
-
-' --- #113 Bulbasaur Botanical Dex: Solar Petal Storm (Slanted Sunbeams + Diagonal Leaf & Pink Petal Rain) ---
 Public Sub PlayPkm113SolarPetalStorm(ByVal ws As Worksheet, ByVal anchorName As String, Optional ByVal isAch As Boolean = False)
-    If Not IsFXEnabled() Then Exit Sub
-    CleanupParticles ws
-    Dim vL As Single, vT As Single, vW As Single, vH As Single
-    GetViewportBounds ws, vL, vT, vW, vH
-    Dim hShp As Shape, oL As Single, oT As Single, oW As Single, oH As Single, hasH As Boolean
-    CaptureHeroGeom ws, anchorName, hShp, oL, oT, oW, oH, hasH
-    On Error GoTo WipeP113
-
-    Const N_BEAM As Long = 4
-    Const N_PET As Long = 16
-    Dim bm(1 To N_BEAM) As Shape
-    Dim pShp(1 To N_PET) As Shape, pX(1 To N_PET) As Single, pY(1 To N_PET) As Single
-    Dim k As Long, f As Long
-
-    Application.ScreenUpdating = False
-    For k = 1 To N_BEAM
-        Set bm(k) = ws.Shapes.AddShape(MSO_ROUNDED_RECT, vL + 40! + CSng(k - 1) * (vW * 0.22!), vT + 4!, 18!, vH * 0.78!)
-        bm(k).Name = "FX_HOL_SB_" & CStr(k)
-        bm(k).Rotation = 26
-        bm(k).Fill.Solid
-        bm(k).Fill.ForeColor.RGB = RGB(254, 240, 138)
-        bm(k).Fill.Transparency = 0.74
-        bm(k).Line.Visible = MSO_FALSE
-    Next k
-    For k = 1 To N_PET
-        pX(k) = vL + (vW * 0.85!) * (CSng((k * 47) Mod 97) / 97!)
-        pY(k) = vT + 6! + (vH * 0.4!) * (CSng((k * 19) Mod 43) / 43!)
-        Set pShp(k) = ws.Shapes.AddShape(IIf((k Mod 2) = 0, MSO_OVAL, MSO_DIAMOND), pX(k), pY(k), 14!, 8.5!)
-        pShp(k).Name = "FX_HOL_PT_" & CStr(k)
-        pShp(k).Fill.Solid
-        pShp(k).Fill.ForeColor.RGB = IIf((k Mod 2) = 0, RGB(236, 72, 153), RGB(21, 128, 61))
-        pShp(k).Line.Visible = MSO_FALSE
-    Next k
-    Application.ScreenUpdating = True
-
-    For f = 1 To 24
-        For k = 1 To N_BEAM
-            bm(k).Fill.Transparency = 0.68 + 0.14 * Abs(Sin(CDbl(f) * 0.35# + CDbl(k)))
-        Next k
-        For k = 1 To N_PET
-            pX(k) = pX(k) + 7.5!
-            pY(k) = pY(k) + 6.5! + CSng(k Mod 3) * 1.5!
-            If pX(k) > vL + vW - 20! Or pY(k) > vT + vH - 20! Then
-                pX(k) = vL + 10! + (vW * 0.65!) * (CSng(((k + f) * 29) Mod 83) / 83!)
-                pY(k) = vT + 6!
-            End If
-            pShp(k).Left = pX(k): pShp(k).Top = pY(k)
-            pShp(k).Rotation = CSng((f * 14 + k * 23) Mod 360)
-        Next k
-        If hasH Then hShp.Top = oT + CSng(Sin(CDbl(f) * 0.45#) * 5!)
-        DoEvents
-        WaitSec 0.042
-    Next f
-WipeP113:
-    RestoreHeroGeom hShp, oL, oT, oW, oH, hasH
-    CleanupParticles ws
+    PlayRichV50Engine ws, anchorName, "PKM_113", isAch
 End Sub
-
-' --- #114 Squirtle Hydro Tide: Hydro Cannon Splash (Dual Converging Water Jets + Expanding Ripples) ---
 Public Sub PlayPkm114HydroCannonSplash(ByVal ws As Worksheet, ByVal anchorName As String, Optional ByVal isAch As Boolean = False)
-    If Not IsFXEnabled() Then Exit Sub
-    CleanupParticles ws
-    Dim vL As Single, vT As Single, vW As Single, vH As Single
-    GetViewportBounds ws, vL, vT, vW, vH
-    Dim hShp As Shape, oL As Single, oT As Single, oW As Single, oH As Single, hasH As Boolean
-    CaptureHeroGeom ws, anchorName, hShp, oL, oT, oW, oH, hasH
-    On Error GoTo WipeP114
-
-    Const N_JET As Long = 10
-    Const N_RIP As Long = 3
-    Dim jShp(1 To N_JET) As Shape, rShp(1 To N_RIP) As Shape
-    Dim cx As Single, cy As Single, k As Long, f As Long, prog As Single, sz As Single
-    cx = IIf(hasH, oL + oW / 2!, vL + vW * 0.5!)
-    cy = IIf(hasH, oT + oH / 2!, vT + vH * 0.5!)
-
-    Application.ScreenUpdating = False
-    For k = 1 To N_RIP
-        Set rShp(k) = ws.Shapes.AddShape(MSO_OVAL, cx - 12!, cy - 12!, 24!, 24!)
-        rShp(k).Name = "FX_HOL_HR_" & CStr(k)
-        rShp(k).Fill.Visible = MSO_FALSE
-        rShp(k).Line.Visible = MSO_TRUE
-        rShp(k).Line.ForeColor.RGB = IIf(k = 2, RGB(14, 165, 233), RGB(3, 105, 161))
-        rShp(k).Line.Weight = 2.5
-    Next k
-    For k = 1 To N_JET
-        Set jShp(k) = ws.Shapes.AddShape(MSO_OVAL, cx, cy, 14!, 14!)
-        jShp(k).Name = "FX_HOL_HJ_" & CStr(k)
-        jShp(k).Fill.Solid
-        jShp(k).Fill.ForeColor.RGB = IIf((k Mod 2) = 0, RGB(125, 211, 252), RGB(2, 132, 199))
-        jShp(k).Line.ForeColor.RGB = RGB(255, 255, 255)
-        jShp(k).Line.Weight = 1!
-    Next k
-    Application.ScreenUpdating = True
-
-    For f = 1 To 24
-        For k = 1 To N_RIP
-            sz = 24! + CSng(((f * 10 + k * 28) Mod 140))
-            rShp(k).Width = sz: rShp(k).Height = sz
-            rShp(k).Left = cx - sz / 2!: rShp(k).Top = cy - sz / 2!
-        Next k
-        For k = 1 To N_JET
-            prog = CSng((f + (k Mod 5) * 3) Mod 24) / 23!
-            If (k Mod 2) = 0 Then
-                ' Left-top jet converging into center then splashing outward
-                jShp(k).Left = vL + 16! + (cx - vL - 16!) * prog + CSng(Sin(CDbl(k + f)) * 10#)
-                jShp(k).Top = vT + 16! + (cy - vT - 16!) * prog
-            Else
-                ' Right-top jet converging into center
-                jShp(k).Left = (vL + vW - 28!) - ((vL + vW - 28!) - cx) * prog + CSng(Cos(CDbl(k + f)) * 10#)
-                jShp(k).Top = vT + 16! + (cy - vT - 16!) * prog
-            End If
-        Next k
-        If hasH Then hShp.Top = oT + CSng(Sin(CDbl(f) * 0.55#) * 5.5!)
-        DoEvents
-        WaitSec 0.042
-    Next f
-WipeP114:
-    RestoreHeroGeom hShp, oL, oT, oW, oH, hasH
-    CleanupParticles ws
+    PlayRichV50Engine ws, anchorName, "PKM_114", isAch
 End Sub
-
-' --- #115 Gengar Shadow Night (Dark Mode): Shadow Ball & Drifting Phantom Mist ---
 Public Sub PlayPkm115ShadowBallMist(ByVal ws As Worksheet, ByVal anchorName As String, Optional ByVal isAch As Boolean = False)
-    If Not IsFXEnabled() Then Exit Sub
-    CleanupParticles ws
-    Dim vL As Single, vT As Single, vW As Single, vH As Single
-    GetViewportBounds ws, vL, vT, vW, vH
-    Dim hShp As Shape, oL As Single, oT As Single, oW As Single, oH As Single, hasH As Boolean
-    CaptureHeroGeom ws, anchorName, hShp, oL, oT, oW, oH, hasH
-    On Error GoTo WipeP115
-
-    Const N_MIST As Long = 8
-    Const N_ORB As Long = 10
-    Dim mShp(1 To N_MIST) As Shape, mX(1 To N_MIST) As Single, mY(1 To N_MIST) As Single
-    Dim oShp(1 To N_ORB) As Shape, core As Shape
-    Dim cx As Single, cy As Single, k As Long, f As Long, ang As Double, rad As Double, cSz As Single
-    cx = IIf(hasH, oL + oW / 2!, vL + vW * 0.5!)
-    cy = IIf(hasH, oT + oH / 2!, vT + vH * 0.5!)
-
-    Application.ScreenUpdating = False
-    For k = 1 To N_MIST
-        mX(k) = vL + 10! + (vW * 0.8!) * (CSng((k * 37) Mod 89) / 89!)
-        mY(k) = vT + 22! + (vH - 60!) * (CSng((k * 23) Mod 61) / 61!)
-        Set mShp(k) = ws.Shapes.AddShape(MSO_CLOUD, mX(k), mY(k), 48! + CSng(k Mod 3) * 16!, 28!)
-        mShp(k).Name = "FX_HOL_GM_" & CStr(k)
-        mShp(k).Fill.Solid
-        mShp(k).Fill.ForeColor.RGB = IIf((k Mod 2) = 0, RGB(168, 85, 247), RGB(109, 40, 217))
-        mShp(k).Fill.Transparency = 0.52
-        mShp(k).Line.Visible = MSO_FALSE
-    Next k
-    Set core = ws.Shapes.AddShape(MSO_OVAL, cx - 18!, cy - 18!, 36!, 36!)
-    core.Name = "FX_HOL_GB_0"
-    core.Fill.Solid
-    core.Fill.ForeColor.RGB = RGB(126, 34, 206)
-    core.Fill.Transparency = 0.25
-    core.Line.ForeColor.RGB = RGB(244, 63, 94)
-    core.Line.Weight = 2.5
-    For k = 1 To N_ORB
-        Set oShp(k) = ws.Shapes.AddShape(MSO_STAR_4, cx, cy, 12!, 12!)
-        oShp(k).Name = "FX_HOL_GO_" & CStr(k)
-        oShp(k).Fill.Solid
-        oShp(k).Fill.ForeColor.RGB = IIf((k Mod 2) = 0, RGB(244, 63, 94), RGB(216, 180, 254))
-        oShp(k).Line.Visible = MSO_FALSE
-    Next k
-    Application.ScreenUpdating = True
-
-    For f = 1 To 24
-        For k = 1 To N_MIST
-            mX(k) = mX(k) + CSng(IIf((k Mod 2) = 0, 5.5!, -5.5!))
-            If mX(k) > vL + vW - 30! Then mX(k) = vL + 10!
-            If mX(k) < vL + 4! Then mX(k) = vL + vW - 56!
-            mShp(k).Left = mX(k)
-            mShp(k).Top = mY(k) + CSng(Sin(CDbl(f) * 0.3# + CDbl(k)) * 6#)
-        Next k
-        cSz = 26! + CSng(Abs(Sin(CDbl(f) * 0.45#)) * 34!)
-        core.Width = cSz: core.Height = cSz
-        core.Left = cx - cSz / 2!: core.Top = cy - cSz / 2!
-        For k = 1 To N_ORB
-            ang = CDbl(k) * 0.6283# - CDbl(f) * 0.22#
-            rad = 18# + CDbl(f) * 4.5#
-            oShp(k).Left = cx + CSng(Cos(ang) * rad) - 6!
-            oShp(k).Top = cy + CSng(Sin(ang) * rad) - 6!
-        Next k
-        If hasH Then hShp.Top = oT + CSng(Sin(CDbl(f) * 0.5#) * 6!)
-        DoEvents
-        WaitSec 0.044
-    Next f
-WipeP115:
-    RestoreHeroGeom hShp, oL, oT, oW, oH, hasH
-    CleanupParticles ws
+    PlayRichV50Engine ws, anchorName, "PKM_115", isAch
 End Sub
-
-' --- #116 Azumarill Bubble Fairy: Rising Aqua-Pink Bubbles Popping Into Twinkling Fairy Stars ---
 Public Sub PlayPkm116AquaFairyBubbles(ByVal ws As Worksheet, ByVal anchorName As String, Optional ByVal isAch As Boolean = False)
-    If Not IsFXEnabled() Then Exit Sub
-    CleanupParticles ws
-    Dim vL As Single, vT As Single, vW As Single, vH As Single
-    GetViewportBounds ws, vL, vT, vW, vH
-    Dim hShp As Shape, oL As Single, oT As Single, oW As Single, oH As Single, hasH As Boolean
-    CaptureHeroGeom ws, anchorName, hShp, oL, oT, oW, oH, hasH
-    On Error GoTo WipeP116
-
-    Const N_BUB As Long = 14
-    Dim bShp(1 To N_BUB) As Shape, sShp(1 To N_BUB) As Shape
-    Dim bX(1 To N_BUB) As Single, bY(1 To N_BUB) As Single, bSpd(1 To N_BUB) As Single
-    Dim k As Long, f As Long, sz As Single
-
-    Application.ScreenUpdating = False
-    For k = 1 To N_BUB
-        bX(k) = vL + 22! + (vW - 50!) * (CSng((k * 41) Mod 89) / 89!)
-        bY(k) = vT + vH - 20! - CSng((k * 23) Mod 120)
-        bSpd(k) = 5.5! + CSng(k Mod 3) * 2.4!
-        sz = 14! + CSng(k Mod 4) * 5!
-        Set bShp(k) = ws.Shapes.AddShape(MSO_OVAL, bX(k), bY(k), sz, sz)
-        bShp(k).Name = "FX_HOL_AB_" & CStr(k)
-        bShp(k).Fill.Solid
-        bShp(k).Fill.ForeColor.RGB = IIf((k Mod 2) = 0, RGB(56, 189, 248), RGB(244, 114, 182))
-        bShp(k).Fill.Transparency = 0.35
-        bShp(k).Line.ForeColor.RGB = RGB(255, 255, 255)
-        bShp(k).Line.Weight = 1.25
-
-        Set sShp(k) = ws.Shapes.AddShape(MSO_STAR_5, bX(k), bY(k), 13!, 13!)
-        sShp(k).Name = "FX_HOL_AS_" & CStr(k)
-        sShp(k).Fill.Solid
-        sShp(k).Fill.ForeColor.RGB = IIf((k Mod 2) = 0, RGB(254, 240, 138), RGB(244, 114, 182))
-        sShp(k).Line.Visible = MSO_FALSE
-        sShp(k).Visible = MSO_FALSE
-    Next k
-    Application.ScreenUpdating = True
-
-    For f = 1 To 24
-        For k = 1 To N_BUB
-            bY(k) = bY(k) - bSpd(k)
-            If bY(k) < vT + 55! Then
-                bShp(k).Visible = MSO_FALSE
-                sShp(k).Left = bShp(k).Left
-                sShp(k).Top = bY(k)
-                sShp(k).Visible = MSO_TRUE
-                If bY(k) < vT + 14! Then
-                    bY(k) = vT + vH - 22!
-                    bShp(k).Visible = MSO_TRUE
-                    sShp(k).Visible = MSO_FALSE
-                End If
-            Else
-                bShp(k).Top = bY(k)
-                bShp(k).Left = bX(k) + CSng(Sin(CDbl(f) * 0.35# + CDbl(k)) * 10#)
-            End If
-        Next k
-        If hasH Then hShp.Top = oT + CSng(Sin(CDbl(f) * 0.5#) * 5.5!)
-        DoEvents
-        WaitSec 0.042
-    Next f
-WipeP116:
-    RestoreHeroGeom hShp, oL, oT, oW, oH, hasH
-    CleanupParticles ws
+    PlayRichV50Engine ws, anchorName, "PKM_116", isAch
 End Sub
-
-' --- #117 Blissey Center Wellness: Soft-Boiled Healing Aura (Expanding Pink-Gold Rings + Floating Hearts & Crosses) ---
 Public Sub PlayPkm117SoftBoiledAura(ByVal ws As Worksheet, ByVal anchorName As String, Optional ByVal isAch As Boolean = False)
-    If Not IsFXEnabled() Then Exit Sub
-    CleanupParticles ws
-    Dim vL As Single, vT As Single, vW As Single, vH As Single
-    GetViewportBounds ws, vL, vT, vW, vH
-    Dim hShp As Shape, oL As Single, oT As Single, oW As Single, oH As Single, hasH As Boolean
-    CaptureHeroGeom ws, anchorName, hShp, oL, oT, oW, oH, hasH
-    On Error GoTo WipeP117
-
-    Const N_RING As Long = 3
-    Const N_HEAL As Long = 14
-    Dim rShp(1 To N_RING) As Shape
-    Dim pShp(1 To N_HEAL) As Shape, pX(1 To N_HEAL) As Single, pY(1 To N_HEAL) As Single
-    Dim cx As Single, cy As Single, k As Long, f As Long, sz As Single
-    cx = IIf(hasH, oL + oW / 2!, vL + vW * 0.5!)
-    cy = IIf(hasH, oT + oH / 2!, vT + vH * 0.5!)
-
-    Application.ScreenUpdating = False
-    For k = 1 To N_RING
-        Set rShp(k) = ws.Shapes.AddShape(MSO_OVAL, cx - 15!, cy - 15!, 30!, 30!)
-        rShp(k).Name = "FX_HOL_WR_" & CStr(k)
-        rShp(k).Fill.Visible = MSO_FALSE
-        rShp(k).Line.Visible = MSO_TRUE
-        rShp(k).Line.ForeColor.RGB = IIf(k = 2, RGB(251, 191, 36), RGB(244, 114, 182))
-        rShp(k).Line.Weight = 2.5
-    Next k
-    For k = 1 To N_HEAL
-        pX(k) = vL + 24! + (vW - 50!) * (CSng((k * 53) Mod 97) / 97!)
-        pY(k) = vT + vH - 22! - CSng((k * 29) Mod 140)
-        Set pShp(k) = ws.Shapes.AddShape(IIf((k Mod 2) = 0, MSO_HEART, MSO_CROSS), pX(k), pY(k), 14!, 14!)
-        pShp(k).Name = "FX_HOL_WH_" & CStr(k)
-        pShp(k).Fill.Solid
-        pShp(k).Fill.ForeColor.RGB = IIf((k Mod 2) = 0, RGB(251, 113, 133), RGB(249, 168, 212))
-        pShp(k).Line.Visible = MSO_FALSE
-    Next k
-    Application.ScreenUpdating = True
-
-    For f = 1 To 24
-        For k = 1 To N_RING
-            sz = 28! + CSng(((f * 9 + k * 36) Mod 150))
-            rShp(k).Width = sz: rShp(k).Height = sz
-            rShp(k).Left = cx - sz / 2!: rShp(k).Top = cy - sz / 2!
-        Next k
-        For k = 1 To N_HEAL
-            pY(k) = pY(k) - 4.8!
-            If pY(k) < vT + 10! Then pY(k) = vT + vH - 22!
-            pShp(k).Top = pY(k)
-            pShp(k).Left = pX(k) + CSng(Sin(CDbl(f) * 0.3# + CDbl(k)) * 7#)
-        Next k
-        If hasH Then hShp.Top = oT + CSng(Sin(CDbl(f) * 0.4#) * 4.5!)
-        DoEvents
-        WaitSec 0.044
-    Next f
-WipeP117:
-    RestoreHeroGeom hShp, oL, oT, oW, oH, hasH
-    CleanupParticles ws
+    PlayRichV50Engine ws, anchorName, "PKM_117", isAch
 End Sub
-
-' --- #118 Aggron Steel Blueprint: Iron Tail Shockwave (Silver Diagonal Slash + Cyan-White Welding Sparks) ---
 Public Sub PlayPkm118IronTailShockwave(ByVal ws As Worksheet, ByVal anchorName As String, Optional ByVal isAch As Boolean = False)
-    If Not IsFXEnabled() Then Exit Sub
-    CleanupParticles ws
-    Dim vL As Single, vT As Single, vW As Single, vH As Single
-    GetViewportBounds ws, vL, vT, vW, vH
-    Dim hShp As Shape, oL As Single, oT As Single, oW As Single, oH As Single, hasH As Boolean
-    CaptureHeroGeom ws, anchorName, hShp, oL, oT, oW, oH, hasH
-    On Error GoTo WipeP118
-
-    Const N_SPK As Long = 14
-    Dim slash As Shape, sShp(1 To N_SPK) As Shape
-    Dim sVX(1 To N_SPK) As Single, sVY(1 To N_SPK) As Single
-    Dim cx As Single, cy As Single, k As Long, f As Long, ang As Double
-    cx = IIf(hasH, oL + oW / 2!, vL + vW * 0.5!)
-    cy = IIf(hasH, oT + oH / 2!, vT + vH * 0.5!)
-
-    Application.ScreenUpdating = False
-    Set slash = ws.Shapes.AddShape(MSO_ROUNDED_RECT, vL + 10!, vT + 20!, 96!, 10!)
-    slash.Name = "FX_HOL_IS_0"
-    slash.Rotation = 32
-    slash.Fill.Solid
-    slash.Fill.ForeColor.RGB = RGB(226, 232, 240)
-    slash.Line.ForeColor.RGB = RGB(56, 189, 248)
-    slash.Line.Weight = 2!
-
-    For k = 1 To N_SPK
-        ang = CDbl(k) * (6.28318# / CDbl(N_SPK))
-        sVX(k) = CSng(Cos(ang) * (5.5# + CDbl(k Mod 3) * 2.5#))
-        sVY(k) = CSng(Sin(ang) * (5.5# + CDbl(k Mod 3) * 2.5#))
-        Set sShp(k) = ws.Shapes.AddShape(IIf((k Mod 2) = 0, MSO_HEXAGON, MSO_STAR_4), cx, cy, 11!, 11!)
-        sShp(k).Name = "FX_HOL_IW_" & CStr(k)
-        sShp(k).Fill.Solid
-        sShp(k).Fill.ForeColor.RGB = IIf((k Mod 2) = 0, RGB(56, 189, 248), RGB(248, 250, 252))
-        sShp(k).Line.ForeColor.RGB = RGB(71, 85, 105)
-        sShp(k).Line.Weight = 0.75
-    Next k
-    Application.ScreenUpdating = True
-
-    For f = 1 To 22
-        slash.Left = vL + 10! + (vW - 110!) * (CSng(f) / 22!)
-        slash.Top = vT + 14! + (vH * 0.62!) * (CSng(f) / 22!)
-        For k = 1 To N_SPK
-            sShp(k).Left = cx + sVX(k) * CSng(f) - 5.5!
-            sShp(k).Top = cy + sVY(k) * CSng(f) + 0.14! * CSng(f * f) - 5.5!
-        Next k
-        If hasH Then hShp.Left = oL + CSng(Sin(CDbl(f) * 1.4#) * 4!)
-        DoEvents
-        WaitSec 0.042
-    Next f
-WipeP118:
-    RestoreHeroGeom hShp, oL, oT, oW, oH, hasH
-    CleanupParticles ws
+    PlayRichV50Engine ws, anchorName, "PKM_118", isAch
 End Sub
-
-' --- #119 Swampert Hoenn Lagoon: Muddy Surf Surge (Rolling Turquoise Wave + Orange & Aqua Splash Droplets) ---
 Public Sub PlayPkm119MuddySurfSurge(ByVal ws As Worksheet, ByVal anchorName As String, Optional ByVal isAch As Boolean = False)
-    If Not IsFXEnabled() Then Exit Sub
-    CleanupParticles ws
-    Dim vL As Single, vT As Single, vW As Single, vH As Single
-    GetViewportBounds ws, vL, vT, vW, vH
-    Dim hShp As Shape, oL As Single, oT As Single, oW As Single, oH As Single, hasH As Boolean
-    CaptureHeroGeom ws, anchorName, hShp, oL, oT, oW, oH, hasH
-    On Error GoTo WipeP119
-
-    Const N_WAVE As Long = 8
-    Const N_DROP As Long = 12
-    Dim wShp(1 To N_WAVE) As Shape
-    Dim dShp(1 To N_DROP) As Shape, dX(1 To N_DROP) As Single, dY(1 To N_DROP) As Single, dVY(1 To N_DROP) As Single
-    Dim k As Long, f As Long
-
-    Application.ScreenUpdating = False
-    For k = 1 To N_WAVE
-        Set wShp(k) = ws.Shapes.AddShape(MSO_OVAL, vL + CSng(k - 1) * (vW / CSng(N_WAVE)), vT + vH - 42!, (vW / CSng(N_WAVE)) + 16!, 28!)
-        wShp(k).Name = "FX_HOL_MW_" & CStr(k)
-        wShp(k).Fill.Solid
-        wShp(k).Fill.ForeColor.RGB = IIf((k Mod 2) = 0, RGB(2, 132, 199), RGB(14, 165, 233))
-        wShp(k).Fill.Transparency = 0.28
-        wShp(k).Line.Visible = MSO_FALSE
-    Next k
-    For k = 1 To N_DROP
-        dX(k) = vL + 28! + (vW - 56!) * (CSng((k * 37) Mod 89) / 89!)
-        dY(k) = vT + vH - 36!
-        dVY(k) = -11! - CSng(k Mod 4) * 2.5!
-        Set dShp(k) = ws.Shapes.AddShape(MSO_OVAL, dX(k), dY(k), 12!, 14!)
-        dShp(k).Name = "FX_HOL_MD_" & CStr(k)
-        dShp(k).Fill.Solid
-        dShp(k).Fill.ForeColor.RGB = IIf((k Mod 2) = 0, RGB(249, 115, 22), RGB(56, 189, 248))
-        dShp(k).Line.Visible = MSO_FALSE
-    Next k
-    Application.ScreenUpdating = True
-
-    For f = 1 To 24
-        For k = 1 To N_WAVE
-            wShp(k).Top = (vT + vH - 44!) + CSng(Sin(CDbl(f) * 0.55# + CDbl(k) * 0.85#) * 11#)
-        Next k
-        For k = 1 To N_DROP
-            dY(k) = dY(k) + dVY(k)
-            dVY(k) = dVY(k) + 1.15!
-            If dY(k) > vT + vH - 20! Then
-                dY(k) = vT + vH - 36!
-                dVY(k) = -10! - CSng((k + f) Mod 4) * 2.5!
-            End If
-            dShp(k).Top = dY(k)
-            dShp(k).Left = dX(k) + CSng(Sin(CDbl(f) * 0.4# + CDbl(k)) * 8#)
-        Next k
-        If hasH Then hShp.Top = oT + CSng(Sin(CDbl(f) * 0.55#) * 5.5!)
-        DoEvents
-        WaitSec 0.042
-    Next f
-WipeP119:
-    RestoreHeroGeom hShp, oL, oT, oW, oH, hasH
-    CleanupParticles ws
+    PlayRichV50Engine ws, anchorName, "PKM_119", isAch
 End Sub
-
-' --- #120 Serperior Unova Royalty (BOSS #120): Leaf Storm Coronation (Emerald Vortex + Gold Ribbons + Leaf Crown 120!) ---
 Public Sub PlayPkm120LeafStormCoronation(ByVal ws As Worksheet, ByVal anchorName As String, Optional ByVal isAch As Boolean = False)
-    If Not IsFXEnabled() Then Exit Sub
-    CleanupParticles ws
-    Dim vL As Single, vT As Single, vW As Single, vH As Single
-    GetViewportBounds ws, vL, vT, vW, vH
-    Dim hShp As Shape, oL As Single, oT As Single, oW As Single, oH As Single, hasH As Boolean
-    CaptureHeroGeom ws, anchorName, hShp, oL, oT, oW, oH, hasH
-    On Error GoTo WipeP120
-
-    Const N_LEAF As Long = 16
-    Const N_GOLD As Long = 8
-    Dim lShp(1 To N_LEAF) As Shape, gShp(1 To N_GOLD) As Shape, crown As Shape
-    Dim cx As Single, cy As Single, k As Long, f As Long, ang As Double, rad As Double
-    cx = IIf(hasH, oL + oW / 2!, vL + vW * 0.5!)
-    cy = IIf(hasH, oT + oH / 2!, vT + vH * 0.5!)
-
-    Application.ScreenUpdating = False
-    For k = 1 To N_LEAF
-        Set lShp(k) = ws.Shapes.AddShape(MSO_DIAMOND, cx, cy, 16!, 9!)
-        lShp(k).Name = "FX_HOL_SL_" & CStr(k)
-        lShp(k).Fill.Solid
-        lShp(k).Fill.ForeColor.RGB = IIf((k Mod 3) = 0, RGB(16, 185, 129), RGB(4, 120, 87))
-        lShp(k).Line.ForeColor.RGB = RGB(254, 240, 138)
-        lShp(k).Line.Weight = 0.75
-    Next k
-    For k = 1 To N_GOLD
-        Set gShp(k) = ws.Shapes.AddShape(MSO_STAR_5, cx, cy, 14!, 14!)
-        gShp(k).Name = "FX_HOL_SG_" & CStr(k)
-        gShp(k).Fill.Solid
-        gShp(k).Fill.ForeColor.RGB = IIf((k Mod 4) = 0, RGB(190, 18, 60), RGB(217, 119, 6))
-        gShp(k).Line.ForeColor.RGB = RGB(254, 240, 138)
-        gShp(k).Line.Weight = 1!
-    Next k
-    Set crown = ws.Shapes.AddShape(MSO_ROUNDED_RECT, cx - 58!, IIf(hasH, oT - 26!, cy - 52!), 116!, 22!)
-    crown.Name = "FX_HOL_SC_120"
-    crown.Fill.Solid
-    crown.Fill.ForeColor.RGB = RGB(4, 120, 87)
-    crown.Line.ForeColor.RGB = RGB(245, 158, 11)
-    crown.Line.Weight = 2!
-    crown.TextFrame2.TextRange.Text = "CROWN 120!"
-    crown.TextFrame2.TextRange.Font.Bold = MSO_TRUE
-    crown.TextFrame2.TextRange.Font.Size = 10
-    crown.TextFrame2.TextRange.Font.Fill.ForeColor.RGB = RGB(254, 240, 138)
-    crown.TextFrame2.VerticalAnchor = 3
-    crown.TextFrame2.TextRange.ParagraphFormat.Alignment = 2
-    Application.ScreenUpdating = True
-
-    For f = 1 To 26
-        For k = 1 To N_LEAF
-            ang = CDbl(k) * 0.3927# + CDbl(f) * 0.28#
-            rad = 24# + CDbl(f) * 4.2# + CDbl(k Mod 4) * 9#
-            lShp(k).Left = cx + CSng(Cos(ang) * rad) - 8!
-            lShp(k).Top = cy + CSng(Sin(ang) * rad * 0.78#) - 4.5!
-            lShp(k).Rotation = CSng((f * 18 + k * 22) Mod 360)
-        Next k
-        For k = 1 To N_GOLD
-            ang = CDbl(k) * 0.7854# - CDbl(f) * 0.24#
-            rad = 36# + CDbl(Sin(CDbl(f) * 0.25#)) * 38# + CDbl(k Mod 2) * 18#
-            gShp(k).Left = cx + CSng(Cos(ang) * rad) - 7!
-            gShp(k).Top = cy + CSng(Sin(ang) * rad) - 7!
-        Next k
-        crown.Top = IIf(hasH, oT - 26!, cy - 52!) + CSng(Sin(CDbl(f) * 0.45#) * 4!)
-        If hasH Then hShp.Top = oT - CSng(Abs(Sin(CDbl(f) * 0.38#)) * 6!)
-        DoEvents
-        WaitSec 0.042
-    Next f
-WipeP120:
-    RestoreHeroGeom hShp, oL, oT, oW, oH, hasH
-    CleanupParticles ws
+    PlayRichV50Engine ws, anchorName, "PKM_120", isAch
 End Sub
 
 Public Sub PlayPokemonFinalByMode(ByVal ws As Worksheet, ByVal anchorName As String, ByVal modeTag As String, Optional ByVal isAch As Boolean = False)
-    Select Case modeTag
-        Case "PKM_111": PlayPkm111ThunderboltSurge ws, anchorName, isAch
-        Case "PKM_112": PlayPkm112BlazeInferno ws, anchorName, isAch
-        Case "PKM_113": PlayPkm113SolarPetalStorm ws, anchorName, isAch
-        Case "PKM_114": PlayPkm114HydroCannonSplash ws, anchorName, isAch
-        Case "PKM_115": PlayPkm115ShadowBallMist ws, anchorName, isAch
-        Case "PKM_116": PlayPkm116AquaFairyBubbles ws, anchorName, isAch
-        Case "PKM_117": PlayPkm117SoftBoiledAura ws, anchorName, isAch
-        Case "PKM_118": PlayPkm118IronTailShockwave ws, anchorName, isAch
-        Case "PKM_119": PlayPkm119MuddySurfSurge ws, anchorName, isAch
-        Case "PKM_120": PlayPkm120LeafStormCoronation ws, anchorName, isAch
-    End Select
+    PlayRichV50Engine ws, anchorName, modeTag, isAch
 End Sub
 
 Public Sub BtnAnnualMilestoneFX()
@@ -3223,6 +2448,8 @@ End Sub
 ' =============================================================================
 Public Sub ShowToast(ByVal ws As Worksheet, ByVal msgText As String)
     If Len(Trim$(msgText)) = 0 Then Exit Sub
+    gLastToastText = msgText
+    EnsureSheetMacroWritable ws
     On Error GoTo SafeExit
 
     If gToastScheduled Then
@@ -3413,15 +2640,33 @@ Public Sub HandleDailyTaskTick(ByVal ws As Worksheet, ByVal Target As Range)
     If Not IsFXEnabled() Then GoTo SafeExit
     If Not IsCellChecked(Target.Value2) Then GoTo SafeExit
 
+    On Error Resume Next
+    wsCalc.Calculate
+    On Error GoTo SafeExit
     Dim dtPct As Variant, dtTot As Variant
     dtPct = wsCalc.Range("AN15").Value2
     dtTot = wsCalc.Range("AN14").Value2
+    Dim hitDailyAll As Boolean
+    hitDailyAll = False
     If IsNumeric(dtPct) And IsNumeric(dtTot) Then
-        If CLng(dtTot) > 0 And CDbl(dtPct) >= 0.999 Then
-            Dim heroShpName As String
-            heroShpName = GetSlotShapeName("SPR_DHERO_S", gLastDHero)
-            PlayCelebrationEffect ws, heroShpName, 14, False
-        End If
+        If CLng(dtTot) > 0 And CDbl(dtPct) >= 0.999 Then hitDailyAll = True
+    End If
+    ' Fallback direct scan of Daily Task rows (B12:C31) in case _Calc was deferred
+    If Not hitDailyAll Then
+        Dim rScan As Long, cTot As Long, cDone As Long
+        cTot = 0: cDone = 0
+        For rScan = 12 To 31
+            If Len(Trim$(CStr(ws.Cells(rScan, 3).Value2))) > 0 Then
+                cTot = cTot + 1
+                If IsCellChecked(ws.Cells(rScan, 2).Value2) Then cDone = cDone + 1
+            End If
+        Next rScan
+        If cTot > 0 And cDone >= cTot Then hitDailyAll = True
+    End If
+    If hitDailyAll Then
+        Dim heroShpName As String
+        heroShpName = GetSlotShapeName("SPR_DHERO_S", gLastDHero)
+        PlayCelebrationEffect ws, heroShpName, 14, False
     End If
 SafeExit:
     Application.ScreenUpdating = True

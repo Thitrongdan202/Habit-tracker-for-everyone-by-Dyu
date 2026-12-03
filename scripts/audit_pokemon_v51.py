@@ -339,7 +339,7 @@ def audit_pc_static(path: Path, num: int, slug: str, is_pro: bool) -> list[str]:
                     if val is None or isinstance(val, bool):
                         continue
                     s = str(val)
-                    if "v5.1" in s.lower():
+                    if "v5.0" in s.lower():
                         found_v51 = True
                     if "Dyu" in s or "Thân Trọng Duy" in s:
                         found_dyu = True

@@ -1,7 +1,7 @@
-# Habit Tracker & Vocabulary Collection v5.1 Final Installer (PowerShell 5.1+ / 7+)
+# Habit Tracker & Vocabulary Collection v5.0 Installer (PowerShell 5.1+ / 7+)
 <#
 .SYNOPSIS
-    Habit & Vocabulary Tracker Collection v5.1 Final (120 Themes) - Interactive Zero-Install Downloader (Windows PowerShell)
+    Habit & Vocabulary Tracker Collection v5.0 (120 Themes) - Interactive Zero-Install Downloader (Windows PowerShell)
 .DESCRIPTION
     Run in 1 line:
         irm https://raw.githubusercontent.com/Thitrongdan202/Habit-tracker-for-everyone-by-Dyu/main/install.ps1 | iex
@@ -131,16 +131,16 @@ $Templates = @(
     @{ Id = 108; Cat = "CHII_V5"; Stem = "108_Shisa_Okinawa_Beach";              Title = "[v5.0 FINALE] Shisa Okinawa Beach (Tropical Aqua + Ocean Wave FX)" }
     @{ Id = 109; Cat = "CHII_V5"; Stem = "109_Kani_Vintage_Manga_Studio";        Title = "[v5.0 FINALE] Kani Vintage Manga Studio (B&W Manga + Speedlines FX)" }
     @{ Id = 110; Cat = "CHII_V5"; Stem = "110_Chiikawa_AllStars_Grand_Finale";   Title = "[v5.0 BOSS #110] Chiikawa All-Stars Finale (Fireworks + 6-Frame Dance!)" }
-    @{ Id = 111; Cat = "PKM_V51"; Stem = "111_Pokemon_Pikachu_Electric_Pokedex"; Title = "[v5.1 FINAL] Pikachu Electric Pokedex (LED Frame + Thunderbolt Surge FX)" }
-    @{ Id = 112; Cat = "PKM_V51"; Stem = "112_Pokemon_Charmander_Volcano_Forge"; Title = "[v5.1 FINAL] Charmander Volcano Forge (Dragon Scales + Blaze Inferno FX)" }
-    @{ Id = 113; Cat = "PKM_V51"; Stem = "113_Pokemon_Bulbasaur_Botanical_Dex";  Title = "[v5.1 FINAL] Bulbasaur Botanical Dex (Vines + Solar Petal Storm FX)" }
-    @{ Id = 114; Cat = "PKM_V51"; Stem = "114_Pokemon_Squirtle_Hydro_Tide";      Title = "[v5.1 FINAL] Squirtle Hydro Tide (Shell Shield + Hydro Cannon Splash FX)" }
-    @{ Id = 115; Cat = "PKM_V51"; Stem = "115_Pokemon_Gengar_Shadow_Night";      Title = "[v5.1 FINAL] Gengar Shadow Night (DARK MODE + Shadow Ball & Mist FX)" }
-    @{ Id = 116; Cat = "PKM_V51"; Stem = "116_Pokemon_Azumarill_Bubble_Fairy";   Title = "[v5.1 FINAL] Azumarill Bubble Fairy (Bubbles + Aqua Fairy Stars FX)" }
-    @{ Id = 117; Cat = "PKM_V51"; Stem = "117_Pokemon_Blissey_Center_Wellness";  Title = "[v5.1 FINAL] Blissey Center Wellness (Angel Wings + Soft-Boiled Aura FX)" }
-    @{ Id = 118; Cat = "PKM_V51"; Stem = "118_Pokemon_Aggron_Steel_Blueprint";   Title = "[v5.1 FINAL] Aggron Steel Blueprint (Rivets + Iron Tail Shockwave FX)" }
-    @{ Id = 119; Cat = "PKM_V51"; Stem = "119_Pokemon_Swampert_Hoenn_Lagoon";    Title = "[v5.1 FINAL] Swampert Hoenn Lagoon (Explorer Map + Muddy Surf Surge FX)" }
-    @{ Id = 120; Cat = "PKM_V51"; Stem = "120_Pokemon_Serperior_Unova_Royalty";  Title = "[v5.1 BOSS #120] Serperior Unova Royalty (Art-Nouveau + Leaf Storm 120!)" }
+    @{ Id = 111; Cat = "PKM_V50"; Stem = "111_Pokemon_Pikachu_Electric_Pokedex"; Title = "[v5.0] Pikachu Electric Pokedex (LED Frame + Thunderbolt Surge FX)" }
+    @{ Id = 112; Cat = "PKM_V50"; Stem = "112_Pokemon_Charmander_Volcano_Forge"; Title = "[v5.0] Charmander Volcano Forge (Dragon Scales + Blaze Inferno FX)" }
+    @{ Id = 113; Cat = "PKM_V50"; Stem = "113_Pokemon_Bulbasaur_Botanical_Dex";  Title = "[v5.0] Bulbasaur Botanical Dex (Vines + Solar Petal Storm FX)" }
+    @{ Id = 114; Cat = "PKM_V50"; Stem = "114_Pokemon_Squirtle_Hydro_Tide";      Title = "[v5.0] Squirtle Hydro Tide (Shell Shield + Hydro Cannon Splash FX)" }
+    @{ Id = 115; Cat = "PKM_V50"; Stem = "115_Pokemon_Gengar_Shadow_Night";      Title = "[v5.0] Gengar Shadow Night (DARK MODE + Shadow Ball & Mist FX)" }
+    @{ Id = 116; Cat = "PKM_V50"; Stem = "116_Pokemon_Azumarill_Bubble_Fairy";   Title = "[v5.0] Azumarill Bubble Fairy (Bubbles + Aqua Fairy Stars FX)" }
+    @{ Id = 117; Cat = "PKM_V50"; Stem = "117_Pokemon_Blissey_Center_Wellness";  Title = "[v5.0] Blissey Center Wellness (Angel Wings + Soft-Boiled Aura FX)" }
+    @{ Id = 118; Cat = "PKM_V50"; Stem = "118_Pokemon_Aggron_Steel_Blueprint";   Title = "[v5.0] Aggron Steel Blueprint (Rivets + Iron Tail Shockwave FX)" }
+    @{ Id = 119; Cat = "PKM_V50"; Stem = "119_Pokemon_Swampert_Hoenn_Lagoon";    Title = "[v5.0] Swampert Hoenn Lagoon (Explorer Map + Muddy Surf Surge FX)" }
+    @{ Id = 120; Cat = "PKM_V50"; Stem = "120_Pokemon_Serperior_Unova_Royalty";  Title = "[v5.0 BOSS #120] Serperior Unova Royalty (Art-Nouveau + Leaf Storm 120!)" }
 )
 
 function Resolve-TargetFolder {
@@ -230,14 +230,14 @@ New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
 
 Write-Host ""
 Write-Host "========================================================================" -ForegroundColor Magenta
-Write-Host "   HABIT & VOCAB TRACKER COLLECTION v5.1 FINAL - BY DYU (120 THEMES x 4)" -ForegroundColor Yellow
+Write-Host "   HABIT & VOCAB TRACKER COLLECTION v5.0 - BY DYU (120 THEMES x 4)" -ForegroundColor Yellow
 Write-Host "   Pokemon Final (#111-#120) | Chiikawa Grand Finale | 19 Custom VBA FX" -ForegroundColor Cyan
 Write-Host "========================================================================" -ForegroundColor Magenta
 Write-Host "  Thu muc luu file: $OutDir" -ForegroundColor Green
 Write-Host ""
 Write-Host "  BUOC 1 - CHON PHIEN BAN PHU HOP (THEO THU TU UU TIEN):" -ForegroundColor White
 Write-Host "  ----------------------------------------------------------------------" -ForegroundColor DarkGray
-Write-Host "  [1] Pro Interactive (.xlsm)  [* KHUYEN DUNG SO 1 - EXCEL 365 TURBO v5.1 *]" -ForegroundColor Green
+Write-Host "  [1] Pro Interactive (.xlsm)  [* KHUYEN DUNG SO 1 - EXCEL 365 TURBO v5.0 *]" -ForegroundColor Green
 Write-Host "      -> Sieu toc ~25-54ms + Full FX Nay/Phao hoa/Toast goc trai duoi + Ctrl+Z Undo" -ForegroundColor DarkGray
 Write-Host "         + Khoa bao ve cong thuc + Tu luu Da Ngay/Thang/Nam (100% Offline)!" -ForegroundColor DarkGray
 Write-Host "  [2] Excel Universal Offline (.xlsx)  [Excel 2016/2019/2021/365]" -ForegroundColor Cyan
@@ -268,11 +268,11 @@ Write-Host ""
 Write-Host "  BUOC 2 - CHON MAU (120 CHU DE: POKEMON #111-#120, CHIIKAWA #102-#110, SHOTA #101, VOCAB, LE HOI...):" -ForegroundColor White
 Write-Host "  ----------------------------------------------------------------------" -ForegroundColor DarkGray
 $CatBlocks = @(
-    @{ Key = "PKM_V51";  Label = "--- [v5.1 FINAL] 10 BO POKEMON EVOLUTION DOC BAN (#111-#120: DARK MODE, BOSS #120) ---"; Color = "Green" }
+    @{ Key = "PKM_V50";  Label = "--- [v5.0] 10 BO POKEMON EVOLUTION DOC BAN (#111-#120: DARK MODE, BOSS #120) ---"; Color = "Green" }
     @{ Key = "CHII_V5";  Label = "--- [v5.0 GRAND FINALE] 9 BO CHIIKAWA DOC BAN (#102-#110: DARK MODE, MANGA, BOSS #110) ---"; Color = "Yellow" }
     @{ Key = "BONUS";    Label = "--- [BONUS #101] SHOTA MEO COT NHA (SASSY MEME CAT) ---"; Color = "Red" }
-    @{ Key = "VOCAB";    Label = "--- [v4.3 MOI] 5 BO CHIIKAWA VOCABULARY TRACKER (#96-#100) ---"; Color = "Magenta" }
-    @{ Key = "HOLIDAY";  Label = "--- [v4.3 MOI] 15 BO LE HOI GIANG SINH & NAM MOI (#81-#95) ---"; Color = "Cyan" }
+    @{ Key = "VOCAB";    Label = "--- [v5.0] 5 BO CHIIKAWA VOCABULARY TRACKER (#96-#100) ---"; Color = "Magenta" }
+    @{ Key = "HOLIDAY";  Label = "--- [v5.0] 15 BO LE HOI GIANG SINH & NAM MOI (#81-#95) ---"; Color = "Cyan" }
     @{ Key = "LOTSO";    Label = "--- 10 BO GAU DAU LOTSO PASTEL COLLECTION (#71-#80) ---"; Color = "Magenta" }
     @{ Key = "LOOPY";    Label = "--- 10 BO HAI LY LOOPY PASTEL COLLECTION (#61-#70) ---"; Color = "Yellow" }
     @{ Key = "CAPYBARA"; Label = "--- 13 BO CAPYBARA CHILL COLLECTION DOC BAN (#48-#60) ---"; Color = "Green" }
