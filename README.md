@@ -1,42 +1,41 @@
-# 🍓🎀 Habit & Vocabulary Tracker Collection for Everyone — by Dyu (v5.0 Complete Edition — 120 Templates × 4 Editions)
+# 🍓🎀 Habit & Vocabulary Tracker Collection for Everyone — by Dyu (v5.0 Final — 120 Templates × 4 Editions)
 
-![Version 5.0 Complete - 120 Templates](https://img.shields.io/badge/v5.0_Complete_Edition-120_Templates_(480_Files)-E56B8C?style=for-the-badge)
+![Version 5.0 Final - 120 Templates](https://img.shields.io/badge/v5.0_Final-120_Templates_(480_Files)-E56B8C?style=for-the-badge)
 ![Pro #1 Recommended](https://img.shields.io/badge/⭐_KHUYÊN_DÙNG_%231-Pro_.XLSM_(Excel_365)-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white)
 ![Zero Macro Offline](https://img.shields.io/badge/%232_Offline_No--Macro-.XLSX_(Excel_2016--365)-4E9F76?style=for-the-badge)
-![Google Sheets Beta](https://img.shields.io/badge/%233_Google_Sheets-Beta_(Đang_thử_nghiệm)-F59E0B?style=for-the-badge&logo=googlesheets&logoColor=white)
-![Mobile Early Beta](https://img.shields.io/badge/%234_Mobile_Portrait-Early_Beta_(Còn_lỗi)-9E9AD1?style=for-the-badge)
+![Google Sheets Beta](https://img.shields.io/badge/%233_Google_Sheets-Beta-F59E0B?style=for-the-badge&logo=googlesheets&logoColor=white)
+![Mobile Early Beta](https://img.shields.io/badge/%234_Mobile_Portrait-Early_Beta-9E9AD1?style=for-the-badge)
 
 <table width="100%">
   <tr>
-    <td width="74%" valign="middle">
-      <p><b>⚡👑 v5.0 COMPLETE EDITION — TRÒN 120 TEMPLATE MIỄN PHÍ MÃI MÃI CHO CỘNG ĐỒNG (480 tệp đủ 4 phiên bản)!</b> — Bộ Digital Planner &amp; Vocabulary Tracker với <b>735 ảnh hoạt ảnh HD</b> tiến hóa <code>0% → 100%</code>: <b>10 Pokémon Evolution Finale (#111–#120)</b>, <b>9 Chiikawa Grand Finale (#102–#110)</b>, <b>#101 Shota Mèo Cợt Nhả</b>, <b>5 Chiikawa Vocabulary (#96–#100)</b>, <b>15 Lễ Hội (#81–#95)</b>, <b>20 Hải Ly Loopy &amp; Gấu Dâu Lotso (#61–#80)</b> và <b>60 Core Collection (#01–#60)</b>!</p>
-      <p><b>⚡ ĐỈNH CAO v5.0 — Pokémon Evolution Finale (#111–#120) &amp; Rich Open-API PNG FX Engine (#102–#120):</b> <b>100% Official Pokémon Artwork từ PokéAPI</b> (upscale <code>RealESRGAN_x4plus_anime_6B</code> lên <code>800×800</code> RGBA, 0% cắt lỗi) kết hợp <b>10 quả Specialty Poké Ball đa góc nhìn sắc nét (`0%`)</b> + <b>19 động cơ hiệu ứng VBA PNG FX hoàn toàn độc lập</b> (dùng sticker PNG Google Noto Emoji, vòng xung kích phát sáng, Hero nhún bật, 0 ghi đè Clipboard, chạy mượt trên cả <i>Monthly Tracker</i>, <i>Nhiệm Vụ Ngày</i>, <i>Thành Tựu Năm</i> &amp; <i>Hướng Dẫn</i>)!</p>
-      <p><b>Nền tảng v5.0:</b> Giao diện <b>Floating Card nổi khối trên nền Wallpaper HD làm mờ</b> (<code>#102–#120</code>) kết hợp <b>19 kiểu viền bảng độc bản</b>, <b>Banner tối giản sắc nét</b> &amp; <b>19 dải trang trí chân bảng</b>; hệ thống <b>Typography 3 tầng</b> (Whitelist font dễ đọc, tự động PIL Auto-Fit <code>≤ 88%</code> chống tràn chữ, chuẩn Unicode tiếng Việt 0 vỡ dấu), 2 mẫu <b>Dark Mode độc bản (`#103 Hachiware` &amp; `#115 Gengar`)</b> và bản quyền cộng đồng <code>© 2026 Dyu (Thân Trọng Duy)</code>.</p>
-      <p>Dùng mượt <b>100% Offline trên Microsoft Excel (Windows &amp; Mac)</b> — bản Pro siêu mượt (<code>&lt;40ms</code>, hiệu ứng độc quyền từng theme, tự lưu nhiều Tháng/Ngày/Năm, <code>Ctrl+Z</code> Undo), bản Offline không Macro cho mọi đời Excel 2016–365, kèm bản Google Sheets &amp; Mobile Portrait.</p>
-      <p>🌟 Nếu bộ 120 template giúp bạn duy trì thói quen &amp; học tập vui hơn mỗi ngày, hãy bấm tặng repo một nút <b>⭐ Star</b> ở góc trên bên phải để tiếp thêm động lực cho Dyu nhé!</p>
+    <td width="68%" valign="middle">
+      <p><b>⚡👑 v5.0 FINAL — TRÒN 120 TEMPLATE MIỄN PHÍ VĨNH VIỄN CHO CỘNG ĐỒNG (480 tệp đủ 4 phiên bản)!</b></p>
+      <p>Kho Digital Planner &amp; Vocabulary Tracker gồm <b>735 ảnh hoạt ảnh HD</b> tiến hóa <code>0% → 100%</code>: <b>10 Pokémon Evolution Finale (#111–#120)</b>, <b>9 Chiikawa Grand Finale (#102–#110)</b>, <b>#101 Shota Mèo Cợt Nhả</b>, <b>5 Chiikawa Vocabulary (#96–#100)</b>, <b>15 Lễ Hội (#81–#95)</b>, <b>20 Loopy &amp; Lotso (#61–#80)</b> và <b>60 Core Collection (#01–#60)</b>.</p>
+      <p><b>✨ Đỉnh cao v5.0 (`#102–#120`):</b> Giao diện <b>Floating Card nổi khối trên nền Wallpaper HD làm mờ</b> (phong cách Studio Ghibli / Pastel chill dịu mắt), <b>19 kiểu viền bảng + 19 dải trang trí chân bảng độc bản</b>, <b>Banner tối giản sắc nét</b>, <b>19 động cơ VBA PNG FX riêng biệt</b> (0 ghi đè Clipboard), <b>Typography 3 tầng</b> chuẩn tiếng Việt &amp; 2 mẫu <b>Dark Mode (`#103 Hachiware` &amp; `#115 Gengar`)</b>.</p>
+      <p>Chạy mượt <b>100% Offline trên Microsoft Excel (Windows &amp; Mac)</b> — bản Pro siêu nhanh (<code>&lt;40ms</code>, tự lưu nhiều Tháng/Ngày/Năm, <code>Ctrl+Z</code> Undo), bản Offline không Macro cho Excel 2016–365, kèm bản Google Sheets &amp; Mobile Portrait.</p>
+      <p>🌟 Nếu bộ 120 template giúp bạn giữ nhịp thói quen &amp; học tập vui hơn mỗi ngày, hãy tặng repo một nút <b>⭐ Star</b> ở góc trên bên phải nhé!</p>
     </td>
-    <td width="26%" align="center" valign="middle">
-      <img src="assets/donate_qr.png" width="165" alt="VietQR - Than Trong Duy" />
-      <br/>
-      <sub><b>☕ Mời Dyu lon monster tiếp sức</b><br/>Miễn phí 100% — ủng hộ tùy tâm - cảm ơn mọi người 💛</sub>
+    <td width="32%" align="center" valign="middle">
+      <img src="assets/donate_qr.png" width="260" alt="VietQR Techcombank - Than Trong Duy - 1903 6969 0770 14" />
     </td>
   </tr>
 </table>
 
 ---
 
-## 🗂️ Mục Lục Nhảy Nhanh (`v5.0` — 7 Bộ Sưu Tập • 120 Templates)
+## 🗂️ Mục Lục Nhảy Nhanh (`v5.0 Final` — 7 Bộ Sưu Tập • 120 Templates)
 
 | # | Bộ Sưu Tập | Dải Mẫu | Số lượng | Điểm nhấn nổi bật |
 |:-:|---|:-:|:-:|---|
-| **1** | [⚡👑 Pokémon Evolution Finale](#-mới-v50--pokémon-evolution-finale-111120-chốt-mốc-120-template) | `#111`–`#120` | **10** | AI Specialty Poké Balls đa góc nhìn + PokéAPI Official Artwork + 10 PNG FX Engines + `#115` Dark Mode + Boss `#120` |
-| **2** | [🌟🎆 Chiikawa Grand Finale](#-mới-v50--bộ-sưu-tập-chốt-hạ-huyền-thoại-chiikawa-grand-finale-edition-102110) | `#102`–`#110` | **9** | 9 phong cách nghệ thuật riêng + Banner 4K + `#103` Dark Mode + 9 PNG FX Engines + Boss `#110` nhảy 6 khung |
+| **1** | [⚡👑 Pokémon Evolution Finale](#-mới-v50--pokémon-evolution-finale-111120-chốt-mốc-120-template) | `#111`–`#120` | **10** | Wallpaper Ghibli Pastel + PokéAPI Official Artwork + AI Poké Balls + 10 PNG FX Engines + `#115` Dark Chill |
+| **2** | [🌟🎆 Chiikawa Grand Finale](#-mới-v50--bộ-sưu-tập-chốt-hạ-huyền-thoại-chiikawa-grand-finale-edition-102110) | `#102`–`#110` | **9** | 9 trường phái nghệ thuật + Floating Card trên nền 4K mờ + `#103` Dark Mode + 9 PNG FX + Boss `#110` |
 | **3** | [🐱⚡ Bonus Meme — Shota Cat](#-mẫu-thưởng-đặc-biệt-101--shota-mèo-cợt-nhả-101_shota_sassy_meme_cat) | `#101` | **1** | 6 biểu cảm Meme cợt nhả từ Deadpan → Pure Chaos + hiệu ứng chớp Laser |
 | **4** | [🎀📚 Chiikawa Vocabulary Trackers](#-bộ-sưu-tập-chiikawa--friends-vocabulary-tracker-96100) | `#96`–`#100` | **5** | 5 kiến trúc học từ vựng khác biệt (SRS, IELTS, Flashcard, Media, Exam) + 6 GIF động |
 | **5** | [🎄🧧 Holiday Special (Christmas &amp; New Year)](#-bộ-sưu-tập-tri-ân-mùa-lễ-hội--christmas--new-year-edition-8195) | `#81`–`#95` | **15** | 8 mẫu Giáng Sinh + 7 mẫu Năm Mới kèm tuyết rơi, pháo hoa &amp; khung lễ hội |
 | **6** | [🎀🍓 Loopy &amp; Lotso Collection](#-mới-v40--showcase-bộ-sưu-tập-10-chủ-đề-gấu-dâu-lotso-71--80) | `#61`–`#80` | **20** | 10 Hải Ly Loopy + 10 Gấu Dâu Lotso pastel dễ thương |
 | **7** | [🥑⚡🌸 Core Collection (Classic • Pets • Digimon • Capybara)](#-showcase-bộ-sưu-tập-13-chủ-đề-capybara-chill-collection-48--60) | `#01`–`#60` | **60** | 13 Capybara Chill, 12 Digimon 7–8 cấp Canon, Thú cưng, Alpaca, Shiba/Akita &amp; Hoa lá |
 | **📥** | [Tải 1 Dòng Lệnh &amp; Bảng Tải Trực Tiếp 120 Mẫu](#-bảng-tải-trực-tiếp-toàn-bộ-120-mẫu-template-đủ-4-phiên-bản--480-tệp) | `#01`–`#120` | **480 tệp** | PowerShell / Bash 1 dòng lệnh + Link tải trực tiếp GitHub &amp; Google Drive + [manifest.json](manifest.json) |
+| **🏁** | [Trạng Thái Dự Án (v5.0 Final)](#-trạng-thái-dự-án--hoàn-thành-mốc-120-templates-v50-final) | Hoàn thiện | **Mở vĩnh viễn** | Tạm ngưng ra mẫu mới, giữ mở miễn phí trọn đời &amp; tiếp nhận báo lỗi |
 
 ---
 
@@ -107,63 +106,35 @@ Nếu bạn không quen mở PowerShell/Terminal, tải trực tiếp ngay trên
 
 ## ⚡👑 MỚI v5.0 — Pokémon Evolution Finale (`#111`–`#120`, Chốt Mốc 120 Template!)
 
-> 🎨 **Ghi nguồn Artwork (Credits):** *Artwork: Official Pokémon Artwork via **PokéAPI** ([pokeapi.co](https://pokeapi.co/) / [PokeAPI/sprites](https://github.com/PokeAPI/sprites)), HD Character Wallpapers via **Wallhaven** ([wallhaven.cc](https://wallhaven.cc/)), Custom HD Multi-Angle Specialty Poké Balls &amp; Google Noto Emoji PNG FX • Fan-made phi thương mại (Pokémon © Nintendo / Creatures Inc. / GAME FREAK).*
-
-- **✨ 6 Giai Đoạn Siêu Nét (`0% → 100%`, 60 Sprites `800×800` RGBA, 0% cắt lỗi):** Bắt đầu từ **`S0 (0%)` 10 quả Specialty Poké Ball đa góc nhìn sắc nét vẽ lại theo phong cách anime collector** (`Fast, Repeat, Friend, Dive, Master, Love, Heal, Heavy, Lure, Luxury Ball`, kèm trạng thái mở nắp phát sáng triệu hồi `S1` ở `#116`–`#120`) → tiến hóa trọn vẹn qua **Official Pokémon Artwork** (`475px → RealESRGAN_x4plus_anime_6B → 800×800` RGBA đủ tay chân đuôi) → **`S5 (100% MAX)` dạng Gigantamax / Mega / Shiny kèm vòng hào quang nguyên tố**!
-- **🖼️ Hình Nền Wallpaper HD/4K Riêng Từng Con &amp; Banner `1800×360`:** Tích hợp **10 bộ Wallpaper nghệ thuật HD/4K (`1920×1080`–`3840×2160`)** hòa màu dịu phủ nền bảng (`SetBackgroundPicture` giữ tương phản chữ cực cao, kể cả **Dark Mode `#115 Gengar`**) kèm **10 Banner HD `1800×360`** gắn trang trọng trên tab `📖 Hướng Dẫn` của đủ 4 phiên bản!
-- **⚡ 10 Động Cơ VBA Rich PNG FX Độc Bản (`Pro .xlsm`):** Dùng bộ sticker PNG Google Noto Emoji (`Shape.Duplicate`, **0 ghi đè Clipboard**) + vòng xung kích lan tỏa + Hero nhún bật, kích hoạt đầy đủ ở cả **Monthly Tracker**, **Nhiệm Vụ Ngày**, **Thành Tựu Năm** &amp; **Hướng Dẫn**!
-- **☁️ Chèn GIF Động Nổi Cho Google Sheets (`Desktop &amp; Mobile #111–#120`):** Dán thêm [`scripts/inject_pokemon_floating_gifs.gs`](scripts/inject_pokemon_floating_gifs.gs) vào Apps Script rồi chạy `injectPokemonFloatingGifs()` để gắn huy hiệu GIF Pokémon động nổi ở góc không đè ô tick!
+> 🎨 **Credits:** *Official Pokémon Artwork via **PokéAPI** ([pokeapi.co](https://pokeapi.co/) / [PokeAPI/sprites](https://github.com/PokeAPI/sprites)), Custom Studio Ghibli Pastel Scenic Wallpapers &amp; Multi-Angle Specialty Poké Balls, Google Noto Emoji PNG FX • Fan-made phi thương mại (Pokémon © Nintendo / Creatures Inc. / GAME FREAK).*
 
 <p align="center">
   <img src="assets/previews/pokemon/pokemon_final_111_120_preview.gif" width="92%" alt="Pokémon Evolution Finale #111-#120 Showcase GIF"/>
 </p>
 
-<table width="100%">
-  <tr>
-    <td width="20%" align="center" valign="top"><img src="assets/previews/pokemon/111_pikachu.gif" width="145" alt="111 Pikachu"/><br/><b>111. ⚡ Pikachu Pokédex</b><br/><sub>Fast Ball → G-Max Pikachu<br/><i>Thunderbolt Surge PNG FX</i></sub></td>
-    <td width="20%" align="center" valign="top"><img src="assets/previews/pokemon/112_charmander.gif" width="145" alt="112 Charmander"/><br/><b>112. 🔥 Charmander Forge</b><br/><sub>Repeat Ball → G-Max Charizard<br/><i>Blaze Inferno PNG FX</i></sub></td>
-    <td width="20%" align="center" valign="top"><img src="assets/previews/pokemon/113_bulbasaur.gif" width="145" alt="113 Bulbasaur"/><br/><b>113. 🌿 Bulbasaur Dex</b><br/><sub>Friend Ball → G-Max Venusaur<br/><i>Solar Petal PNG FX</i></sub></td>
-    <td width="20%" align="center" valign="top"><img src="assets/previews/pokemon/114_squirtle.gif" width="145" alt="114 Squirtle"/><br/><b>114. 🌊 Squirtle Hydro</b><br/><sub>Dive Ball → G-Max Blastoise<br/><i>Hydro Cannon PNG FX</i></sub></td>
-    <td width="20%" align="center" valign="top"><img src="assets/previews/pokemon/115_gengar.gif" width="145" alt="115 Gengar"/><br/><b>115. 👻 Gengar Night</b><br/><sub><b>DARK MODE</b> Master Ball<br/><i>Shadow Ball PNG FX</i></sub></td>
-  </tr>
-  <tr>
-    <td width="20%" align="center" valign="top"><img src="assets/previews/pokemon/116_azumarill.gif" width="145" alt="116 Azumarill"/><br/><b>116. 🫧 Azumarill Fairy</b><br/><sub>Love Ball → Shiny Azumarill<br/><i>Aqua Fairy PNG FX</i></sub></td>
-    <td width="20%" align="center" valign="top"><img src="assets/previews/pokemon/117_blissey.gif" width="145" alt="117 Blissey"/><br/><b>117. 💗 Blissey Center</b><br/><sub>Heal Ball → Blissey Halo<br/><i>Soft-Boiled PNG FX</i></sub></td>
-    <td width="20%" align="center" valign="top"><img src="assets/previews/pokemon/118_aggron.gif" width="145" alt="118 Aggron"/><br/><b>118. 🛡️ Aggron Steel</b><br/><sub>Heavy Ball → Mega Aggron<br/><i>Iron Tail PNG FX</i></sub></td>
-    <td width="20%" align="center" valign="top"><img src="assets/previews/pokemon/119_swampert.gif" width="145" alt="119 Swampert"/><br/><b>119. 🧭 Swampert Hoenn</b><br/><sub>Lure Ball → Mega Swampert<br/><i>Muddy Surf PNG FX</i></sub></td>
-    <td width="20%" align="center" valign="top"><img src="assets/previews/pokemon/120_serperior.gif" width="145" alt="120 Serperior"/><br/><b>120. 👑 Serperior 120</b><br/><sub><b>BOSS #120</b> Luxury Ball<br/><i>Leaf Storm PNG FX</i></sub></td>
-  </tr>
-</table>
-
-<details>
-<summary>⚡ Xem Bảng 10 Hiệu Ứng Độc Bản PNG FX (`#111`–`#120`) &amp; Lộ Trình Tiến Hóa Official Artwork</summary>
+- **🎨 10 Wallpaper Phong Cảnh Studio Ghibli / Màu Nước Pastel Chill (`1920×1080` liền mạch):** Mỗi Pokémon có một thế giới phong cảnh sáng dịu riêng (đồi hoa nắng sớm Pikachu, đèn lồng hoàng hôn Charmander, nhà kính nắng Bulbasaur, biển mùa hè Squirtle, cửa sổ đêm lavender lo-fi Gengar, vườn trà hoa anh đào Blissey, đầm sen xanh ngọc Swampert, nhà kính hoàng gia Serperior...) kết hợp **Floating Card nổi khối**, **Banner tối giản `1800×360`** &amp; **10 dải trang trí chân bảng**.
+- **✨ 60 Sprites Official Artwork Siêu Nét (`800×800` RGBA) + 10 Specialty Poké Ball AI đa góc nhìn (`S0`)** &amp; **10 động cơ VBA Rich PNG FX độc bản** chạy mượt trên cả 4 tab tương tác.
+- **☁️ GIF Nổi Google Sheets (`#111–#120`):** Chạy [`scripts/inject_pokemon_floating_gifs.gs`](scripts/inject_pokemon_floating_gifs.gs) trong Apps Script để gắn huy hiệu GIF động ở góc bảng.
 
 | # | Chủ Đề | Specialty Poké Ball (`S0`) | Chuỗi Tiến Hóa Official Artwork (`S1` → `S5`) | Hiệu Ứng VBA Rich PNG FX (`v5.0`) |
 |:-:|---|---|---|---|
-| **111** | ⚡ Pikachu Pokédex | Fast Ball | Pichu → Pikachu → Raichu → Alolan Raichu → G-Max Pikachu | Chớp 6 tia sét + 16 hạt điện/ngôi sao xoay quanh Hero |
-| **112** | 🔥 Charmander Forge | Repeat Ball | Charmander → Charmeleon → Charizard → Mega X → G-Max | Vòng xoáy lửa rực &amp; sao chổi bốc lên quanh Hero |
-| **113** | 🌿 Bulbasaur Dex | Friend Ball | Bulbasaur → Ivysaur → Venusaur → Mega → G-Max | Bùng nở hoa anh đào, cỏ 4 lá, lá xanh &amp; tia nắng |
-| **114** | 🌊 Squirtle Hydro | Dive Ball | Squirtle → Wartortle → Blastoise → Mega → G-Max | 2 luồng sóng thủy pháo đối xứng + giọt nước &amp; bong bóng |
-| **115** | 👻 Gengar Night *(Dark)* | Master Ball | Gastly → Haunter → Gengar → Mega → G-Max | Bóng ma tím, tim tím &amp; trăng phát quang rực trên Dark Mode |
-| **116** | 🫧 Azumarill Fairy | Love Ball (+ Mở sáng) | Azurill → Marill → Azumarill → Shiny Azumarill | Bong bóng tiên &amp; tim lấp lánh bay lượn nhẹ nhàng |
-| **117** | 💗 Blissey Center | Heal Ball (+ Mở sáng) | Happiny → Chansey → Blissey → Blissey Halo | Vòng hào quang hồi phục đôi + tim hồng &amp; nơ bay lên |
-| **118** | 🛡️ Aggron Steel | Heavy Ball (+ Mở sáng) | Aron → Lairon → Aggron → Mega Aggron | Nhát chém thép bạc chéo + tia hàn khiên, kim cương &amp; sét |
-| **119** | 🧭 Swampert Hoenn | Lure Ball (+ Mở sáng) | Mudkip → Marshtomp → Swampert → Mega Swampert | Sóng thần đầm phá hình sin + la bàn &amp; bọt nước bắn tung |
-| **120** | 👑 Serperior Royalty | Luxury Ball (+ Mở sáng) | Snivy → Servine → Serperior → Shiny Serperior | Xoắn ốc kép vương miện vàng, cỏ ngọc &amp; hồng ngọc quý tộc |
-
-</details>
+| **111** | ⚡ **Pikachu Pokédex** | Fast Ball | Pichu → Pikachu → Raichu → Alolan Raichu → G-Max Pikachu | Chớp 6 tia sét + 16 hạt điện/ngôi sao xoay quanh Hero |
+| **112** | 🔥 **Charmander Forge** | Repeat Ball | Charmander → Charmeleon → Charizard → Mega X → G-Max | Vòng xoáy lửa rực &amp; sao chổi bốc lên quanh Hero |
+| **113** | 🌿 **Bulbasaur Dex** | Friend Ball | Bulbasaur → Ivysaur → Venusaur → Mega → G-Max | Bùng nở hoa anh đào, cỏ 4 lá, lá xanh &amp; tia nắng |
+| **114** | 🌊 **Squirtle Hydro** | Dive Ball | Squirtle → Wartortle → Blastoise → Mega → G-Max | 2 luồng sóng thủy pháo đối xứng + giọt nước &amp; bong bóng |
+| **115** | 👻 **Gengar Night** *(Dark Chill)* | Master Ball | Gastly → Haunter → Gengar → Mega → G-Max | Bóng ma tím, tim tím &amp; trăng phát quang dịu trên Dark Mode |
+| **116** | 🫧 **Azumarill Fairy** | Love Ball (+ Mở sáng) | Azurill → Marill → Azumarill → Shiny Azumarill | Bong bóng tiên &amp; tim lấp lánh bay lượn nhẹ nhàng |
+| **117** | 💗 **Blissey Center** | Heal Ball (+ Mở sáng) | Happiny → Chansey → Blissey → Blissey Halo | Vòng hào quang hồi phục đôi + tim hồng &amp; nơ bay lên |
+| **118** | 🛡️ **Aggron Steel** | Heavy Ball (+ Mở sáng) | Aron → Lairon → Aggron → Mega Aggron | Nhát chém thép bạc chéo + tia hàn khiên, kim cương &amp; sét |
+| **119** | 🧭 **Swampert Hoenn** | Lure Ball (+ Mở sáng) | Mudkip → Marshtomp → Swampert → Mega Swampert | Sóng thần đầm phá hình sin + la bàn &amp; bọt nước bắn tung |
+| **120** | 👑 **Serperior Royalty** *(Boss)* | Luxury Ball (+ Mở sáng) | Snivy → Servine → Serperior → Shiny Serperior | Xoắn ốc kép vương miện vàng, cỏ ngọc &amp; hồng ngọc quý tộc |
 
 <details>
-<summary>🎨 Xem trọn bộ Contact Sheet 60 Sprites Pokémon v5.0 (AI Poké Balls + Official PokéAPI Artwork, 800×800 RGBA)</summary>
+<summary>🖼️ Xem bộ Contact Sheet 10 Banner Ghibli Pastel 1800×360 &amp; 60 Sprites Official Artwork (#111–#120)</summary>
+
+![Pokémon v5.0 Cozy Ghibli Pastel Banners Contact Sheet #111-#120](previews/assets_contact_sheet_pokemon_wallpapers_111_120.jpg)
 
 ![Pokémon Evolution Finale v5.0 Contact Sheet #111-#120](previews/assets_contact_sheet_pokemon_111_120.jpg)
-
-</details>
-
-<details>
-<summary>🖼️ Xem bộ Contact Sheet 10 Hình Nền HD/4K &amp; Banner 1800×360 Pokémon (#111–#120)</summary>
-
-![Pokémon v5.0 HD Wallpapers & Banners Contact Sheet #111-#120](previews/assets_contact_sheet_pokemon_wallpapers_111_120.jpg)
 
 </details>
 
@@ -171,68 +142,29 @@ Nếu bạn không quen mở PowerShell/Terminal, tải trực tiếp ngay trên
 
 ## 🌟🎆 MỚI v5.0 — Bộ Sưu Tập Chốt Hạ Huyền Thoại: Chiikawa Grand Finale Edition (`#102`–`#110`)
 
-> 💛 *Siêu phẩm chốt mốc **110 Template** — 9 thiết kế khác biệt hoàn toàn về bảng màu, trường phái mỹ thuật, hình nền 4K & 9 động cơ hiệu ứng VBA độc lập (từ Pastel Mây Hồng, **Dark Mode Đêm Đầy Sao #103**, Pop-Art Comic, Y2K Nhung Tím, Truyện Tranh Manga Đen Trắng #109 cho tới **Boss Cuối #110 Đại Lễ Hội Nhảy 6 Khung Hình + Pháo Hoa 3 Đợt**)!*
+> 💛 *9 thiết kế khác biệt hoàn toàn về bảng màu, trường phái mỹ thuật, hình nền 4K làm mờ nổi khối Floating Card, viền bảng độc bản &amp; 9 động cơ hiệu ứng VBA PNG FX độc lập — từ Pastel Mây Hồng, **Dark Mode Đêm Đầy Sao #103**, Truyện Tranh Manga Đen Trắng `#109` cho tới **Boss #110 Đại Lễ Hội Nhảy 6 Khung**!*
 
-- **✨ Độ nét HD tuyệt đối (100% nguồn gốc sắc nét):** **54 sprites `800×800`** (từ ảnh gốc `1080px–5000px`), **9 Banner 4K `1800×360`** gắn trên tab Hướng Dẫn, **9 hình nền gạch liền mạch `600×600`** phủ nhẹ toàn bộ 5 tab (`SetBackgroundPicture`) và **9 GIF động thật** (`7–25` khung hình)!
-- **⚡ 9 Động Cơ Hiệu Ứng VBA Hoàn Toàn Độc Lập (`Pro .xlsm`):** Không lặp code giữa các mẫu — tự động kích hoạt khi đạt **100% trong ngày** hoặc **mở khóa Thành Tựu Năm** (kèm nút **`🎉 Thử Hiệu Ứng Thành Tựu`** trên tab Tổng Kết Năm!).
-- **☁️ Chèn GIF Động Nổi Cho Google Sheets (`Desktop & Mobile #102–#110`):** Dán thêm [`scripts/inject_chiikawa_floating_gifs.gs`](scripts/inject_chiikawa_floating_gifs.gs) vào Apps Script rồi chạy `injectChiikawaFloatingGif()` để gắn nhân vật GIF động nhảy múa ở góc không đè ô tick!
+<p align="center">
+  <img src="assets/previews/chiikawa_finale_strip_102_110.gif" width="100%" alt="Chiikawa Grand Finale #102-#110 Wide Animated Showcase Strip"/>
+</p>
 
-<table width="100%">
-  <tr>
-    <td width="33%" align="center" valign="top">
-      <img src="assets/chiikawa_finale_gifs/102_chii_cloud_dreamland.gif" width="165" alt="102 Chiikawa Cloud Dreamland GIF"/><br/>
-      <b>102. ☁️ Chiikawa Cloud Dreamland</b><br/>
-      <sub><i>Soft Pastel • Hồng Phấn &amp; Bông Mây</i><br/><b>VBA:</b> Bong bóng &amp; Mây Trắng bay lên</sub>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <img src="assets/chiikawa_finale_gifs/103_hachi_starry_midnight.gif" width="165" alt="103 Hachiware Starry Midnight GIF"/><br/>
-      <b>103. 🌙 Hachiware Starry Midnight</b><br/>
-      <sub><i><b>DARK MODE Độc Bản</b> • Xanh Đêm &amp; Vàng Sao</i><br/><b>VBA:</b> Mưa Sao Băng 45° &amp; Nốt Nhạc Vàng</sub>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <img src="assets/chiikawa_finale_gifs/104_usagi_yaha_popart.gif" width="165" alt="104 Usagi Yaha Pop-Art Arcade GIF"/><br/>
-      <b>104. ⚡ Usagi Yaha Pop-Art Arcade</b><br/>
-      <sub><i>Pop-Art Comic • Vàng Chanh &amp; Cam Rực</i><br/><b>VBA:</b> Hộp "YAHA!" Nảy Trọng Lực &amp; Tia Sét</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="33%" align="center" valign="top">
-      <img src="assets/chiikawa_finale_gifs/105_momo_velvet_y2k.gif" width="165" alt="105 Momonga Velvet Berry Y2K GIF"/><br/>
-      <b>105. 💜 Momonga Velvet Berry Y2K</b><br/>
-      <sub><i>Dreamy Y2K Glossy • Tím Oải Hương &amp; Đỏ Mận</i><br/><b>VBA:</b> Vòng Xoáy Ánh Sao Tím Mở Rộng</sub>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <img src="assets/chiikawa_finale_gifs/106_kuri_golden_sunset.gif" width="165" alt="106 Kurimanju Golden Sunset GIF"/><br/>
-      <b>106. 🌅 Kurimanju Golden Sunset</b><br/>
-      <sub><i>Warm Autumn Retro • Nâu Hạt Dẻ &amp; Hổ Phách</i><br/><b>VBA:</b> Đèn Lồng Đung Đưa &amp; Đốm Lửa Hoàng Hôn</sub>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <img src="assets/chiikawa_finale_gifs/107_rakko_royal_chronicle.gif" width="165" alt="107 Rakko Royal Chronicle GIF"/><br/>
-      <b>107. ⚔️ Rakko Royal Chronicle</b><br/>
-      <sub><i>Vintage Knight • Đỏ Đô &amp; Vàng Kim Hoàng Gia</i><br/><b>VBA:</b> Nhát Kiếm Vàng Chéo &amp; Huy Chương</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="33%" align="center" valign="top">
-      <img src="assets/chiikawa_finale_gifs/108_shisa_okinawa_beach.gif" width="165" alt="108 Shisa Okinawa Beach GIF"/><br/>
-      <b>108. 🌊 Shisa Okinawa Beach</b><br/>
-      <sub><i>Tropical Summer • Xanh Ngọc Biển &amp; San Hô</i><br/><b>VBA:</b> Sóng Biển Hình Sin &amp; Hoa Dâm Bụt</sub>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <img src="assets/chiikawa_finale_gifs/109_kani_vintage_manga.gif" width="165" alt="109 Kani Vintage Manga Studio GIF"/><br/>
-      <b>109. 🎀 Kani Vintage Manga Studio</b><br/>
-      <sub><i><b>B&amp;W Manga Độc Bản</b> • Mực Đen &amp; Kẹp Tóc Hồng</i><br/><b>VBA:</b> Đường Tốc Độ Manga, Nơ Hồng &amp; Con Dấu</sub>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <img src="assets/chiikawa_finale_gifs/110_chii_allstars_finale.gif" width="165" alt="110 Chiikawa All-Stars Grand Finale GIF"/><br/>
-      <b>110. 🎆 Chiikawa All-Stars Finale</b><br/>
-      <sub><i><b>BOSS #110</b> • Đèn Sân Khấu &amp; Cầu Vồng</i><br/><b>VBA:</b> 2 Đèn Spotlight + Pháo Hoa 3 Đợt + <b>Nhảy 6 Khung!</b></sub>
-    </td>
-  </tr>
-</table>
+- **✨ Tài nguyên 4K sắc nét đồng bộ:** 54 sprites `800×800`, 9 Banner tối giản `1800×360`, 9 nền mờ liền mạch `1920×1080` (`SetBackgroundPicture`), 9 dải trang trí chân bảng &amp; 9 động cơ VBA độc lập (kèm nút **`🎉 Thử Hiệu Ứng Thành Tựu`** căn chuẩn mép phải bảng trên tab Tổng Kết Năm).
+- **☁️ GIF Nổi Google Sheets (`#102–#110`):** Chạy [`scripts/inject_chiikawa_floating_gifs.gs`](scripts/inject_chiikawa_floating_gifs.gs) trong Apps Script để gắn nhân vật GIF động nhảy múa ở góc không đè ô tick.
+
+| # | Chủ Đề | Phong Cách Nghệ Thuật &amp; Bảng Màu | Hiệu Ứng VBA Rich PNG FX (`Pro .xlsm`) |
+|:-:|---|---|---|
+| **102** | ☁️ **Chiikawa Cloud Dreamland** | Soft Pastel • Bầu trời mây trắng nắng dịu &amp; viền nét đứt hồng | Bong bóng &amp; Mây Trắng bay lên nhẹ nhàng |
+| **103** | 🌙 **Hachiware Starry Midnight** | **DARK MODE Độc Bản** • Đêm đầy sao &amp; viền Neon Xanh/Vàng | Mưa Sao Băng 45° &amp; Nốt Nhạc Vàng |
+| **104** | ⚡ **Usagi Yaha Pop-Art Arcade** | Pop-Art Comic • Vàng chanh, cam rực &amp; khung viền dày | Hộp `"YAHA!"` Nảy Trọng Lực &amp; Tia Sét |
+| **105** | 💜 **Momonga Velvet Berry Y2K** | Dreamy Y2K Glossy • Tím oải hương &amp; hồng mận | Vòng Xoáy Ánh Sao Tím Mở Rộng |
+| **106** | 🌅 **Kurimanju Golden Sunset** | Warm Autumn Retro • Hổ phách &amp; nắng chiều ấm áp | Đèn Lồng Đung Đưa &amp; Đốm Lửa Hoàng Hôn |
+| **107** | ⚔️ **Rakko Royal Chronicle** | Storybook Knight • Đầm sen cổ tích, lục bảo &amp; viền đôi vàng kim | Nhát Kiếm Vàng Chéo &amp; Huy Chương |
+| **108** | 🌊 **Shisa Okinawa Beach** | Tropical Summer • Xanh ngọc biển &amp; san hô | Sóng Biển Hình Sin &amp; Hoa Dâm Bụt |
+| **109** | 🎀 **Kani Vintage Manga Studio** | **B&amp;W Manga Độc Bản** • Khung mực đen dày &amp; kẹp tóc hồng | Đường Tốc Độ Manga, Nơ Hồng &amp; Con Dấu |
+| **110** | 🎆 **Chiikawa All-Stars Finale** *(Boss)* | **BOSS #110** • Sân khấu ánh sáng tím vàng &amp; cầu vồng | 2 Đèn Spotlight + Pháo Hoa 3 Đợt + **Nhảy 6 Khung!** |
 
 <details>
-<summary>🎨 Xem trọn bộ HD Contact Sheet 54 Sprites 800×800 &amp; 9 Banner 4K Chiikawa Grand Finale (#102–#110)</summary>
+<summary>🎨 Xem trọn bộ HD Contact Sheet 54 Sprites 800×800 &amp; 9 Banner Chiikawa Grand Finale (#102–#110)</summary>
 
 ![Chiikawa Grand Finale v5.0 HD Contact Sheet](previews/assets_contact_sheet_chiikawa_finale_102_110.jpg)
 
@@ -1089,14 +1021,25 @@ python scripts/audit_v50_all19_fx.py
 
 ---
 
-## 🎨 Credits / Nguồn Tài Nguyên
+## 🏁 Trạng Thái Dự Án — Hoàn Thành Mốc 120 Templates (`v5.0 Final`)
 
-- **Bộ Pokémon Evolution Finale (`#111`–`#120`):** Artwork: Official Pokémon Artwork via **PokéAPI** ([pokeapi.co](https://pokeapi.co/) / [PokeAPI/sprites](https://github.com/PokeAPI/sprites)), HD Character Wallpapers via **Wallhaven** ([wallhaven.cc](https://wallhaven.cc/) / Zerochan fallback), Custom HD Multi-Angle Specialty Poké Balls • Fan-made phi thương mại (Pokémon © Nintendo / Creatures Inc. / GAME FREAK).
-- **Bộ Chiikawa Vocabulary (`#96`–`#100`) & Chiikawa Grand Finale (`#102`–`#110`):** Tư liệu minh họa từ [chiikawawallpaper.com](https://chiikawawallpaper.com/) (Chiikawa © Nagano) — sử dụng phi thương mại chia sẻ miễn phí cho cộng đồng.
-- **Bộ Sticker PNG Hiệu Ứng (`assets/fx_sprites/`, `#102`–`#120`):** Google Noto Emoji open-source PNGs ([googlefonts/noto-emoji](https://github.com/googlefonts/noto-emoji), giấy phép Apache-2.0).
-- **Thiết kế hệ thống bảng tính, công thức, Typography 3 tầng & động cơ VBA `v5.0`:** `© 2026 Dyu (Thân Trọng Duy)` — phát hành **miễn phí 100% phi thương mại** cho cộng đồng.
+> 💛 **Thông báo chốt sổ hành trình:** Với cột mốc trọn vẹn **120 chủ đề (480 tệp đủ 4 phiên bản)** trong bản **`v5.0 Final`**, dự án **Habit & Vocabulary Tracker for Everyone** xin chính thức **hoàn thành chặng phát triển và tạm ngưng ra thêm mẫu mới** để Dyu tập trung cho các dự án sáng tạo tiếp theo.
+>
+> - **Miễn phí &amp; Mở vĩnh viễn:** Toàn bộ kho 120 template, trình tải 1 dòng lệnh (`install.ps1` / `install.sh`), link tải trực tiếp GitHub / Google Drive và tài liệu hướng dẫn vẫn sẽ được giữ mở **100% miễn phí mãi mãi** cho cộng đồng.
+> - **Tiếp nhận báo lỗi:** Nếu trong quá trình sử dụng bạn gặp lỗi công thức, hiển thị hoặc link tải, hãy cứ mở một **GitHub Issue** — Dyu vẫn sẽ kiểm tra và hỗ trợ sửa lỗi khi cần thiết.
 
 ---
 
-💛 **Cảm ơn bạn đã ghé thăm & tải bộ Habit Tracker miễn phí này của Dyu!**
-Nếu các mẫu này giúp bạn duy trì thói quen vui hơn mỗi ngày, đừng ngại bấm tặng mình một nút **⭐ Star** ở góc trên bên phải để ủng hộ mình tiếp tục ra thêm nhiều chủ đề siêu dễ thương nữa nhé! ✨
+## 🎨 Credits / Nguồn Tài Nguyên
+
+- **Bộ Pokémon Evolution Finale (`#111`–`#120`):** Official Pokémon Artwork via **PokéAPI** ([pokeapi.co](https://pokeapi.co/) / [PokeAPI/sprites](https://github.com/PokeAPI/sprites)), Custom Studio Ghibli Pastel Scenic Wallpapers &amp; Multi-Angle Specialty Poké Balls • Fan-made phi thương mại (Pokémon © Nintendo / Creatures Inc. / GAME FREAK).
+- **Bộ Chiikawa Vocabulary (`#96`–`#100`) &amp; Chiikawa Grand Finale (`#102`–`#110`):** Tư liệu minh họa từ [chiikawawallpaper.com](https://chiikawawallpaper.com/) (Chiikawa © Nagano) — sử dụng phi thương mại chia sẻ miễn phí cho cộng đồng.
+- **Bộ Sticker PNG Hiệu Ứng (`assets/fx_sprites/`, `#102`–`#120`):** Google Noto Emoji open-source PNGs ([googlefonts/noto-emoji](https://github.com/googlefonts/noto-emoji), giấy phép Apache-2.0).
+- **Thiết kế hệ thống bảng tính, công thức, Typography 3 tầng &amp; động cơ VBA `v5.0`:** `© 2026 Dyu (Thân Trọng Duy)` — phát hành **miễn phí 100% phi thương mại** cho cộng đồng.
+
+---
+
+<p align="center">
+  💛 <b>Cảm ơn bạn đã ghé thăm, đồng hành và lan tỏa bộ 120 Habit Tracker miễn phí này của Dyu!</b><br/>
+  Chúc bạn luôn giữ nhịp kỷ luật thật nhẹ nhàng và tận hưởng mỗi ngày tích xanh đầy tự hào — đừng quên bấm tặng repo một nút <b>⭐ Star</b> ở góc trên bên phải nhé! ✨
+</p>
