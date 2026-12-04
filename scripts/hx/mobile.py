@@ -580,7 +580,7 @@ def build_mobile_workbook(tdef, out_path: Path) -> dict:
     ws_wk.conditional_format(rng(16, 2, 16, 8), {
         "type": "3_color_scale", "min_type": "num", "min_value": 0,
         "mid_type": "num", "mid_value": 0.5, "max_type": "num", "max_value": 1,
-        "min_color": "#FFFFFF", "mid_color": t.week_tint[0], "max_color": t.bar,
+        "min_color": t.card, "mid_color": t.week_tint[0], "max_color": t.bar,
     })
 
     # ---- CARD 5: Per-Habit Weekly Progress Bars (Stacked BELOW inside B:I!) ----
@@ -949,7 +949,7 @@ def build_mobile_workbook(tdef, out_path: Path) -> dict:
         cv2.merge(rr, 5, rr, 6, b_f, bold=True, font_size=10, num_format="0%", align="center",
                   bg_color=bg_row, font_color=t.ink)
         cv2.merge(rr, 7, rr, 8, f'=IF($F{rr + 1}>=1,"🏆 ĐÃ MỞ","🔒 Chưa mở")',
-                  bold=True, font_size=10, align="center", bg_color="#F3F4F6", font_color="#8A929A")
+                  bold=True, font_size=10, align="center", bg_color=t.soft, font_color=t.muted)
     cv2.grid(r_a0 + 1, 1, r_al, 8, t.line)
     cv2.box(r_a0, 1, r_al, 8, t.line)
     ws_go.conditional_format(rng(r_af, 5, r_al, 6), {
@@ -1151,10 +1151,21 @@ def build_mobile_workbook(tdef, out_path: Path) -> dict:
     cv3.row(r_cur, 10)
     cv3.row(r_cur + 1, 28)
     cv3.row(r_cur + 2, 10)
-    cv3.merge(r_cur + 1, 1, r_cur + 1, 6,
-              "💛  Habit Tracker Mobile Portrait v4.3 by Dyu  •  github.com/Thitrongdan202",
+    foot_mob = "💛  Habit Tracker Mobile Portrait v5.0 Complete by Dyu  •  github.com/Thitrongdan202"
+    cv3.merge(r_cur + 1, 1, r_cur + 1, 6, foot_mob,
               bold=False, font_size=10, italic=True, align="center", text_wrap=True,
               bg_color=t.page, font_color=t.muted)
+    if t.slug.startswith("pkm_"):
+        cv3.row(r_cur + 2, 34)
+        cv3.row(r_cur + 3, 10)
+        cv3.merge(
+            r_cur + 2, 1, r_cur + 2, 6,
+            "🎨 Artwork: Official Pokémon Artwork & Specialty Poké Balls via PokéAPI (pokeapi.co / PokeAPI/sprites) • Fan-made phi thương mại (Pokémon © Nintendo / Creatures Inc. / GAME FREAK).",
+            bold=False, font_size=8.3, italic=True, align="center", text_wrap=True,
+            bg_color=t.soft, font_color=t.ink,
+        )
+        cv3.box(r_cur + 2, 1, r_cur + 2, 6, t.line)
+        r_cur += 1
 
     _finish_mobile_sheet(ws_gd, cv3, t.primary, zoom=100)
 

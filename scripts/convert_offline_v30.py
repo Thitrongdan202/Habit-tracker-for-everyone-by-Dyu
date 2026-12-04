@@ -306,7 +306,10 @@ def _step2_inject_form_checkboxes_ooxml(path: Path, specs_by_sheet: dict[str, li
         m_ld = re.search(r"<legacyDrawing[^/>]*/>", sh_xml)
         if not m_ld:
             raise RuntimeError(f"No <legacyDrawing/> found in {sh_path}")
-        sh_xml = sh_xml[: m_ld.end()] + controls_block + sh_xml[m_ld.end() :]
+        # ECMA-376 CT_Worksheet requires <picture/> (sheet background) BEFORE <controls>!
+        m_pic = re.search(r"<picture[^/>]*/>", sh_xml[m_ld.end():])
+        insert_pos = (m_ld.end() + m_pic.end()) if m_pic else m_ld.end()
+        sh_xml = sh_xml[:insert_pos] + controls_block + sh_xml[insert_pos:]
         files[sh_path] = sh_xml.encode("utf-8")
 
         ct_xml = ct_xml.replace("</Types>", "".join(new_ct_overrides) + "</Types>", 1)
@@ -337,8 +340,8 @@ def _step3_validate_and_finalize_com(xl, path: Path, exp_tr: int, exp_dt: int, e
             raise RuntimeError(
                 f"{path.name}: checkbox mismatch! got tr={tr_cbs}/{exp_tr}, dt={dt_cbs}/{exp_dt}, yg={yg_cbs}/{exp_yg}"
             )
-        if pic_total not in (54, 55, 56):
-            raise RuntimeError(f"{path.name}: linked picture mismatch! got {pic_total} (exp 54, 55, or 56)")
+        if pic_total not in (54, 55, 56, 58, 60):
+            raise RuntimeError(f"{path.name}: linked picture mismatch! got {pic_total} (exp 54, 55, 56, 58, or 60)")
 
         xl.Calculation = -4105
         xl.ScreenUpdating = True

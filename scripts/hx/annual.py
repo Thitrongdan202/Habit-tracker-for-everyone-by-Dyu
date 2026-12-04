@@ -527,7 +527,7 @@ def build_annual_achievements_sheet(
     ws.conditional_format(pct_row_ann, {
         "type": "3_color_scale",
         "min_type": "num", "min_value": 0, "mid_type": "num", "mid_value": 0.5, "max_type": "num", "max_value": 1,
-        "min_color": "#FFFFFF", "mid_color": t.week_tint[0], "max_color": t.bar,
+        "min_color": t.card, "mid_color": t.week_tint[0], "max_color": t.bar,
     })
 
     # ================================================================== ROW 22..31: 12-MONTH TREND CHART
@@ -645,7 +645,7 @@ def build_annual_achievements_sheet(
         cv.merge(rr, 7, rr, 8, b_prog_f, bold=True, font_size=9.5, align="center",
                  num_format="0%", bg_color=bg, font_color=t.ink)
         cv.merge(rr, 9, rr, 10, f'=IF($H{rr + 1}>=1,"🏆 ĐÃ MỞ KHÓA","🔒 Chưa mở")',
-                 bold=True, font_size=9, align="center", bg_color="#F3F4F6", font_color="#8A929A")
+                 bold=True, font_size=9, align="center", bg_color=t.soft, font_color=t.muted)
     cv.grid(r_b0 + 1, 1, r_b_last, 10, t.line)
     cv.box(r_b0, 1, r_b_last, 10, t.line)
 

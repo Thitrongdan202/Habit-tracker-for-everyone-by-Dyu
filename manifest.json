@@ -1,0 +1,1367 @@
+{
+  "name": "Habit & Vocabulary Tracker Collection for Everyone — by Dyu",
+  "version": "v5.0",
+  "edition": "120 Templates Complete Edition",
+  "author": "Dyu (Thân Trọng Duy)",
+  "total_templates": 120,
+  "total_files": 480,
+  "collections": [
+    {
+      "name": "Core Collection",
+      "range": "#01-#60",
+      "count": 60
+    },
+    {
+      "name": "Loopy & Lotso Collection",
+      "range": "#61-#80",
+      "count": 20
+    },
+    {
+      "name": "Holiday Special (Christmas & New Year)",
+      "range": "#81-#95",
+      "count": 15
+    },
+    {
+      "name": "Chiikawa Vocabulary Trackers",
+      "range": "#96-#100",
+      "count": 5
+    },
+    {
+      "name": "Bonus Meme Edition (Shota Sassy Cat)",
+      "range": "#101",
+      "count": 1
+    },
+    {
+      "name": "Chiikawa Grand Finale",
+      "range": "#102-#110",
+      "count": 9
+    },
+    {
+      "name": "Pokémon Evolution Finale",
+      "range": "#111-#120",
+      "count": 10
+    }
+  ],
+  "templates": [
+    {
+      "id": 1,
+      "category": "Core Collection (#01-#60)",
+      "stem": "01_Sunflower_Garden_Blush",
+      "editions": {
+        "pro_macro": "templates/pro_macro/01_Sunflower_Garden_Blush_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/01_Sunflower_Garden_Blush.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/01_Sunflower_Garden_Blush.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/01_Sunflower_Garden_Blush_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 2,
+      "category": "Core Collection (#01-#60)",
+      "stem": "02_Cactus_Bloom_Pastel_Weeks",
+      "editions": {
+        "pro_macro": "templates/pro_macro/02_Cactus_Bloom_Pastel_Weeks_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/02_Cactus_Bloom_Pastel_Weeks.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/02_Cactus_Bloom_Pastel_Weeks.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/02_Cactus_Bloom_Pastel_Weeks_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 3,
+      "category": "Core Collection (#01-#60)",
+      "stem": "03_Rainbow_Executive_Donuts",
+      "editions": {
+        "pro_macro": "templates/pro_macro/03_Rainbow_Executive_Donuts_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/03_Rainbow_Executive_Donuts.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/03_Rainbow_Executive_Donuts.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/03_Rainbow_Executive_Donuts_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 4,
+      "category": "Core Collection (#01-#60)",
+      "stem": "04_Sage_Botanical_Habit_And_Budget",
+      "editions": {
+        "pro_macro": "templates/pro_macro/04_Sage_Botanical_Habit_And_Budget_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/04_Sage_Botanical_Habit_And_Budget.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/04_Sage_Botanical_Habit_And_Budget.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/04_Sage_Botanical_Habit_And_Budget_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 5,
+      "category": "Core Collection (#01-#60)",
+      "stem": "05_Lavender_Dream_Wellness_Mood",
+      "editions": {
+        "pro_macro": "templates/pro_macro/05_Lavender_Dream_Wellness_Mood_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/05_Lavender_Dream_Wellness_Mood.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/05_Lavender_Dream_Wellness_Mood.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/05_Lavender_Dream_Wellness_Mood_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 6,
+      "category": "Core Collection (#01-#60)",
+      "stem": "06_Midnight_Navy_Blush_Focus",
+      "editions": {
+        "pro_macro": "templates/pro_macro/06_Midnight_Navy_Blush_Focus_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/06_Midnight_Navy_Blush_Focus.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/06_Midnight_Navy_Blush_Focus.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/06_Midnight_Navy_Blush_Focus_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 7,
+      "category": "Core Collection (#01-#60)",
+      "stem": "07_Sakura_Zen_Study_Planner",
+      "editions": {
+        "pro_macro": "templates/pro_macro/07_Sakura_Zen_Study_Planner_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/07_Sakura_Zen_Study_Planner.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/07_Sakura_Zen_Study_Planner.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/07_Sakura_Zen_Study_Planner_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 8,
+      "category": "Core Collection (#01-#60)",
+      "stem": "08_Ocean_Coral_Fitness_Energy",
+      "editions": {
+        "pro_macro": "templates/pro_macro/08_Ocean_Coral_Fitness_Energy_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/08_Ocean_Coral_Fitness_Energy.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/08_Ocean_Coral_Fitness_Energy.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/08_Ocean_Coral_Fitness_Energy_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 9,
+      "category": "Core Collection (#01-#60)",
+      "stem": "09_Matcha_Cafe_Daily_Routine",
+      "editions": {
+        "pro_macro": "templates/pro_macro/09_Matcha_Cafe_Daily_Routine_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/09_Matcha_Cafe_Daily_Routine.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/09_Matcha_Cafe_Daily_Routine.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/09_Matcha_Cafe_Daily_Routine_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 10,
+      "category": "Core Collection (#01-#60)",
+      "stem": "10_Aurora_Glow_RPG_Quest_Tracker",
+      "editions": {
+        "pro_macro": "templates/pro_macro/10_Aurora_Glow_RPG_Quest_Tracker_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/10_Aurora_Glow_RPG_Quest_Tracker.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/10_Aurora_Glow_RPG_Quest_Tracker.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/10_Aurora_Glow_RPG_Quest_Tracker_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 11,
+      "category": "Core Collection (#01-#60)",
+      "stem": "11_Velvet_Rose_Garden",
+      "editions": {
+        "pro_macro": "templates/pro_macro/11_Velvet_Rose_Garden_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/11_Velvet_Rose_Garden.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/11_Velvet_Rose_Garden.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/11_Velvet_Rose_Garden_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 12,
+      "category": "Core Collection (#01-#60)",
+      "stem": "12_Blue_Tulip_Mint_Breeze",
+      "editions": {
+        "pro_macro": "templates/pro_macro/12_Blue_Tulip_Mint_Breeze_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/12_Blue_Tulip_Mint_Breeze.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/12_Blue_Tulip_Mint_Breeze.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/12_Blue_Tulip_Mint_Breeze_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 13,
+      "category": "Core Collection (#01-#60)",
+      "stem": "13_Buttercream_Blossom_Bars",
+      "editions": {
+        "pro_macro": "templates/pro_macro/13_Buttercream_Blossom_Bars_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/13_Buttercream_Blossom_Bars.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/13_Buttercream_Blossom_Bars.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/13_Buttercream_Blossom_Bars_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 14,
+      "category": "Core Collection (#01-#60)",
+      "stem": "14_Emerald_Forest_Gold_Stars",
+      "editions": {
+        "pro_macro": "templates/pro_macro/14_Emerald_Forest_Gold_Stars_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/14_Emerald_Forest_Gold_Stars.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/14_Emerald_Forest_Gold_Stars.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/14_Emerald_Forest_Gold_Stars_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 15,
+      "category": "Core Collection (#01-#60)",
+      "stem": "15_Mocha_Rose_Terracotta_Sunflower",
+      "editions": {
+        "pro_macro": "templates/pro_macro/15_Mocha_Rose_Terracotta_Sunflower_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/15_Mocha_Rose_Terracotta_Sunflower.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/15_Mocha_Rose_Terracotta_Sunflower.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/15_Mocha_Rose_Terracotta_Sunflower_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 16,
+      "category": "Core Collection (#01-#60)",
+      "stem": "16_Dream_Home_Architect_Builder",
+      "editions": {
+        "pro_macro": "templates/pro_macro/16_Dream_Home_Architect_Builder_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/16_Dream_Home_Architect_Builder.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/16_Dream_Home_Architect_Builder.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/16_Dream_Home_Architect_Builder_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 17,
+      "category": "Core Collection (#01-#60)",
+      "stem": "17_Wildflower_Bloom_Daily_Mood",
+      "editions": {
+        "pro_macro": "templates/pro_macro/17_Wildflower_Bloom_Daily_Mood_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/17_Wildflower_Bloom_Daily_Mood.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/17_Wildflower_Bloom_Daily_Mood.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/17_Wildflower_Bloom_Daily_Mood_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 18,
+      "category": "Core Collection (#01-#60)",
+      "stem": "18_Plum_Oak_Master_Suite",
+      "editions": {
+        "pro_macro": "templates/pro_macro/18_Plum_Oak_Master_Suite_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/18_Plum_Oak_Master_Suite.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/18_Plum_Oak_Master_Suite.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/18_Plum_Oak_Master_Suite_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 19,
+      "category": "Core Collection (#01-#60)",
+      "stem": "19_Meadow_Emerald_Sunflower",
+      "editions": {
+        "pro_macro": "templates/pro_macro/19_Meadow_Emerald_Sunflower_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/19_Meadow_Emerald_Sunflower.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/19_Meadow_Emerald_Sunflower.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/19_Meadow_Emerald_Sunflower_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 20,
+      "category": "Core Collection (#01-#60)",
+      "stem": "20_Cream_Alpaca_Cozy_Budget",
+      "editions": {
+        "pro_macro": "templates/pro_macro/20_Cream_Alpaca_Cozy_Budget_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/20_Cream_Alpaca_Cozy_Budget.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/20_Cream_Alpaca_Cozy_Budget.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/20_Cream_Alpaca_Cozy_Budget_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 21,
+      "category": "Core Collection (#01-#60)",
+      "stem": "21_Blush_Alpaca_Flower_Crown",
+      "editions": {
+        "pro_macro": "templates/pro_macro/21_Blush_Alpaca_Flower_Crown_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/21_Blush_Alpaca_Flower_Crown.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/21_Blush_Alpaca_Flower_Crown.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/21_Blush_Alpaca_Flower_Crown_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 22,
+      "category": "Core Collection (#01-#60)",
+      "stem": "22_Matcha_Alpaca_Meadow",
+      "editions": {
+        "pro_macro": "templates/pro_macro/22_Matcha_Alpaca_Meadow_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/22_Matcha_Alpaca_Meadow.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/22_Matcha_Alpaca_Meadow.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/22_Matcha_Alpaca_Meadow_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 23,
+      "category": "Core Collection (#01-#60)",
+      "stem": "23_Bamboo_Panda_Zen_Garden",
+      "editions": {
+        "pro_macro": "templates/pro_macro/23_Bamboo_Panda_Zen_Garden_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/23_Bamboo_Panda_Zen_Garden.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/23_Bamboo_Panda_Zen_Garden.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/23_Bamboo_Panda_Zen_Garden_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 24,
+      "category": "Core Collection (#01-#60)",
+      "stem": "24_Royal_Cat_Saving_Cash",
+      "editions": {
+        "pro_macro": "templates/pro_macro/24_Royal_Cat_Saving_Cash_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/24_Royal_Cat_Saving_Cash.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/24_Royal_Cat_Saving_Cash.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/24_Royal_Cat_Saving_Cash_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 25,
+      "category": "Core Collection (#01-#60)",
+      "stem": "25_Ginger_Kitten_Basket_Routine",
+      "editions": {
+        "pro_macro": "templates/pro_macro/25_Ginger_Kitten_Basket_Routine_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/25_Ginger_Kitten_Basket_Routine.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/25_Ginger_Kitten_Basket_Routine.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/25_Ginger_Kitten_Basket_Routine_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 26,
+      "category": "Core Collection (#01-#60)",
+      "stem": "26_Pastel_Purple_Royal_Cat",
+      "editions": {
+        "pro_macro": "templates/pro_macro/26_Pastel_Purple_Royal_Cat_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/26_Pastel_Purple_Royal_Cat.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/26_Pastel_Purple_Royal_Cat.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/26_Pastel_Purple_Royal_Cat_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 27,
+      "category": "Core Collection (#01-#60)",
+      "stem": "27_Hatching_Chick_Icon_Studio",
+      "editions": {
+        "pro_macro": "templates/pro_macro/27_Hatching_Chick_Icon_Studio_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/27_Hatching_Chick_Icon_Studio.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/27_Hatching_Chick_Icon_Studio.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/27_Hatching_Chick_Icon_Studio_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 28,
+      "category": "Core Collection (#01-#60)",
+      "stem": "28_Cotton_Candy_Jar_Sweet",
+      "editions": {
+        "pro_macro": "templates/pro_macro/28_Cotton_Candy_Jar_Sweet_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/28_Cotton_Candy_Jar_Sweet.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/28_Cotton_Candy_Jar_Sweet.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/28_Cotton_Candy_Jar_Sweet_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 29,
+      "category": "Core Collection (#01-#60)",
+      "stem": "29_Watercolor_Rose_Bouquet",
+      "editions": {
+        "pro_macro": "templates/pro_macro/29_Watercolor_Rose_Bouquet_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/29_Watercolor_Rose_Bouquet.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/29_Watercolor_Rose_Bouquet.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/29_Watercolor_Rose_Bouquet_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 30,
+      "category": "Core Collection (#01-#60)",
+      "stem": "30_Shiba_Inu_Happy_Bork",
+      "editions": {
+        "pro_macro": "templates/pro_macro/30_Shiba_Inu_Happy_Bork_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/30_Shiba_Inu_Happy_Bork.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/30_Shiba_Inu_Happy_Bork.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/30_Shiba_Inu_Happy_Bork_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 31,
+      "category": "Core Collection (#01-#60)",
+      "stem": "31_Akita_Inu_Snow_Loyal",
+      "editions": {
+        "pro_macro": "templates/pro_macro/31_Akita_Inu_Snow_Loyal_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/31_Akita_Inu_Snow_Loyal.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/31_Akita_Inu_Snow_Loyal.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/31_Akita_Inu_Snow_Loyal_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 32,
+      "category": "Core Collection (#01-#60)",
+      "stem": "32_Sakura_Blossom_Minimalist",
+      "editions": {
+        "pro_macro": "templates/pro_macro/32_Sakura_Blossom_Minimalist_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/32_Sakura_Blossom_Minimalist.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/32_Sakura_Blossom_Minimalist.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/32_Sakura_Blossom_Minimalist_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 33,
+      "category": "Core Collection (#01-#60)",
+      "stem": "33_Peach_Mochi_Cat_Mood_Suite",
+      "editions": {
+        "pro_macro": "templates/pro_macro/33_Peach_Mochi_Cat_Mood_Suite_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/33_Peach_Mochi_Cat_Mood_Suite.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/33_Peach_Mochi_Cat_Mood_Suite.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/33_Peach_Mochi_Cat_Mood_Suite_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 34,
+      "category": "Core Collection (#01-#60)",
+      "stem": "34_Fluffy_Bunny_Sticker_Pop",
+      "editions": {
+        "pro_macro": "templates/pro_macro/34_Fluffy_Bunny_Sticker_Pop_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/34_Fluffy_Bunny_Sticker_Pop.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/34_Fluffy_Bunny_Sticker_Pop.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/34_Fluffy_Bunny_Sticker_Pop_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 35,
+      "category": "Core Collection (#01-#60)",
+      "stem": "35_Milk_Mocha_Bear_Sweet_Love",
+      "editions": {
+        "pro_macro": "templates/pro_macro/35_Milk_Mocha_Bear_Sweet_Love_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/35_Milk_Mocha_Bear_Sweet_Love.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/35_Milk_Mocha_Bear_Sweet_Love.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/35_Milk_Mocha_Bear_Sweet_Love_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 36,
+      "category": "Core Collection (#01-#60)",
+      "stem": "36_Digimon_Veemon_Miracle",
+      "editions": {
+        "pro_macro": "templates/pro_macro/36_Digimon_Veemon_Miracle_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/36_Digimon_Veemon_Miracle.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/36_Digimon_Veemon_Miracle.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/36_Digimon_Veemon_Miracle_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 37,
+      "category": "Core Collection (#01-#60)",
+      "stem": "37_Digimon_Agumon_Courage",
+      "editions": {
+        "pro_macro": "templates/pro_macro/37_Digimon_Agumon_Courage_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/37_Digimon_Agumon_Courage.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/37_Digimon_Agumon_Courage.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/37_Digimon_Agumon_Courage_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 38,
+      "category": "Core Collection (#01-#60)",
+      "stem": "38_Digimon_Gatomon_Light",
+      "editions": {
+        "pro_macro": "templates/pro_macro/38_Digimon_Gatomon_Light_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/38_Digimon_Gatomon_Light.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/38_Digimon_Gatomon_Light.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/38_Digimon_Gatomon_Light_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 39,
+      "category": "Core Collection (#01-#60)",
+      "stem": "39_Digimon_Gabumon_Friendship",
+      "editions": {
+        "pro_macro": "templates/pro_macro/39_Digimon_Gabumon_Friendship_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/39_Digimon_Gabumon_Friendship.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/39_Digimon_Gabumon_Friendship.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/39_Digimon_Gabumon_Friendship_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 40,
+      "category": "Core Collection (#01-#60)",
+      "stem": "40_Digimon_Piyomon_Love",
+      "editions": {
+        "pro_macro": "templates/pro_macro/40_Digimon_Piyomon_Love_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/40_Digimon_Piyomon_Love.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/40_Digimon_Piyomon_Love.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/40_Digimon_Piyomon_Love_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 41,
+      "category": "Core Collection (#01-#60)",
+      "stem": "41_Digimon_Patamon_Mythical",
+      "editions": {
+        "pro_macro": "templates/pro_macro/41_Digimon_Patamon_Mythical_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/41_Digimon_Patamon_Mythical.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/41_Digimon_Patamon_Mythical.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/41_Digimon_Patamon_Mythical_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 42,
+      "category": "Core Collection (#01-#60)",
+      "stem": "42_Digimon_Palmon_Rose",
+      "editions": {
+        "pro_macro": "templates/pro_macro/42_Digimon_Palmon_Rose_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/42_Digimon_Palmon_Rose.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/42_Digimon_Palmon_Rose.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/42_Digimon_Palmon_Rose_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 43,
+      "category": "Core Collection (#01-#60)",
+      "stem": "43_Digimon_Gomamon_Arctic",
+      "editions": {
+        "pro_macro": "templates/pro_macro/43_Digimon_Gomamon_Arctic_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/43_Digimon_Gomamon_Arctic.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/43_Digimon_Gomamon_Arctic.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/43_Digimon_Gomamon_Arctic_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 44,
+      "category": "Core Collection (#01-#60)",
+      "stem": "44_Digimon_Guilmon_Crimson",
+      "editions": {
+        "pro_macro": "templates/pro_macro/44_Digimon_Guilmon_Crimson_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/44_Digimon_Guilmon_Crimson.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/44_Digimon_Guilmon_Crimson.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/44_Digimon_Guilmon_Crimson_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 45,
+      "category": "Core Collection (#01-#60)",
+      "stem": "45_Digimon_Terriermon_Mint",
+      "editions": {
+        "pro_macro": "templates/pro_macro/45_Digimon_Terriermon_Mint_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/45_Digimon_Terriermon_Mint.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/45_Digimon_Terriermon_Mint.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/45_Digimon_Terriermon_Mint_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 46,
+      "category": "Core Collection (#01-#60)",
+      "stem": "46_Digimon_Renamon_Kuzuhamon",
+      "editions": {
+        "pro_macro": "templates/pro_macro/46_Digimon_Renamon_Kuzuhamon_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/46_Digimon_Renamon_Kuzuhamon.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/46_Digimon_Renamon_Kuzuhamon.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/46_Digimon_Renamon_Kuzuhamon_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 47,
+      "category": "Core Collection (#01-#60)",
+      "stem": "47_Digimon_Tentomon_Electro",
+      "editions": {
+        "pro_macro": "templates/pro_macro/47_Digimon_Tentomon_Electro_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/47_Digimon_Tentomon_Electro.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/47_Digimon_Tentomon_Electro.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/47_Digimon_Tentomon_Electro_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 48,
+      "category": "Core Collection (#01-#60)",
+      "stem": "48_Capybara_Avocado_Zen",
+      "editions": {
+        "pro_macro": "templates/pro_macro/48_Capybara_Avocado_Zen_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/48_Capybara_Avocado_Zen.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/48_Capybara_Avocado_Zen.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/48_Capybara_Avocado_Zen_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 49,
+      "category": "Core Collection (#01-#60)",
+      "stem": "49_Capybara_Yuzu_Onsen_Spa",
+      "editions": {
+        "pro_macro": "templates/pro_macro/49_Capybara_Yuzu_Onsen_Spa_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/49_Capybara_Yuzu_Onsen_Spa.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/49_Capybara_Yuzu_Onsen_Spa.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/49_Capybara_Yuzu_Onsen_Spa_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 50,
+      "category": "Core Collection (#01-#60)",
+      "stem": "50_Capybara_Pip_Puddle_Besties",
+      "editions": {
+        "pro_macro": "templates/pro_macro/50_Capybara_Pip_Puddle_Besties_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/50_Capybara_Pip_Puddle_Besties.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/50_Capybara_Pip_Puddle_Besties.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/50_Capybara_Pip_Puddle_Besties_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 51,
+      "category": "Core Collection (#01-#60)",
+      "stem": "51_Capybara_Boba_Lily_Pond",
+      "editions": {
+        "pro_macro": "templates/pro_macro/51_Capybara_Boba_Lily_Pond_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/51_Capybara_Boba_Lily_Pond.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/51_Capybara_Boba_Lily_Pond.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/51_Capybara_Boba_Lily_Pond_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 52,
+      "category": "Core Collection (#01-#60)",
+      "stem": "52_Capybara_Bookworm_Study",
+      "editions": {
+        "pro_macro": "templates/pro_macro/52_Capybara_Bookworm_Study_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/52_Capybara_Bookworm_Study.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/52_Capybara_Bookworm_Study.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/52_Capybara_Bookworm_Study_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 53,
+      "category": "Core Collection (#01-#60)",
+      "stem": "53_Capybara_Lofi_Picnic_Beats",
+      "editions": {
+        "pro_macro": "templates/pro_macro/53_Capybara_Lofi_Picnic_Beats_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/53_Capybara_Lofi_Picnic_Beats.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/53_Capybara_Lofi_Picnic_Beats.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/53_Capybara_Lofi_Picnic_Beats_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 54,
+      "category": "Core Collection (#01-#60)",
+      "stem": "54_Capybara_Foodie_Snack_Club",
+      "editions": {
+        "pro_macro": "templates/pro_macro/54_Capybara_Foodie_Snack_Club_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/54_Capybara_Foodie_Snack_Club.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/54_Capybara_Foodie_Snack_Club.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/54_Capybara_Foodie_Snack_Club_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 55,
+      "category": "Core Collection (#01-#60)",
+      "stem": "55_Capybara_Dino_Hoodie_Play",
+      "editions": {
+        "pro_macro": "templates/pro_macro/55_Capybara_Dino_Hoodie_Play_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/55_Capybara_Dino_Hoodie_Play.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/55_Capybara_Dino_Hoodie_Play.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/55_Capybara_Dino_Hoodie_Play_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 56,
+      "category": "Core Collection (#01-#60)",
+      "stem": "56_Capybara_Apple_Orchard_Sweet",
+      "editions": {
+        "pro_macro": "templates/pro_macro/56_Capybara_Apple_Orchard_Sweet_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/56_Capybara_Apple_Orchard_Sweet.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/56_Capybara_Apple_Orchard_Sweet.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/56_Capybara_Apple_Orchard_Sweet_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 57,
+      "category": "Core Collection (#01-#60)",
+      "stem": "57_Capybara_Pink_Cloud_Chill",
+      "editions": {
+        "pro_macro": "templates/pro_macro/57_Capybara_Pink_Cloud_Chill_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/57_Capybara_Pink_Cloud_Chill.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/57_Capybara_Pink_Cloud_Chill.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/57_Capybara_Pink_Cloud_Chill_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 58,
+      "category": "Core Collection (#01-#60)",
+      "stem": "58_Capybara_Fairy_Party_Wish",
+      "editions": {
+        "pro_macro": "templates/pro_macro/58_Capybara_Fairy_Party_Wish_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/58_Capybara_Fairy_Party_Wish.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/58_Capybara_Fairy_Party_Wish.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/58_Capybara_Fairy_Party_Wish_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 59,
+      "category": "Core Collection (#01-#60)",
+      "stem": "59_Capybara_SelfCare_GlowUp",
+      "editions": {
+        "pro_macro": "templates/pro_macro/59_Capybara_SelfCare_GlowUp_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/59_Capybara_SelfCare_GlowUp.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/59_Capybara_SelfCare_GlowUp.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/59_Capybara_SelfCare_GlowUp_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 60,
+      "category": "Core Collection (#01-#60)",
+      "stem": "60_Capybara_Snapshot_Traveler",
+      "editions": {
+        "pro_macro": "templates/pro_macro/60_Capybara_Snapshot_Traveler_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/60_Capybara_Snapshot_Traveler.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/60_Capybara_Snapshot_Traveler.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/60_Capybara_Snapshot_Traveler_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 61,
+      "category": "Loopy Collection (#61-#70)",
+      "stem": "61_Loopy_Red_Bow_Glow_Up",
+      "editions": {
+        "pro_macro": "templates/pro_macro/61_Loopy_Red_Bow_Glow_Up_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/61_Loopy_Red_Bow_Glow_Up.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/61_Loopy_Red_Bow_Glow_Up.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/61_Loopy_Red_Bow_Glow_Up_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 62,
+      "category": "Loopy Collection (#61-#70)",
+      "stem": "62_Loopy_Taiyaki_Street_Snack",
+      "editions": {
+        "pro_macro": "templates/pro_macro/62_Loopy_Taiyaki_Street_Snack_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/62_Loopy_Taiyaki_Street_Snack.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/62_Loopy_Taiyaki_Street_Snack.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/62_Loopy_Taiyaki_Street_Snack_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 63,
+      "category": "Loopy Collection (#61-#70)",
+      "stem": "63_Loopy_Piggy_Dessert_Cafe",
+      "editions": {
+        "pro_macro": "templates/pro_macro/63_Loopy_Piggy_Dessert_Cafe_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/63_Loopy_Piggy_Dessert_Cafe.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/63_Loopy_Piggy_Dessert_Cafe.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/63_Loopy_Piggy_Dessert_Cafe_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 64,
+      "category": "Loopy Collection (#61-#70)",
+      "stem": "64_Loopy_Sauna_Sheep_Detox",
+      "editions": {
+        "pro_macro": "templates/pro_macro/64_Loopy_Sauna_Sheep_Detox_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/64_Loopy_Sauna_Sheep_Detox.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/64_Loopy_Sauna_Sheep_Detox.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/64_Loopy_Sauna_Sheep_Detox_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 65,
+      "category": "Loopy Collection (#61-#70)",
+      "stem": "65_Loopy_Honey_Bee_KPI",
+      "editions": {
+        "pro_macro": "templates/pro_macro/65_Loopy_Honey_Bee_KPI_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/65_Loopy_Honey_Bee_KPI.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/65_Loopy_Honey_Bee_KPI.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/65_Loopy_Honey_Bee_KPI_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 66,
+      "category": "Loopy Collection (#61-#70)",
+      "stem": "66_Loopy_Poolside_Duck_Chill",
+      "editions": {
+        "pro_macro": "templates/pro_macro/66_Loopy_Poolside_Duck_Chill_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/66_Loopy_Poolside_Duck_Chill.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/66_Loopy_Poolside_Duck_Chill.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/66_Loopy_Poolside_Duck_Chill_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 67,
+      "category": "Loopy Collection (#61-#70)",
+      "stem": "67_Loopy_Fluffy_Commuter_Diary",
+      "editions": {
+        "pro_macro": "templates/pro_macro/67_Loopy_Fluffy_Commuter_Diary_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/67_Loopy_Fluffy_Commuter_Diary.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/67_Loopy_Fluffy_Commuter_Diary.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/67_Loopy_Fluffy_Commuter_Diary_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 68,
+      "category": "Loopy Collection (#61-#70)",
+      "stem": "68_Loopy_Panda_Zen_Study",
+      "editions": {
+        "pro_macro": "templates/pro_macro/68_Loopy_Panda_Zen_Study_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/68_Loopy_Panda_Zen_Study.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/68_Loopy_Panda_Zen_Study.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/68_Loopy_Panda_Zen_Study_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 69,
+      "category": "Loopy Collection (#61-#70)",
+      "stem": "69_Loopy_Ruffle_Sleep_Routine",
+      "editions": {
+        "pro_macro": "templates/pro_macro/69_Loopy_Ruffle_Sleep_Routine_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/69_Loopy_Ruffle_Sleep_Routine.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/69_Loopy_Ruffle_Sleep_Routine.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/69_Loopy_Ruffle_Sleep_Routine_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 70,
+      "category": "Loopy Collection (#61-#70)",
+      "stem": "70_Loopy_Hair_Roller_GRWM",
+      "editions": {
+        "pro_macro": "templates/pro_macro/70_Loopy_Hair_Roller_GRWM_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/70_Loopy_Hair_Roller_GRWM.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/70_Loopy_Hair_Roller_GRWM.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/70_Loopy_Hair_Roller_GRWM_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 71,
+      "category": "Lotso Collection (#71-#80)",
+      "stem": "71_Lotso_Strawberry_Harvest",
+      "editions": {
+        "pro_macro": "templates/pro_macro/71_Lotso_Strawberry_Harvest_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/71_Lotso_Strawberry_Harvest.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/71_Lotso_Strawberry_Harvest.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/71_Lotso_Strawberry_Harvest_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 72,
+      "category": "Lotso Collection (#71-#80)",
+      "stem": "72_Lotso_Strawberry_Milk_Cafe",
+      "editions": {
+        "pro_macro": "templates/pro_macro/72_Lotso_Strawberry_Milk_Cafe_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/72_Lotso_Strawberry_Milk_Cafe.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/72_Lotso_Strawberry_Milk_Cafe.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/72_Lotso_Strawberry_Milk_Cafe_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 73,
+      "category": "Lotso Collection (#71-#80)",
+      "stem": "73_Lotso_Berry_Flower_Crown",
+      "editions": {
+        "pro_macro": "templates/pro_macro/73_Lotso_Berry_Flower_Crown_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/73_Lotso_Berry_Flower_Crown.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/73_Lotso_Berry_Flower_Crown.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/73_Lotso_Berry_Flower_Crown_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 74,
+      "category": "Lotso Collection (#71-#80)",
+      "stem": "74_Lotso_Overalls_Toy_Workshop",
+      "editions": {
+        "pro_macro": "templates/pro_macro/74_Lotso_Overalls_Toy_Workshop_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/74_Lotso_Overalls_Toy_Workshop.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/74_Lotso_Overalls_Toy_Workshop.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/74_Lotso_Overalls_Toy_Workshop_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 75,
+      "category": "Lotso Collection (#71-#80)",
+      "stem": "75_Lotso_LoFi_Earphones_Flow",
+      "editions": {
+        "pro_macro": "templates/pro_macro/75_Lotso_LoFi_Earphones_Flow_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/75_Lotso_LoFi_Earphones_Flow.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/75_Lotso_LoFi_Earphones_Flow.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/75_Lotso_LoFi_Earphones_Flow_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 76,
+      "category": "Lotso Collection (#71-#80)",
+      "stem": "76_Lotso_Mood_Detox_Comic",
+      "editions": {
+        "pro_macro": "templates/pro_macro/76_Lotso_Mood_Detox_Comic_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/76_Lotso_Mood_Detox_Comic.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/76_Lotso_Mood_Detox_Comic.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/76_Lotso_Mood_Detox_Comic_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 77,
+      "category": "Lotso Collection (#71-#80)",
+      "stem": "77_Lotso_Floral_Sweet_Dreams",
+      "editions": {
+        "pro_macro": "templates/pro_macro/77_Lotso_Floral_Sweet_Dreams_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/77_Lotso_Floral_Sweet_Dreams.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/77_Lotso_Floral_Sweet_Dreams.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/77_Lotso_Floral_Sweet_Dreams_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 78,
+      "category": "Lotso Collection (#71-#80)",
+      "stem": "78_Lotso_Daisy_Cheek_Glow",
+      "editions": {
+        "pro_macro": "templates/pro_macro/78_Lotso_Daisy_Cheek_Glow_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/78_Lotso_Daisy_Cheek_Glow.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/78_Lotso_Daisy_Cheek_Glow.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/78_Lotso_Daisy_Cheek_Glow_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 79,
+      "category": "Lotso Collection (#71-#80)",
+      "stem": "79_Lotso_Bunny_Headband_Selfcare",
+      "editions": {
+        "pro_macro": "templates/pro_macro/79_Lotso_Bunny_Headband_Selfcare_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/79_Lotso_Bunny_Headband_Selfcare.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/79_Lotso_Bunny_Headband_Selfcare.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/79_Lotso_Bunny_Headband_Selfcare_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 80,
+      "category": "Lotso Collection (#71-#80)",
+      "stem": "80_Lotso_Berry_Gift_Box_Party",
+      "editions": {
+        "pro_macro": "templates/pro_macro/80_Lotso_Berry_Gift_Box_Party_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/80_Lotso_Berry_Gift_Box_Party.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/80_Lotso_Berry_Gift_Box_Party.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/80_Lotso_Berry_Gift_Box_Party_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 81,
+      "category": "Holiday Special (#81-#95)",
+      "stem": "81_Christmas_Tree_Glow",
+      "editions": {
+        "pro_macro": "templates/pro_macro/81_Christmas_Tree_Glow_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/81_Christmas_Tree_Glow.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/81_Christmas_Tree_Glow.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/81_Christmas_Tree_Glow_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 82,
+      "category": "Holiday Special (#81-#95)",
+      "stem": "82_Cozy_Snowman_Build",
+      "editions": {
+        "pro_macro": "templates/pro_macro/82_Cozy_Snowman_Build_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/82_Cozy_Snowman_Build.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/82_Cozy_Snowman_Build.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/82_Cozy_Snowman_Build_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 83,
+      "category": "Holiday Special (#81-#95)",
+      "stem": "83_Gingerbread_Bakery",
+      "editions": {
+        "pro_macro": "templates/pro_macro/83_Gingerbread_Bakery_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/83_Gingerbread_Bakery.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/83_Gingerbread_Bakery.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/83_Gingerbread_Bakery_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 84,
+      "category": "Holiday Special (#81-#95)",
+      "stem": "84_Santa_Gift_Delivery",
+      "editions": {
+        "pro_macro": "templates/pro_macro/84_Santa_Gift_Delivery_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/84_Santa_Gift_Delivery.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/84_Santa_Gift_Delivery.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/84_Santa_Gift_Delivery_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 85,
+      "category": "Holiday Special (#81-#95)",
+      "stem": "85_Winter_Hot_Cocoa_Cafe",
+      "editions": {
+        "pro_macro": "templates/pro_macro/85_Winter_Hot_Cocoa_Cafe_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/85_Winter_Hot_Cocoa_Cafe.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/85_Winter_Hot_Cocoa_Cafe.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/85_Winter_Hot_Cocoa_Cafe_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 86,
+      "category": "Holiday Special (#81-#95)",
+      "stem": "86_Reindeer_Bell_Parade",
+      "editions": {
+        "pro_macro": "templates/pro_macro/86_Reindeer_Bell_Parade_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/86_Reindeer_Bell_Parade.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/86_Reindeer_Bell_Parade.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/86_Reindeer_Bell_Parade_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 87,
+      "category": "Holiday Special (#81-#95)",
+      "stem": "87_Christmas_Snow_Village",
+      "editions": {
+        "pro_macro": "templates/pro_macro/87_Christmas_Snow_Village_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/87_Christmas_Snow_Village.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/87_Christmas_Snow_Village.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/87_Christmas_Snow_Village_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 88,
+      "category": "Holiday Special (#81-#95)",
+      "stem": "88_Christmas_Wreath_Candle",
+      "editions": {
+        "pro_macro": "templates/pro_macro/88_Christmas_Wreath_Candle_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/88_Christmas_Wreath_Candle.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/88_Christmas_Wreath_Candle.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/88_Christmas_Wreath_Candle_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 89,
+      "category": "Holiday Special (#81-#95)",
+      "stem": "89_Fireworks_Countdown",
+      "editions": {
+        "pro_macro": "templates/pro_macro/89_Fireworks_Countdown_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/89_Fireworks_Countdown.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/89_Fireworks_Countdown.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/89_Fireworks_Countdown_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 90,
+      "category": "Holiday Special (#81-#95)",
+      "stem": "90_Lucky_Red_Envelope",
+      "editions": {
+        "pro_macro": "templates/pro_macro/90_Lucky_Red_Envelope_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/90_Lucky_Red_Envelope.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/90_Lucky_Red_Envelope.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/90_Lucky_Red_Envelope_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 91,
+      "category": "Holiday Special (#81-#95)",
+      "stem": "91_Maneki_Neko_Fortune",
+      "editions": {
+        "pro_macro": "templates/pro_macro/91_Maneki_Neko_Fortune_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/91_Maneki_Neko_Fortune.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/91_Maneki_Neko_Fortune.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/91_Maneki_Neko_Fortune_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 92,
+      "category": "Holiday Special (#81-#95)",
+      "stem": "92_Sakura_Blossom_New_Year",
+      "editions": {
+        "pro_macro": "templates/pro_macro/92_Sakura_Blossom_New_Year_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/92_Sakura_Blossom_New_Year.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/92_Sakura_Blossom_New_Year.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/92_Sakura_Blossom_New_Year_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 93,
+      "category": "Holiday Special (#81-#95)",
+      "stem": "93_Daruma_Wish_Goal",
+      "editions": {
+        "pro_macro": "templates/pro_macro/93_Daruma_Wish_Goal_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/93_Daruma_Wish_Goal.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/93_Daruma_Wish_Goal.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/93_Daruma_Wish_Goal_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 94,
+      "category": "Holiday Special (#81-#95)",
+      "stem": "94_Cozy_Tea_New_Year_Mochi",
+      "editions": {
+        "pro_macro": "templates/pro_macro/94_Cozy_Tea_New_Year_Mochi_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/94_Cozy_Tea_New_Year_Mochi.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/94_Cozy_Tea_New_Year_Mochi.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/94_Cozy_Tea_New_Year_Mochi_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 95,
+      "category": "Holiday Special (#81-#95)",
+      "stem": "95_New_Year_Festival_Lantern",
+      "editions": {
+        "pro_macro": "templates/pro_macro/95_New_Year_Festival_Lantern_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/95_New_Year_Festival_Lantern.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/95_New_Year_Festival_Lantern.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/95_New_Year_Festival_Lantern_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 96,
+      "category": "Chiikawa Vocabulary (#96-#100)",
+      "stem": "96_Chiikawa_SRS_Daily_Vocab",
+      "editions": {
+        "pro_macro": "templates/pro_macro/96_Chiikawa_SRS_Daily_Vocab_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/96_Chiikawa_SRS_Daily_Vocab.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/96_Chiikawa_SRS_Daily_Vocab.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/96_Chiikawa_SRS_Daily_Vocab_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 97,
+      "category": "Chiikawa Vocabulary (#96-#100)",
+      "stem": "97_Hachiware_IELTS_Academic_Vocab",
+      "editions": {
+        "pro_macro": "templates/pro_macro/97_Hachiware_IELTS_Academic_Vocab_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/97_Hachiware_IELTS_Academic_Vocab.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/97_Hachiware_IELTS_Academic_Vocab.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/97_Hachiware_IELTS_Academic_Vocab_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 98,
+      "category": "Chiikawa Vocabulary (#96-#100)",
+      "stem": "98_Usagi_Flashcard_Quiz_Speaking",
+      "editions": {
+        "pro_macro": "templates/pro_macro/98_Usagi_Flashcard_Quiz_Speaking_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/98_Usagi_Flashcard_Quiz_Speaking.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/98_Usagi_Flashcard_Quiz_Speaking.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/98_Usagi_Flashcard_Quiz_Speaking_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 99,
+      "category": "Chiikawa Vocabulary (#96-#100)",
+      "stem": "99_Momonga_MultiLang_Media_Vocab",
+      "editions": {
+        "pro_macro": "templates/pro_macro/99_Momonga_MultiLang_Media_Vocab_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/99_Momonga_MultiLang_Media_Vocab.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/99_Momonga_MultiLang_Media_Vocab.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/99_Momonga_MultiLang_Media_Vocab_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 100,
+      "category": "Chiikawa Vocabulary (#96-#100)",
+      "stem": "100_Chiikawa_Exam_Sprint_MistakeBank",
+      "editions": {
+        "pro_macro": "templates/pro_macro/100_Chiikawa_Exam_Sprint_MistakeBank_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/100_Chiikawa_Exam_Sprint_MistakeBank.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/100_Chiikawa_Exam_Sprint_MistakeBank.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/100_Chiikawa_Exam_Sprint_MistakeBank_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 101,
+      "category": "Bonus Meme Edition (#101)",
+      "stem": "101_Shota_Sassy_Meme_Cat",
+      "editions": {
+        "pro_macro": "templates/pro_macro/101_Shota_Sassy_Meme_Cat_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/101_Shota_Sassy_Meme_Cat.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/101_Shota_Sassy_Meme_Cat.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/101_Shota_Sassy_Meme_Cat_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 102,
+      "category": "Chiikawa Grand Finale (#102-#110)",
+      "stem": "102_Chiikawa_Cloud_Dreamland",
+      "editions": {
+        "pro_macro": "templates/pro_macro/102_Chiikawa_Cloud_Dreamland_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/102_Chiikawa_Cloud_Dreamland.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/102_Chiikawa_Cloud_Dreamland.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/102_Chiikawa_Cloud_Dreamland_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 103,
+      "category": "Chiikawa Grand Finale (#102-#110)",
+      "stem": "103_Hachiware_Starry_Midnight",
+      "editions": {
+        "pro_macro": "templates/pro_macro/103_Hachiware_Starry_Midnight_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/103_Hachiware_Starry_Midnight.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/103_Hachiware_Starry_Midnight.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/103_Hachiware_Starry_Midnight_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 104,
+      "category": "Chiikawa Grand Finale (#102-#110)",
+      "stem": "104_Usagi_Yaha_PopArt_Arcade",
+      "editions": {
+        "pro_macro": "templates/pro_macro/104_Usagi_Yaha_PopArt_Arcade_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/104_Usagi_Yaha_PopArt_Arcade.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/104_Usagi_Yaha_PopArt_Arcade.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/104_Usagi_Yaha_PopArt_Arcade_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 105,
+      "category": "Chiikawa Grand Finale (#102-#110)",
+      "stem": "105_Momonga_Velvet_Berry_Y2K",
+      "editions": {
+        "pro_macro": "templates/pro_macro/105_Momonga_Velvet_Berry_Y2K_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/105_Momonga_Velvet_Berry_Y2K.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/105_Momonga_Velvet_Berry_Y2K.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/105_Momonga_Velvet_Berry_Y2K_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 106,
+      "category": "Chiikawa Grand Finale (#102-#110)",
+      "stem": "106_Kurimanju_Golden_Sunset",
+      "editions": {
+        "pro_macro": "templates/pro_macro/106_Kurimanju_Golden_Sunset_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/106_Kurimanju_Golden_Sunset.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/106_Kurimanju_Golden_Sunset.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/106_Kurimanju_Golden_Sunset_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 107,
+      "category": "Chiikawa Grand Finale (#102-#110)",
+      "stem": "107_Rakko_Royal_Chronicle",
+      "editions": {
+        "pro_macro": "templates/pro_macro/107_Rakko_Royal_Chronicle_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/107_Rakko_Royal_Chronicle.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/107_Rakko_Royal_Chronicle.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/107_Rakko_Royal_Chronicle_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 108,
+      "category": "Chiikawa Grand Finale (#102-#110)",
+      "stem": "108_Shisa_Okinawa_Beach",
+      "editions": {
+        "pro_macro": "templates/pro_macro/108_Shisa_Okinawa_Beach_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/108_Shisa_Okinawa_Beach.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/108_Shisa_Okinawa_Beach.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/108_Shisa_Okinawa_Beach_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 109,
+      "category": "Chiikawa Grand Finale (#102-#110)",
+      "stem": "109_Kani_Vintage_Manga_Studio",
+      "editions": {
+        "pro_macro": "templates/pro_macro/109_Kani_Vintage_Manga_Studio_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/109_Kani_Vintage_Manga_Studio.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/109_Kani_Vintage_Manga_Studio.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/109_Kani_Vintage_Manga_Studio_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 110,
+      "category": "Chiikawa Grand Finale (#102-#110)",
+      "stem": "110_Chiikawa_AllStars_Grand_Finale",
+      "editions": {
+        "pro_macro": "templates/pro_macro/110_Chiikawa_AllStars_Grand_Finale_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/110_Chiikawa_AllStars_Grand_Finale.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/110_Chiikawa_AllStars_Grand_Finale.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/110_Chiikawa_AllStars_Grand_Finale_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 111,
+      "category": "Pokemon Evolution Finale (#111-#120)",
+      "stem": "111_Pokemon_Pikachu_Electric_Pokedex",
+      "editions": {
+        "pro_macro": "templates/pro_macro/111_Pokemon_Pikachu_Electric_Pokedex_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/111_Pokemon_Pikachu_Electric_Pokedex.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/111_Pokemon_Pikachu_Electric_Pokedex.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/111_Pokemon_Pikachu_Electric_Pokedex_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 112,
+      "category": "Pokemon Evolution Finale (#111-#120)",
+      "stem": "112_Pokemon_Charmander_Volcano_Forge",
+      "editions": {
+        "pro_macro": "templates/pro_macro/112_Pokemon_Charmander_Volcano_Forge_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/112_Pokemon_Charmander_Volcano_Forge.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/112_Pokemon_Charmander_Volcano_Forge.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/112_Pokemon_Charmander_Volcano_Forge_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 113,
+      "category": "Pokemon Evolution Finale (#111-#120)",
+      "stem": "113_Pokemon_Bulbasaur_Botanical_Dex",
+      "editions": {
+        "pro_macro": "templates/pro_macro/113_Pokemon_Bulbasaur_Botanical_Dex_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/113_Pokemon_Bulbasaur_Botanical_Dex.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/113_Pokemon_Bulbasaur_Botanical_Dex.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/113_Pokemon_Bulbasaur_Botanical_Dex_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 114,
+      "category": "Pokemon Evolution Finale (#111-#120)",
+      "stem": "114_Pokemon_Squirtle_Hydro_Tide",
+      "editions": {
+        "pro_macro": "templates/pro_macro/114_Pokemon_Squirtle_Hydro_Tide_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/114_Pokemon_Squirtle_Hydro_Tide.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/114_Pokemon_Squirtle_Hydro_Tide.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/114_Pokemon_Squirtle_Hydro_Tide_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 115,
+      "category": "Pokemon Evolution Finale (#111-#120)",
+      "stem": "115_Pokemon_Gengar_Shadow_Night",
+      "editions": {
+        "pro_macro": "templates/pro_macro/115_Pokemon_Gengar_Shadow_Night_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/115_Pokemon_Gengar_Shadow_Night.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/115_Pokemon_Gengar_Shadow_Night.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/115_Pokemon_Gengar_Shadow_Night_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 116,
+      "category": "Pokemon Evolution Finale (#111-#120)",
+      "stem": "116_Pokemon_Azumarill_Bubble_Fairy",
+      "editions": {
+        "pro_macro": "templates/pro_macro/116_Pokemon_Azumarill_Bubble_Fairy_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/116_Pokemon_Azumarill_Bubble_Fairy.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/116_Pokemon_Azumarill_Bubble_Fairy.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/116_Pokemon_Azumarill_Bubble_Fairy_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 117,
+      "category": "Pokemon Evolution Finale (#111-#120)",
+      "stem": "117_Pokemon_Blissey_Center_Wellness",
+      "editions": {
+        "pro_macro": "templates/pro_macro/117_Pokemon_Blissey_Center_Wellness_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/117_Pokemon_Blissey_Center_Wellness.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/117_Pokemon_Blissey_Center_Wellness.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/117_Pokemon_Blissey_Center_Wellness_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 118,
+      "category": "Pokemon Evolution Finale (#111-#120)",
+      "stem": "118_Pokemon_Aggron_Steel_Blueprint",
+      "editions": {
+        "pro_macro": "templates/pro_macro/118_Pokemon_Aggron_Steel_Blueprint_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/118_Pokemon_Aggron_Steel_Blueprint.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/118_Pokemon_Aggron_Steel_Blueprint.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/118_Pokemon_Aggron_Steel_Blueprint_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 119,
+      "category": "Pokemon Evolution Finale (#111-#120)",
+      "stem": "119_Pokemon_Swampert_Hoenn_Lagoon",
+      "editions": {
+        "pro_macro": "templates/pro_macro/119_Pokemon_Swampert_Hoenn_Lagoon_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/119_Pokemon_Swampert_Hoenn_Lagoon.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/119_Pokemon_Swampert_Hoenn_Lagoon.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/119_Pokemon_Swampert_Hoenn_Lagoon_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 120,
+      "category": "Pokemon Evolution Finale (#111-#120)",
+      "stem": "120_Pokemon_Serperior_Unova_Royalty",
+      "editions": {
+        "pro_macro": "templates/pro_macro/120_Pokemon_Serperior_Unova_Royalty_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/120_Pokemon_Serperior_Unova_Royalty.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/120_Pokemon_Serperior_Unova_Royalty.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/120_Pokemon_Serperior_Unova_Royalty_Mobile.xlsx"
+      }
+    }
+  ]
+}

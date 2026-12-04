@@ -1,0 +1,102 @@
+{
+  "111": {
+    "slug": "pkm_pikachu",
+    "source": "Wallhaven (lqjely)",
+    "url": "https://wallhaven.cc/w/lqjely",
+    "raw_url": "https://w.wallhaven.cc/full/lq/wallhaven-lqjely.jpg",
+    "orig_w": 1920,
+    "orig_h": 1200,
+    "banner_bytes": 293473,
+    "bg_bytes": 138945
+  },
+  "112": {
+    "slug": "pkm_charmander",
+    "source": "Wallhaven (0w6z6x)",
+    "url": "https://wallhaven.cc/w/0w6z6x",
+    "raw_url": "https://w.wallhaven.cc/full/0w/wallhaven-0w6z6x.png",
+    "orig_w": 2880,
+    "orig_h": 1800,
+    "banner_bytes": 361605,
+    "bg_bytes": 208996
+  },
+  "113": {
+    "slug": "pkm_bulbasaur",
+    "source": "Wallhaven (n62op6)",
+    "url": "https://wallhaven.cc/w/n62op6",
+    "raw_url": "https://w.wallhaven.cc/full/n6/wallhaven-n62op6.jpg",
+    "orig_w": 1920,
+    "orig_h": 1200,
+    "banner_bytes": 869494,
+    "bg_bytes": 401052
+  },
+  "114": {
+    "slug": "pkm_squirtle",
+    "source": "Wallhaven (0pjz23)",
+    "url": "https://wallhaven.cc/w/0pjz23",
+    "raw_url": "https://w.wallhaven.cc/full/0p/wallhaven-0pjz23.jpg",
+    "orig_w": 1920,
+    "orig_h": 1080,
+    "banner_bytes": 343222,
+    "bg_bytes": 120340
+  },
+  "115": {
+    "slug": "pkm_gengar",
+    "source": "Wallhaven (4yeyyx)",
+    "url": "https://wallhaven.cc/w/4yeyyx",
+    "raw_url": "https://w.wallhaven.cc/full/4y/wallhaven-4yeyyx.jpg",
+    "orig_w": 1920,
+    "orig_h": 1200,
+    "banner_bytes": 455730,
+    "bg_bytes": 213206
+  },
+  "116": {
+    "slug": "pkm_azumarill",
+    "source": "Wallhaven (og99x9)",
+    "url": "https://wallhaven.cc/w/og99x9",
+    "raw_url": "https://w.wallhaven.cc/full/og/wallhaven-og99x9.png",
+    "orig_w": 1920,
+    "orig_h": 1080,
+    "banner_bytes": 1021186,
+    "bg_bytes": 303614
+  },
+  "117": {
+    "slug": "pkm_blissey",
+    "source": "Wallhaven (1qqvj9)",
+    "url": "https://wallhaven.cc/w/1qqvj9",
+    "raw_url": "https://w.wallhaven.cc/full/1q/wallhaven-1qqvj9.png",
+    "orig_w": 1920,
+    "orig_h": 1080,
+    "banner_bytes": 710330,
+    "bg_bytes": 239833
+  },
+  "118": {
+    "slug": "pkm_aggron",
+    "source": "Wallhaven (gpqpgl)",
+    "url": "https://wallhaven.cc/w/gpqpgl",
+    "raw_url": "https://w.wallhaven.cc/full/gp/wallhaven-gpqpgl.png",
+    "orig_w": 3840,
+    "orig_h": 2160,
+    "banner_bytes": 281733,
+    "bg_bytes": 48978
+  },
+  "119": {
+    "slug": "pkm_swampert",
+    "source": "Wallhaven (6ljjkq)",
+    "url": "https://wallhaven.cc/w/6ljjkq",
+    "raw_url": "https://w.wallhaven.cc/full/6l/wallhaven-6ljjkq.png",
+    "orig_w": 1920,
+    "orig_h": 1080,
+    "banner_bytes": 994762,
+    "bg_bytes": 270100
+  },
+  "120": {
+    "slug": "pkm_serperior",
+    "source": "Wallhaven (2118wy)",
+    "url": "https://wallhaven.cc/w/2118wy",
+    "raw_url": "https://w.wallhaven.cc/full/21/wallhaven-2118wy.jpg",
+    "orig_w": 3840,
+    "orig_h": 2160,
+    "banner_bytes": 324339,
+    "bg_bytes": 112908
+  }
+}
