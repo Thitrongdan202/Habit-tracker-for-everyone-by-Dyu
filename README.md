@@ -1,3 +1,5 @@
+**Tiếng Việt** | [English](README_EN.md)
+
 # 🍓🎀 Habit & Vocabulary Tracker Collection for Everyone — by Dyu (v5.0 Final — 120 Templates × 4 Editions)
 
 ![Version 5.0 Final - 120 Templates](https://img.shields.io/badge/v5.0_Final-120_Templates_(480_Files)-E56B8C?style=for-the-badge)
