@@ -1,10 +1,10 @@
 {
   "name": "Habit & Vocabulary Tracker Collection for Everyone — by Dyu",
-  "version": "v5.0",
-  "edition": "120 Templates Complete Edition",
+  "version": "v6.0",
+  "edition": "130 Templates Next-Gen UI Edition",
   "author": "Dyu (Thân Trọng Duy)",
-  "total_templates": 120,
-  "total_files": 480,
+  "total_templates": 130,
+  "total_files": 520,
   "collections": [
     {
       "name": "Core Collection",
@@ -39,6 +39,11 @@
     {
       "name": "Pokémon Evolution Finale",
       "range": "#111-#120",
+      "count": 10
+    },
+    {
+      "name": "Cute Animals Next-Gen UI",
+      "range": "#121-#130",
       "count": 10
     }
   ],
@@ -1361,6 +1366,116 @@
         "excel_universal_offline": "templates/excel_universal_offline/120_Pokemon_Serperior_Unova_Royalty.xlsx",
         "google_sheets_edition": "templates/google_sheets_edition/120_Pokemon_Serperior_Unova_Royalty.xlsx",
         "mobile_portrait_sheets": "templates/mobile_portrait_sheets/120_Pokemon_Serperior_Unova_Royalty_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 121,
+      "category": "Cute Animals Next-Gen UI (#121-#130)",
+      "stem": "121_Red_Panda_Autumn_Porch",
+      "editions": {
+        "pro_macro": "templates/pro_macro/121_Red_Panda_Autumn_Porch_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/121_Red_Panda_Autumn_Porch.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/121_Red_Panda_Autumn_Porch.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/121_Red_Panda_Autumn_Porch_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 122,
+      "category": "Cute Animals Next-Gen UI (#121-#130)",
+      "stem": "122_Sea_Otter_Pearl_Cove",
+      "editions": {
+        "pro_macro": "templates/pro_macro/122_Sea_Otter_Pearl_Cove_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/122_Sea_Otter_Pearl_Cove.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/122_Sea_Otter_Pearl_Cove.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/122_Sea_Otter_Pearl_Cove_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 123,
+      "category": "Cute Animals Next-Gen UI (#121-#130)",
+      "stem": "123_Quokka_Morning_Bakery",
+      "editions": {
+        "pro_macro": "templates/pro_macro/123_Quokka_Morning_Bakery_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/123_Quokka_Morning_Bakery.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/123_Quokka_Morning_Bakery.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/123_Quokka_Morning_Bakery_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 124,
+      "category": "Cute Animals Next-Gen UI (#121-#130)",
+      "stem": "124_Shima_Enaga_Winter_Forest",
+      "editions": {
+        "pro_macro": "templates/pro_macro/124_Shima_Enaga_Winter_Forest_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/124_Shima_Enaga_Winter_Forest.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/124_Shima_Enaga_Winter_Forest.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/124_Shima_Enaga_Winter_Forest_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 125,
+      "category": "Cute Animals Next-Gen UI (#121-#130)",
+      "stem": "125_Axolotl_Sakura_Pond",
+      "editions": {
+        "pro_macro": "templates/pro_macro/125_Axolotl_Sakura_Pond_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/125_Axolotl_Sakura_Pond.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/125_Axolotl_Sakura_Pond.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/125_Axolotl_Sakura_Pond_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 126,
+      "category": "Cute Animals Next-Gen UI (#121-#130)",
+      "stem": "126_Shiba_Inu_Matcha_Cafe",
+      "editions": {
+        "pro_macro": "templates/pro_macro/126_Shiba_Inu_Matcha_Cafe_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/126_Shiba_Inu_Matcha_Cafe.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/126_Shiba_Inu_Matcha_Cafe.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/126_Shiba_Inu_Matcha_Cafe_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 127,
+      "category": "Cute Animals Next-Gen UI (#121-#130)",
+      "stem": "127_Fennec_Fox_Starry_Oasis",
+      "editions": {
+        "pro_macro": "templates/pro_macro/127_Fennec_Fox_Starry_Oasis_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/127_Fennec_Fox_Starry_Oasis.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/127_Fennec_Fox_Starry_Oasis.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/127_Fennec_Fox_Starry_Oasis_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 128,
+      "category": "Cute Animals Next-Gen UI (#121-#130)",
+      "stem": "128_Harp_Seal_Aurora_Ice",
+      "editions": {
+        "pro_macro": "templates/pro_macro/128_Harp_Seal_Aurora_Ice_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/128_Harp_Seal_Aurora_Ice.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/128_Harp_Seal_Aurora_Ice.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/128_Harp_Seal_Aurora_Ice_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 129,
+      "category": "Cute Animals Next-Gen UI (#121-#130)",
+      "stem": "129_Lop_Bunny_Strawberry_Picnic",
+      "editions": {
+        "pro_macro": "templates/pro_macro/129_Lop_Bunny_Strawberry_Picnic_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/129_Lop_Bunny_Strawberry_Picnic.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/129_Lop_Bunny_Strawberry_Picnic.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/129_Lop_Bunny_Strawberry_Picnic_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 130,
+      "category": "Cute Animals Next-Gen UI (#121-#130)",
+      "stem": "130_Koala_Eucalyptus_Clouds",
+      "editions": {
+        "pro_macro": "templates/pro_macro/130_Koala_Eucalyptus_Clouds_Pro.xlsm",
+        "excel_universal_offline": "templates/excel_universal_offline/130_Koala_Eucalyptus_Clouds.xlsx",
+        "google_sheets_edition": "templates/google_sheets_edition/130_Koala_Eucalyptus_Clouds.xlsx",
+        "mobile_portrait_sheets": "templates/mobile_portrait_sheets/130_Koala_Eucalyptus_Clouds_Mobile.xlsx"
       }
     }
   ]

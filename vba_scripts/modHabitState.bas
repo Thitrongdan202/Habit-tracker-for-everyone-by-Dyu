@@ -1289,7 +1289,7 @@ Public Sub CleanupParticles(ByVal ws As Worksheet)
     Dim idx As Long, nm As String
     For idx = ws.Shapes.Count To 1 Step -1
         nm = ws.Shapes(idx).Name
-        If Left$(nm, 12) = "FX_PARTICLE_" Or Left$(nm, 7) = "FX_HOL_" Then
+        If Left$(nm, 12) = "FX_PARTICLE_" Or Left$(nm, 7) = "FX_HOL_" Or Left$(nm, 6) = "FX_V6_" Then
             ws.Shapes(idx).Delete
         End If
     Next idx
@@ -2392,12 +2392,16 @@ Public Sub BtnAnnualMilestoneFX()
     Dim msg As String
     msg = GetFxMsg(29)
     If Len(msg) = 0 Then msg = GetFxMsg(22)
-    ShowToast wsAnn, msg
-    If Left$(hMode, 5) = "CHII_" Then
+    If Left$(hMode, 3) = "V6_" Then
+        Application.Run "modMotionEngine.PlayV6MotionFX", wsAnn.Name, "SPR_AHERO_S5", hMode, msg, True
+    ElseIf Left$(hMode, 5) = "CHII_" Then
+        ShowToast wsAnn, msg
         PlayChiikawaFinaleByMode wsAnn, "SPR_AHERO_S5", hMode, True
     ElseIf Left$(hMode, 4) = "PKM_" Then
+        ShowToast wsAnn, msg
         PlayPokemonFinalByMode wsAnn, "SPR_AHERO_S5", hMode, True
     Else
+        ShowToast wsAnn, msg
         PlaySparkleBurst wsAnn, "SPR_AHERO_S5"
     End If
 SafeExit:
@@ -2431,6 +2435,10 @@ Public Sub PlayCelebrationEffect(ByVal ws As Worksheet, ByVal anchorShapeName As
         If Len(toastMsg) = 0 Then toastMsg = GetFxMsg(defaultMsgRow)
         ShowToast ws, toastMsg
         PlayChiikawaFinaleByMode ws, anchorShapeName, hMode, False
+    ElseIf Left$(hMode, 3) = "V6_" Then
+        toastMsg = GetFxMsg(IIf(isDemo, 30, 29))
+        If Len(toastMsg) = 0 Then toastMsg = GetFxMsg(defaultMsgRow)
+        Application.Run "modMotionEngine.PlayV6MotionFX", ws.Name, anchorShapeName, hMode, toastMsg, False
     ElseIf Left$(hMode, 4) = "PKM_" Then
         toastMsg = GetFxMsg(IIf(isDemo, 30, 29))
         If Len(toastMsg) = 0 Then toastMsg = GetFxMsg(defaultMsgRow)
@@ -2651,11 +2659,11 @@ Public Sub HandleDailyTaskTick(ByVal ws As Worksheet, ByVal Target As Range)
     If IsNumeric(dtPct) And IsNumeric(dtTot) Then
         If CLng(dtTot) > 0 And CDbl(dtPct) >= 0.999 Then hitDailyAll = True
     End If
-    ' Fallback direct scan of Daily Task rows (B12:C31) in case _Calc was deferred
+    ' Fallback direct scan of Daily Task rows (B9:C28) in case _Calc was deferred
     If Not hitDailyAll Then
         Dim rScan As Long, cTot As Long, cDone As Long
         cTot = 0: cDone = 0
-        For rScan = 12 To 31
+        For rScan = 9 To 28
             If Len(Trim$(CStr(ws.Cells(rScan, 3).Value2))) > 0 Then
                 cTot = cTot + 1
                 If IsCellChecked(ws.Cells(rScan, 2).Value2) Then cDone = cDone + 1
