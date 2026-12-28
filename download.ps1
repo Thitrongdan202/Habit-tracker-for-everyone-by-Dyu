@@ -226,8 +226,8 @@ while ($true) {
         }
 
         if ($verKey -eq "v2" -and $edKey -eq "pro_macro") {
-            $chimeRel = "templates_v2/audio/soft_chime.wav"
-            $queue.Add([pscustomobject]@{ Rel = $chimeRel; Dest = (Join-Path $targetDir "soft_chime.wav") })
+            $queue.Add([pscustomobject]@{ Rel = "templates_v2/audio/cozy_focus_loop.wav"; Dest = (Join-Path $targetDir "cozy_focus_loop.wav") })
+            $queue.Add([pscustomobject]@{ Rel = "templates_v2/audio/soft_chime.wav";      Dest = (Join-Path $targetDir "soft_chime.wav") })
         }
 
         if ($verKey -eq "v2" -and ($edKey -eq "google_sheets_edition" -or $edKey -eq "mobile_portrait_sheets")) {

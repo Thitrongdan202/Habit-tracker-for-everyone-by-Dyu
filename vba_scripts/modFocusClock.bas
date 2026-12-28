@@ -4,13 +4,16 @@ Option Explicit
 ' =============================================================================
 '  modFocusClock -- Version 2 Editorial Habit & Focus Studio Engine
 '  ---------------------------------------------------------------------------
-'  - 100% PURE ASCII VBA (all Vietnamese captions live in hidden _Calc!E8:E16).
-'  - 64-bit PtrSafe Win32 APIs (mciSendStringA for MP3/WAV + QPC/Sleep for
-'    silky 60 FPS subtle mascot motion) with 32-bit & macOS fallback.
-'  - Non-blocking Application.OnTime countdown timer (15p / 25p / 50p).
-'  - Subtle Mascot micro-motion (5pt EaseOutBack lift & exact 100% restore;
-'    ZERO particles, ZERO fireworks, ZERO toasts, ZERO layout drift!).
-'  - Top Pill Navigation + Zen Mode + guaranteed SafeCloseCleanup on close.
+'  - 100% PURE ASCII VBA (all Vietnamese captions live in hidden _Calc!E8:E20).
+'  - Bulletproof Audio Engine (64-bit PtrSafe mciSendStringA + PlaySoundA
+'    fallback): quotes EVERY path with Chr(34) so spaces like
+'    `D:\Habit tracker 2\...` work 100%, auto-discovers `cozy_focus_loop.wav`
+'    across 4 locations, supports custom .mp3/.wav picker, and cleanly closes
+'    all audio in Workbook_BeforeClose.
+'  - Strict OnTime cleanup standard: gNextTick / gNextProc / gTimerActive,
+'    StopFocusTimer called FIRST in Workbook_BeforeClose, OnFocusTick checks
+'    `If Not gTimerActive Then Exit Sub`.
+'  - Subtle Mascot micro-motion (5pt EaseOutBack lift & exact 0.00pt restore).
 ' =============================================================================
 
 #If Mac Then
@@ -21,6 +24,10 @@ Option Explicit
         ByVal lpstrReturnString As String, _
         ByVal uReturnLength As Long, _
         ByVal hwndCallback As LongPtr) As Long
+    Private Declare PtrSafe Function PlaySoundA Lib "winmm.dll" ( _
+        ByVal pszSound As String, _
+        ByVal hmod As LongPtr, _
+        ByVal fdwSound As Long) As Long
     Private Declare PtrSafe Function QueryPerformanceCounter Lib "kernel32" (ByRef lpPerformanceCount As Currency) As Long
     Private Declare PtrSafe Function QueryPerformanceFrequency Lib "kernel32" (ByRef lpFrequency As Currency) As Long
     Private Declare PtrSafe Sub WinSleep Lib "kernel32" Alias "Sleep" (ByVal dwMilliseconds As Long)
@@ -30,25 +37,37 @@ Option Explicit
         ByVal lpstrReturnString As String, _
         ByVal uReturnLength As Long, _
         ByVal hwndCallback As Long) As Long
+    Private Declare Function PlaySoundA Lib "winmm.dll" ( _
+        ByVal pszSound As String, _
+        ByVal hmod As Long, _
+        ByVal fdwSound As Long) As Long
     Private Declare Function GetTickCount Lib "kernel32" () As Long
     Private Declare Sub WinSleep Lib "kernel32" Alias "Sleep" (ByVal dwMilliseconds As Long)
 #End If
 
 Private Const CALC_SH As String = "_Calc"
-Private Const PI_VAL As Double = 3.14159265358979
+Private Const SND_ASYNC As Long = &H1
+Private Const SND_NODEFAULT As Long = &H2
+Private Const SND_LOOP As Long = &H8
+Private Const SND_FILENAME As Long = &H20000
 
-' ---- Focus Timer State ----
+' ---- Strict Focus Timer State ----
 Private gTotalSec As Long
 Private gRemSec As Long
 Private gTimerActive As Boolean
 Private gNextTick As Double
 Private gNextProc As String
 
-' ---- Audio (MCI) State ----
+' ---- Audio (MCI + PlaySoundA Fallback) State ----
 Private gAudioLoaded As Boolean
 Private gAudioPlaying As Boolean
 Private gAudioPaused As Boolean
+Private gAudioUsingPlaySound As Boolean
 Private gAudioTrackName As String
+Private gAudioFilePath As String
+Private gCustomMusicPath As String
+Private gCustomTrackName As String
+Private gTrackIndex As Long
 
 ' ---- Subtle Motion & Zen State ----
 Private gPerfFreq As Double
@@ -59,9 +78,12 @@ Private gZenActive As Boolean
 ' ---- Audit Telemetry ----
 Public gLastMascotAnimOk As Boolean
 Public gLastMascotDelta As Double
+Public gLastAudioRc As Long
+Public gLastAudioPath As String
+Public gLastAudioBackend As String
 
 ' =============================================================================
-'  1. HELPERS (PURE-ASCII ANCHORS, CAPTIONS, WIN32 TIMING, EASING)
+'  1. HELPERS (ANCHORS, CAPTIONS, PATHS, WIN32 TIMING, EASING)
 ' =============================================================================
 Private Function GetCalc() As Worksheet
     On Error Resume Next
@@ -79,7 +101,7 @@ Private Function GetCaption(ByVal rowIdx As Long, ByVal fallbackTxt As String) A
     On Error Resume Next
     Dim wsC As Worksheet, v As Variant
     Set wsC = GetCalc()
-    If Not wsC Is Nothing Then v = wsC.Cells(rowIdx, 5).Value2
+    If Not wsC Is Nothing Then v = wsC.Cells(rowIdx, 54).Value2
     If Len(CStr(v)) > 0 Then
         GetCaption = CStr(v)
     Else
@@ -96,6 +118,66 @@ Private Sub EnsureWritable(ByVal ws As Worksheet)
     End If
     On Error GoTo 0
 End Sub
+
+Private Function ParentDir(ByVal folderPath As String) As String
+    Dim s As String, p As Long
+    s = folderPath
+    Do While Len(s) > 3 And Right$(s, 1) = "\"
+        s = Left$(s, Len(s) - 1)
+    Loop
+    p = InStrRev(s, "\")
+    If p > 1 Then
+        ParentDir = Left$(s, p - 1)
+    Else
+        ParentDir = ""
+    End If
+End Function
+
+Private Function FileExistsSafe(ByVal fullPath As String) As Boolean
+    On Error Resume Next
+    If Len(fullPath) = 0 Then Exit Function
+    FileExistsSafe = (Len(Dir$(fullPath, vbNormal)) > 0)
+    On Error GoTo 0
+End Function
+
+Private Function FindAudioAsset(ByVal fileName As String) As String
+    On Error Resume Next
+    Dim baseDir As String, up1 As String, up2 As String, cand As String
+    baseDir = ThisWorkbook.Path
+    If Len(baseDir) = 0 Then Exit Function
+
+    ' 1) Same folder as workbook
+    cand = baseDir & "\" & fileName
+    If FileExistsSafe(cand) Then FindAudioAsset = cand: Exit Function
+
+    ' 2) Direct subfolder \audio\
+    cand = baseDir & "\audio\" & fileName
+    If FileExistsSafe(cand) Then FindAudioAsset = cand: Exit Function
+
+    ' 3) Parent folder \audio\ (e.g. templates_v2\pro_macro -> templates_v2\audio\)
+    up1 = ParentDir(baseDir)
+    If Len(up1) > 0 Then
+        cand = up1 & "\audio\" & fileName
+        If FileExistsSafe(cand) Then FindAudioAsset = cand: Exit Function
+    End If
+
+    ' 4) \assets\audio\ (relative to workbook or repo root)
+    cand = baseDir & "\assets\audio\" & fileName
+    If FileExistsSafe(cand) Then FindAudioAsset = cand: Exit Function
+
+    If Len(up1) > 0 Then
+        cand = up1 & "\assets\audio\" & fileName
+        If FileExistsSafe(cand) Then FindAudioAsset = cand: Exit Function
+        up2 = ParentDir(up1)
+        If Len(up2) > 0 Then
+            cand = up2 & "\assets\audio\" & fileName
+            If FileExistsSafe(cand) Then FindAudioAsset = cand: Exit Function
+            cand = up2 & "\templates_v2\audio\" & fileName
+            If FileExistsSafe(cand) Then FindAudioAsset = cand: Exit Function
+        End If
+    End If
+    On Error GoTo 0
+End Function
 
 Private Function NowSec() As Double
     On Error GoTo FallbackT
@@ -161,7 +243,7 @@ Private Function FormatMMSS(ByVal totalSeconds As Long) As String
     Dim mins As Long, secs As Long
     mins = totalSeconds \ 60
     secs = totalSeconds Mod 60
-    FormatMMSS = Format$(mins, "00") & ":" & Format$(secs, "00")
+    FormatMMSS = Format$(mins, "00") & " : " & Format$(secs, "00")
 End Function
 
 Private Sub InitTimerDefaults()
@@ -180,14 +262,17 @@ Private Sub UpdateClockDisplay(ByVal statusRow As Long, ByVal fallbackStatus As 
     Dim prevEv As Boolean
     prevEv = Application.EnableEvents
     Application.EnableEvents = False
-    ws.Range("C5").NumberFormat = "@"
-    ws.Range("C5").Value2 = FormatMMSS(gRemSec)
-    ws.Range("C9").Value2 = GetCaption(statusRow, fallbackStatus)
+    ws.Range("B9").NumberFormat = "@"
+    ws.Range("B9").Value2 = FormatMMSS(gRemSec)
+    ws.Range("B12").Value2 = GetCaption(statusRow, fallbackStatus)
     Application.EnableEvents = prevEv
 SafeExit:
     Application.EnableEvents = True
 End Sub
 
+' =============================================================================
+'  2. STRICT ONTIME FOCUS COUNTDOWN TIMER (15p / 25p / 50p)
+' =============================================================================
 Private Sub ScheduleNextTick()
     On Error Resume Next
     If gNextTick > 0# And Len(gNextProc) > 0 Then
@@ -211,9 +296,6 @@ Public Sub StopFocusTimer()
     gNextProc = ""
 End Sub
 
-' =============================================================================
-'  2. NON-BLOCKING FOCUS COUNTDOWN TIMER (15p / 25p / 50p)
-' =============================================================================
 Private Sub SetTimerMinutes(ByVal mins As Long)
     StopFocusTimer
     gTotalSec = mins * 60
@@ -273,7 +355,6 @@ Public Sub OnFocusTick()
         StopFocusTimer
         UpdateClockDisplay 11, "Focus Complete"
 
-        ' Increment Focus Session & Minutes counters in _Calc!C20:C21
         Dim wsC As Worksheet
         Set wsC = GetCalc()
         If Not wsC Is Nothing Then
@@ -309,56 +390,56 @@ Public Function IsTimerRunning() As Boolean
 End Function
 
 ' =============================================================================
-'  3. NATIVE WIN32 MCI AUDIO PLAYER (.MP3 / .WAV + SOFT_CHIME.WAV)
+'  3. BULLETPROOF AUDIO ENGINE (MCI WITH Chr(34) QUOTES + PlaySoundA FALLBACK)
 ' =============================================================================
-Private Sub MciExec(ByVal cmd As String)
+Private Function MciExec(ByVal cmd As String) As Long
 #If Mac Then
-    ' No MCI on macOS
+    MciExec = -1
 #Else
     On Error Resume Next
     Dim retBuf As String
-    retBuf = Space$(128)
-    mciSendStringA cmd, retBuf, Len(retBuf), 0
+    retBuf = Space$(256)
+    MciExec = mciSendStringA(cmd, retBuf, Len(retBuf), 0)
     On Error GoTo 0
 #End If
-End Sub
-
-Private Function FindChimePath() As String
-    On Error Resume Next
-    Dim baseDir As String, cand As String
-    baseDir = ThisWorkbook.Path
-    If Len(baseDir) = 0 Then Exit Function
-
-    cand = baseDir & "\soft_chime.wav"
-    If Len(Dir$(cand)) > 0 Then FindChimePath = cand: Exit Function
-
-    cand = baseDir & "\audio\soft_chime.wav"
-    If Len(Dir$(cand)) > 0 Then FindChimePath = cand: Exit Function
-
-    cand = baseDir & "\..\audio\soft_chime.wav"
-    If Len(Dir$(cand)) > 0 Then FindChimePath = cand: Exit Function
-    On Error GoTo 0
 End Function
 
-Public Sub PlaySoftChime()
+Public Sub UpdateMusicButtonUI(ByVal isPlayingNow As Boolean)
     On Error Resume Next
-    Dim p As String
-    p = FindChimePath()
-#If Mac Then
-    Beep
-#Else
-    If Len(p) > 0 Then
-        MciExec "close v2chime"
-        MciExec "open """ & p & """ type waveaudio alias v2chime"
-        MciExec "play v2chime from 0"
-    Else
-        Beep
+    Dim ws As Worksheet
+    Set ws = GetAnchorSheet("ANCHOR_V2_STUDIO")
+    If ws Is Nothing Then Exit Sub
+    EnsureWritable ws
+
+    Dim icoP As Shape, icoS As Shape, btn As Shape
+    Set icoP = ws.Shapes("icoMusicPlay")
+    Set icoS = ws.Shapes("icoMusicPause")
+    Set btn = ws.Shapes("BTN_MUSIC_PLAY")
+
+    If Not icoP Is Nothing Then
+        icoP.Visible = IIf(isPlayingNow, 0, -1)
     End If
-#End If
+    If Not icoS Is Nothing Then
+        icoS.Visible = IIf(isPlayingNow, -1, 0)
+    End If
+    If Not btn Is Nothing Then
+        btn.TextFrame2.WordWrap = 0
+        btn.TextFrame2.VerticalAnchor = 3
+        btn.TextFrame2.MarginLeft = 29
+        btn.TextFrame2.MarginRight = 6
+        btn.TextFrame2.MarginTop = 1
+        btn.TextFrame2.MarginBottom = 1
+        btn.TextFrame2.TextRange.Text = GetCaption(IIf(isPlayingNow, 18, 17), IIf(isPlayingNow, "Pause", "Play"))
+        btn.TextFrame2.TextRange.ParagraphFormat.Alignment = 1
+        btn.TextFrame2.TextRange.Font.Name = "Segoe UI"
+        btn.TextFrame2.TextRange.Font.Size = 8.6
+        btn.TextFrame2.TextRange.Font.Bold = -1
+        btn.TextFrame2.TextRange.Font.Fill.ForeColor.RGB = RGB(255, 255, 255)
+    End If
     On Error GoTo 0
 End Sub
 
-Private Sub UpdateAudioLabel(ByVal rowIdx As Long, ByVal trackName As String)
+Private Sub UpdateMusicCardUI(ByVal trackTitle As String, ByVal statusText As String, ByVal isPlayingNow As Boolean)
     On Error Resume Next
     Dim ws As Worksheet
     Set ws = GetAnchorSheet("ANCHOR_V2_STUDIO")
@@ -367,12 +448,219 @@ Private Sub UpdateAudioLabel(ByVal rowIdx As Long, ByVal trackName As String)
     Dim prevEv As Boolean
     prevEv = Application.EnableEvents
     Application.EnableEvents = False
-    If Len(trackName) > 0 Then
-        ws.Range("J11").Value2 = GetCaption(rowIdx, "Audio: ") & trackName
-    Else
-        ws.Range("J11").Value2 = GetCaption(12, "Audio: No file selected")
+    If Len(trackTitle) > 0 Then
+        ws.Range("C4").Value2 = trackTitle
     End If
+    ws.Range("C5").Value2 = statusText
+    UpdateMusicButtonUI isPlayingNow
     Application.EnableEvents = prevEv
+    On Error GoTo 0
+End Sub
+
+Public Sub PlaySoftChime()
+    On Error Resume Next
+    Dim p As String, rc As Long
+    p = FindAudioAsset("soft_chime.wav")
+#If Mac Then
+    Beep
+#Else
+    If Len(p) > 0 Then
+        MciExec "stop v2chime"
+        MciExec "close v2chime"
+        rc = MciExec("open " & Chr$(34) & p & Chr$(34) & " type waveaudio alias v2chime")
+        If rc = 0 Then
+            rc = MciExec("play v2chime from 0")
+        End If
+        If rc <> 0 Then
+            PlaySoundA p, 0&, SND_FILENAME Or SND_ASYNC Or SND_NODEFAULT
+        End If
+    Else
+        Beep
+    End If
+#End If
+    On Error GoTo 0
+End Sub
+
+Private Function PlayAudioFileNow(ByVal filePath As String, ByVal trackLabel As String) As Long
+    gLastAudioPath = filePath
+    gLastAudioBackend = ""
+    If Len(filePath) = 0 Or Not FileExistsSafe(filePath) Then
+        gLastAudioRc = -1
+        gAudioLoaded = False
+        gAudioPlaying = False
+        gAudioPaused = False
+        UpdateMusicCardUI "Cozy Focus Loop", GetCaption(19, "Missing audio file - click Choose MP3"), False
+        PlayAudioFileNow = -1
+        Exit Function
+    End If
+
+#If Mac Then
+    Beep
+    gLastAudioRc = 0
+    gAudioLoaded = True
+    gAudioPlaying = True
+    gAudioPaused = False
+    gAudioTrackName = trackLabel
+    gAudioFilePath = filePath
+    gLastAudioBackend = "MAC"
+    UpdateMusicCardUI trackLabel, GetCaption(13, "Playing: ") & trackLabel, True
+    PlayAudioFileNow = 0
+    Exit Function
+#Else
+    ' Stop any previous playback cleanly first
+    MciExec "stop bgm"
+    MciExec "close bgm"
+    PlaySoundA vbNullString, 0&, 0&
+    gAudioUsingPlaySound = False
+
+    Dim cmd As String, rc As Long
+    cmd = "open " & Chr$(34) & filePath & Chr$(34) & " type mpegvideo alias bgm"
+    rc = MciExec(cmd)
+    If rc = 0 Then
+        rc = MciExec("play bgm repeat")
+    End If
+
+    If rc = 0 Then
+        gAudioLoaded = True
+        gAudioPlaying = True
+        gAudioPaused = False
+        gAudioUsingPlaySound = False
+        gAudioTrackName = trackLabel
+        gAudioFilePath = filePath
+        gLastAudioRc = 0
+        gLastAudioBackend = "MCI"
+        UpdateMusicCardUI trackLabel, GetCaption(13, "Playing: ") & trackLabel, True
+        PlayAudioFileNow = 0
+        Exit Function
+    End If
+
+    ' Fallback for .wav on systems where mpegvideo MCI codec is unavailable
+    If LCase$(Right$(filePath, 4)) = ".wav" Then
+        Dim psOk As Long
+        psOk = PlaySoundA(filePath, 0&, SND_FILENAME Or SND_ASYNC Or SND_LOOP Or SND_NODEFAULT)
+        If psOk <> 0 Then
+            gAudioLoaded = True
+            gAudioPlaying = True
+            gAudioPaused = False
+            gAudioUsingPlaySound = True
+            gAudioTrackName = trackLabel
+            gAudioFilePath = filePath
+            gLastAudioRc = 0
+            gLastAudioBackend = "PLAYSOUND"
+            UpdateMusicCardUI trackLabel, GetCaption(13, "Playing: ") & trackLabel, True
+            PlayAudioFileNow = 0
+            Exit Function
+        End If
+    End If
+
+    gLastAudioRc = rc
+    gAudioLoaded = False
+    gAudioPlaying = False
+    gAudioPaused = False
+    UpdateMusicCardUI trackLabel, GetCaption(19, "Audio error - click Choose MP3"), False
+    PlayAudioFileNow = rc
+#End If
+End Function
+
+Public Function ToggleFocusMusic() As Long
+    On Error GoTo SafeErr
+    Dim rc As Long
+
+    ' 1) If currently playing -> Pause / Stop cleanly
+    If gAudioPlaying And Not gAudioPaused Then
+#If Mac Then
+        gAudioPaused = True
+        gAudioPlaying = False
+#Else
+        If gAudioUsingPlaySound Then
+            PlaySoundA vbNullString, 0&, 0&
+            gAudioPlaying = False
+            gAudioPaused = True
+        Else
+            rc = MciExec("pause bgm")
+            gAudioPaused = True
+            gAudioPlaying = False
+        End If
+#End If
+        gLastAudioRc = 0
+        UpdateMusicCardUI gAudioTrackName, GetCaption(14, "Paused"), False
+        ToggleFocusMusic = 0
+        Exit Function
+    End If
+
+    ' 2) If paused -> Resume cleanly
+    If gAudioLoaded And gAudioPaused Then
+#If Mac Then
+        gAudioPaused = False
+        gAudioPlaying = True
+        rc = 0
+#Else
+        If gAudioUsingPlaySound Then
+            rc = PlayAudioFileNow(gAudioFilePath, gAudioTrackName)
+            ToggleFocusMusic = rc
+            Exit Function
+        Else
+            rc = MciExec("resume bgm")
+            If rc <> 0 Then
+                rc = PlayAudioFileNow(gAudioFilePath, gAudioTrackName)
+                ToggleFocusMusic = rc
+                Exit Function
+            End If
+            gAudioPaused = False
+            gAudioPlaying = True
+        End If
+#End If
+        gLastAudioRc = rc
+        UpdateMusicCardUI gAudioTrackName, GetCaption(13, "Playing: ") & gAudioTrackName, True
+        ToggleFocusMusic = rc
+        Exit Function
+    End If
+
+    ' 3) Not loaded yet -> Auto-play custom file (if picked) or built-in cozy_focus_loop.wav!
+    Dim tgtPath As String, tgtName As String
+    If gTrackIndex = 1 And Len(gCustomMusicPath) > 0 And FileExistsSafe(gCustomMusicPath) Then
+        tgtPath = gCustomMusicPath
+        tgtName = gCustomTrackName
+    Else
+        gTrackIndex = 0
+        tgtPath = FindAudioAsset("cozy_focus_loop.wav")
+        tgtName = "Cozy Focus Loop"
+    End If
+    ToggleFocusMusic = PlayAudioFileNow(tgtPath, tgtName)
+    Exit Function
+SafeErr:
+    gLastAudioRc = -99
+    ToggleFocusMusic = -99
+End Function
+
+Public Sub ToggleMusicPause()
+    ToggleFocusMusic
+End Sub
+
+Public Sub PrevFocusTrack()
+    On Error Resume Next
+    If gTrackIndex = 1 And FileExistsSafe(FindAudioAsset("cozy_focus_loop.wav")) Then
+        gTrackIndex = 0
+        PlayAudioFileNow FindAudioAsset("cozy_focus_loop.wav"), "Cozy Focus Loop"
+    Else
+        ' Restart current track smoothly from beginning
+        Dim p As String, nm As String
+        p = IIf(Len(gAudioFilePath) > 0, gAudioFilePath, FindAudioAsset("cozy_focus_loop.wav"))
+        nm = IIf(Len(gAudioTrackName) > 0, gAudioTrackName, "Cozy Focus Loop")
+        PlayAudioFileNow p, nm
+    End If
+    On Error GoTo 0
+End Sub
+
+Public Sub NextFocusTrack()
+    On Error Resume Next
+    If gTrackIndex = 0 And Len(gCustomMusicPath) > 0 And FileExistsSafe(gCustomMusicPath) Then
+        gTrackIndex = 1
+        PlayAudioFileNow gCustomMusicPath, gCustomTrackName
+    Else
+        gTrackIndex = 0
+        PlayAudioFileNow FindAudioAsset("cozy_focus_loop.wav"), "Cozy Focus Loop"
+    End If
     On Error GoTo 0
 End Sub
 
@@ -387,64 +675,59 @@ Public Sub PickAndPlayMusic()
     fd.Title = "Select Focus Music (.mp3 / .wav)"
     fd.AllowMultiSelect = False
     fd.Filters.Clear
-    fd.Filters.Add "Audio Files", "*.mp3;*.wav;*.m4a"
+    fd.Filters.Add "Audio Files (*.mp3; *.wav; *.m4a)", "*.mp3;*.wav;*.m4a"
     If fd.Show <> -1 Then Exit Sub
 
-    Dim fPath As String, slashPos As Long
+    Dim fPath As String, slashPos As Long, trk As String
     fPath = fd.SelectedItems(1)
     slashPos = InStrRev(fPath, "\")
     If slashPos > 0 Then
-        gAudioTrackName = Mid$(fPath, slashPos + 1)
+        trk = Mid$(fPath, slashPos + 1)
     Else
-        gAudioTrackName = fPath
+        trk = fPath
     End If
-    If Len(gAudioTrackName) > 34 Then
-        gAudioTrackName = Left$(gAudioTrackName, 31) & "..."
+    If Len(trk) > 30 Then
+        trk = Left$(trk, 27) & "..."
     End If
 
-    MciExec "stop v2bgm"
-    MciExec "close v2bgm"
-    MciExec "open """ & fPath & """ type mpegvideo alias v2bgm"
-    MciExec "play v2bgm repeat"
-    gAudioLoaded = True
-    gAudioPlaying = True
-    gAudioPaused = False
-    UpdateAudioLabel 13, gAudioTrackName
+    gCustomMusicPath = fPath
+    gCustomTrackName = trk
+    gTrackIndex = 1
+    PlayAudioFileNow fPath, trk
 #End If
-SafeExit:
-End Sub
-
-Public Sub ToggleMusicPause()
-    On Error GoTo SafeExit
-    If Not gAudioLoaded Then
-        PickAndPlayMusic
-        Exit Sub
-    End If
-    If gAudioPlaying And Not gAudioPaused Then
-        MciExec "pause v2bgm"
-        gAudioPaused = True
-        UpdateAudioLabel 14, gAudioTrackName
-    Else
-        MciExec "resume v2bgm"
-        gAudioPaused = False
-        gAudioPlaying = True
-        UpdateAudioLabel 13, gAudioTrackName
-    End If
 SafeExit:
 End Sub
 
 Public Sub StopAllAudioSafe()
     On Error Resume Next
-    MciExec "stop v2bgm"
-    MciExec "close v2bgm"
+#If Mac Then
+    ' Nothing to close
+#Else
+    MciExec "stop bgm"
+    MciExec "close bgm"
     MciExec "stop v2chime"
     MciExec "close v2chime"
+    PlaySoundA vbNullString, 0&, 0&
+#End If
     gAudioLoaded = False
     gAudioPlaying = False
     gAudioPaused = False
-    gAudioTrackName = ""
+    gAudioUsingPlaySound = False
+    UpdateMusicButtonUI False
     On Error GoTo 0
 End Sub
+
+Public Function GetLastAudioRc() As Long
+    GetLastAudioRc = gLastAudioRc
+End Function
+
+Public Function GetLastAudioPath() As String
+    GetLastAudioPath = gLastAudioPath
+End Function
+
+Public Function GetLastAudioBackend() As String
+    GetLastAudioBackend = gLastAudioBackend
+End Function
 
 ' =============================================================================
 '  4. SUBTLE MASCOT MICRO-ANIMATION (5pt EaseOutBack LIFT, ZERO PARTICLES!)
@@ -480,7 +763,7 @@ Public Sub ToggleSubtleMotion()
         Set btn = wsS.Shapes("BTN_MOTION_TOGGLE")
         If Not btn Is Nothing Then
             EnsureWritable wsS
-            btn.TextFrame2.TextRange.Text = GetCaption(IIf(newVal, 15, 16), IIf(newVal, "Mascot Motion: ON", "Mascot Motion: OFF"))
+            btn.TextFrame2.TextRange.Text = GetCaption(IIf(newVal, 15, 16), IIf(newVal, "Motion: ON", "Motion: OFF"))
         End If
         On Error GoTo 0
     End If
@@ -495,7 +778,6 @@ Public Sub AnimateMascotSubtle()
     Set ws = GetAnchorSheet("ANCHOR_V2_STUDIO")
     If ws Is Nothing Then Exit Sub
 
-    ' Find the currently visible Hero Mascot shape (`SPR_MHERO_S0..S5`)
     Dim hShp As Shape, k As Long, cand As Shape
     On Error Resume Next
     For k = 5 To 0 Step -1
@@ -525,7 +807,6 @@ Public Sub AnimateMascotSubtle()
     On Error GoTo RestoreExact
     Application.ScreenUpdating = True
 
-    ' Smooth ~0.55s gentle 5pt vertical lift with EaseOutBack & soft return (0 shapes created!)
     Dim totalDur As Double, stepMs As Long
     If Application.Visible Then
         totalDur = 0.55#

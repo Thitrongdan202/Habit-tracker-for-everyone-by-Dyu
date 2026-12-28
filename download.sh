@@ -256,6 +256,7 @@ PY
     done <<< "$rel_list"
 
     if [ "$ver_key" = "v2" ] && [ "$ed_key" = "pro_macro" ]; then
+      files+=("templates_v2/audio/cozy_focus_loop.wav")
       files+=("templates_v2/audio/soft_chime.wav")
     fi
     if [ "$ver_key" = "v2" ] && { [ "$ed_key" = "google_sheets_edition" ] || [ "$ed_key" = "mobile_portrait_sheets" ]; }; then

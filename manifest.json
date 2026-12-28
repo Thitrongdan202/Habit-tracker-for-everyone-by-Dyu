@@ -12,7 +12,12 @@
       "label": "Bộ Mới - Version 2 (#121-#130): 10 Con Vật Editorial + Đồng Hồ Tập Trung & Nhạc",
       "count": 10,
       "folder": "templates_v2",
-      "audio_chime": "templates_v2/audio/soft_chime.wav"
+      "audio_bgm": "templates_v2/audio/cozy_focus_loop.wav",
+      "audio_chime": "templates_v2/audio/soft_chime.wav",
+      "audio_files": [
+        "templates_v2/audio/cozy_focus_loop.wav",
+        "templates_v2/audio/soft_chime.wav"
+      ]
     },
     "v1": {
       "label": "Bộ Đầy Đủ - Version 1 (#01-#120): Chiikawa, Pokémon, Mèo Shota, Lễ Hội, Core",
@@ -1638,11 +1643,16 @@
       "stem": "121_RedPanda_Autumn_Tea",
       "title_vi": "Gấu Trúc Đỏ - Trà Thu (Cam đất kem)",
       "palette": {
+        "canvas": "#F8F3EE",
         "primary": "#C87D55",
-        "tint": "#FBF4EE",
-        "ink": "#4A3228"
+        "secondary": "#D9A78B",
+        "tint": "#F6E8DC",
+        "ink": "#3D2820"
       },
-      "audio": "templates_v2/audio/soft_chime.wav",
+      "audio": [
+        "templates_v2/audio/cozy_focus_loop.wav",
+        "templates_v2/audio/soft_chime.wav"
+      ],
       "editions": {
         "pro_macro": "templates_v2/pro_macro/121_RedPanda_Autumn_Tea_Pro.xlsm",
         "excel_universal_offline": "templates_v2/excel_universal_offline/121_RedPanda_Autumn_Tea.xlsx",
@@ -1655,13 +1665,18 @@
       "version": "v2",
       "category": "Editorial Focus Studio v2 (#121-#130)",
       "stem": "122_SeaOtter_Misty_Cove",
-      "title_vi": "Rái Cá Biển - Vịnh Sương (Xanh dương khói)",
+      "title_vi": "Rái Cá Biển - Vịnh Sương (Xanh băng & Tím sương)",
       "palette": {
-        "primary": "#6B9EC4",
-        "tint": "#F0F6FA",
-        "ink": "#263B4D"
+        "canvas": "#F2F6FA",
+        "primary": "#7BAFD4",
+        "secondary": "#A79ED6",
+        "tint": "#E6F2FA",
+        "ink": "#1E2D3D"
       },
-      "audio": "templates_v2/audio/soft_chime.wav",
+      "audio": [
+        "templates_v2/audio/cozy_focus_loop.wav",
+        "templates_v2/audio/soft_chime.wav"
+      ],
       "editions": {
         "pro_macro": "templates_v2/pro_macro/122_SeaOtter_Misty_Cove_Pro.xlsm",
         "excel_universal_offline": "templates_v2/excel_universal_offline/122_SeaOtter_Misty_Cove.xlsx",
@@ -1676,11 +1691,16 @@
       "stem": "123_Quokka_Butter_Bakery",
       "title_vi": "Quokka - Tiệm Bánh Bơ (Vàng bơ kem)",
       "palette": {
+        "canvas": "#F9F5EB",
         "primary": "#D4A359",
-        "tint": "#FCF8EE",
-        "ink": "#4D3B26"
+        "secondary": "#DFAF9A",
+        "tint": "#F9EEDB",
+        "ink": "#42311E"
       },
-      "audio": "templates_v2/audio/soft_chime.wav",
+      "audio": [
+        "templates_v2/audio/cozy_focus_loop.wav",
+        "templates_v2/audio/soft_chime.wav"
+      ],
       "editions": {
         "pro_macro": "templates_v2/pro_macro/123_Quokka_Butter_Bakery_Pro.xlsm",
         "excel_universal_offline": "templates_v2/excel_universal_offline/123_Quokka_Butter_Bakery.xlsx",
@@ -1695,11 +1715,16 @@
       "stem": "124_ShimaEnaga_Winter_Frost",
       "title_vi": "Chim Tuyết Shima - Sương Đông (Xanh tuyết dịu)",
       "palette": {
+        "canvas": "#F2F6F9",
         "primary": "#7C9EB2",
-        "tint": "#F2F6F9",
-        "ink": "#2C3E4C"
+        "secondary": "#D49AA8",
+        "tint": "#E7F0F5",
+        "ink": "#243440"
       },
-      "audio": "templates_v2/audio/soft_chime.wav",
+      "audio": [
+        "templates_v2/audio/cozy_focus_loop.wav",
+        "templates_v2/audio/soft_chime.wav"
+      ],
       "editions": {
         "pro_macro": "templates_v2/pro_macro/124_ShimaEnaga_Winter_Frost_Pro.xlsm",
         "excel_universal_offline": "templates_v2/excel_universal_offline/124_ShimaEnaga_Winter_Frost.xlsx",
@@ -1714,11 +1739,16 @@
       "stem": "125_Axolotl_Sakura_Mist",
       "title_vi": "Axolotl - Sương Hoa Đào (Hồng phấn sương)",
       "palette": {
+        "canvas": "#FAF2F5",
         "primary": "#D88CA3",
-        "tint": "#FDF3F6",
-        "ink": "#4E2D38"
+        "secondary": "#ABA1D8",
+        "tint": "#FCEAF0",
+        "ink": "#452630"
       },
-      "audio": "templates_v2/audio/soft_chime.wav",
+      "audio": [
+        "templates_v2/audio/cozy_focus_loop.wav",
+        "templates_v2/audio/soft_chime.wav"
+      ],
       "editions": {
         "pro_macro": "templates_v2/pro_macro/125_Axolotl_Sakura_Mist_Pro.xlsm",
         "excel_universal_offline": "templates_v2/excel_universal_offline/125_Axolotl_Sakura_Mist.xlsx",
@@ -1733,11 +1763,16 @@
       "stem": "126_ShibaInu_Matcha_Studio",
       "title_vi": "Cún Shiba - Phòng Trà Matcha (Xanh trà dịu)",
       "palette": {
+        "canvas": "#F3F6F1",
         "primary": "#7A9B76",
-        "tint": "#F3F7F2",
-        "ink": "#2E402C"
+        "secondary": "#CFAF82",
+        "tint": "#E8F2E6",
+        "ink": "#263624"
       },
-      "audio": "templates_v2/audio/soft_chime.wav",
+      "audio": [
+        "templates_v2/audio/cozy_focus_loop.wav",
+        "templates_v2/audio/soft_chime.wav"
+      ],
       "editions": {
         "pro_macro": "templates_v2/pro_macro/126_ShibaInu_Matcha_Studio_Pro.xlsm",
         "excel_universal_offline": "templates_v2/excel_universal_offline/126_ShibaInu_Matcha_Studio.xlsx",
@@ -1750,13 +1785,18 @@
       "version": "v2",
       "category": "Editorial Focus Studio v2 (#121-#130)",
       "stem": "127_FennecFox_Starry_Indigo",
-      "title_vi": "Cáo Fennec - Đêm Sao Chàm (Tím chàm nhạt)",
+      "title_vi": "Cáo Fennec - Đêm Sao Tím (Tím oải hương sáng dịu)",
       "palette": {
+        "canvas": "#F3F3FA",
         "primary": "#7F84B8",
-        "tint": "#F3F4FA",
-        "ink": "#2A2D4F"
+        "secondary": "#B89AD4",
+        "tint": "#EAEBF9",
+        "ink": "#25284A"
       },
-      "audio": "templates_v2/audio/soft_chime.wav",
+      "audio": [
+        "templates_v2/audio/cozy_focus_loop.wav",
+        "templates_v2/audio/soft_chime.wav"
+      ],
       "editions": {
         "pro_macro": "templates_v2/pro_macro/127_FennecFox_Starry_Indigo_Pro.xlsm",
         "excel_universal_offline": "templates_v2/excel_universal_offline/127_FennecFox_Starry_Indigo.xlsx",
@@ -1771,11 +1811,16 @@
       "stem": "128_HarpSeal_Glacial_Mint",
       "title_vi": "Hải Cẩu Bông - Băng Bạc Hà (Xanh bạc hà)",
       "palette": {
+        "canvas": "#F0F7F6",
         "primary": "#68A8A0",
-        "tint": "#EFF8F7",
-        "ink": "#22423E"
+        "secondary": "#9CB4DF",
+        "tint": "#E4F4F2",
+        "ink": "#1D3B37"
       },
-      "audio": "templates_v2/audio/soft_chime.wav",
+      "audio": [
+        "templates_v2/audio/cozy_focus_loop.wav",
+        "templates_v2/audio/soft_chime.wav"
+      ],
       "editions": {
         "pro_macro": "templates_v2/pro_macro/128_HarpSeal_Glacial_Mint_Pro.xlsm",
         "excel_universal_offline": "templates_v2/excel_universal_offline/128_HarpSeal_Glacial_Mint.xlsx",
@@ -1790,11 +1835,16 @@
       "stem": "129_LopBunny_Berry_Cream",
       "title_vi": "Thỏ Tai Cụp - Kem Dâu (Hồng dâu kem)",
       "palette": {
+        "canvas": "#FAF2F3",
         "primary": "#CF7480",
-        "tint": "#FDF2F4",
-        "ink": "#4F262D"
+        "secondary": "#8FB58E",
+        "tint": "#FAE8EB",
+        "ink": "#472027"
       },
-      "audio": "templates_v2/audio/soft_chime.wav",
+      "audio": [
+        "templates_v2/audio/cozy_focus_loop.wav",
+        "templates_v2/audio/soft_chime.wav"
+      ],
       "editions": {
         "pro_macro": "templates_v2/pro_macro/129_LopBunny_Berry_Cream_Pro.xlsm",
         "excel_universal_offline": "templates_v2/excel_universal_offline/129_LopBunny_Berry_Cream.xlsx",
@@ -1809,11 +1859,16 @@
       "stem": "130_Koala_Eucalyptus_Cloud",
       "title_vi": "Gấu Koala - Mây Bạch Đàn (Xanh xám bạch đàn)",
       "palette": {
+        "canvas": "#F2F5F4",
         "primary": "#849B91",
-        "tint": "#F3F6F5",
-        "ink": "#2F3D37"
+        "secondary": "#B5A6D4",
+        "tint": "#E8F0ED",
+        "ink": "#27352F"
       },
-      "audio": "templates_v2/audio/soft_chime.wav",
+      "audio": [
+        "templates_v2/audio/cozy_focus_loop.wav",
+        "templates_v2/audio/soft_chime.wav"
+      ],
       "editions": {
         "pro_macro": "templates_v2/pro_macro/130_Koala_Eucalyptus_Cloud_Pro.xlsm",
         "excel_universal_offline": "templates_v2/excel_universal_offline/130_Koala_Eucalyptus_Cloud.xlsx",

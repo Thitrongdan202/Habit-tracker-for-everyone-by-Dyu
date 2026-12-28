@@ -312,8 +312,8 @@ Public Sub HandleStudioMonthSwitch(ByVal ws As Worksheet)
     Set wsDb = GetDb()
 
     Dim mNum As Long, yNum As Long
-    mNum = MonthNameToNum(CStr(ws.Range("AA4").Value2))
-    yNum = CLng(Val(ws.Range("AE4").Value2))
+    mNum = MonthNameToNum(CStr(ws.Range("S4").Value2))
+    yNum = CLng(Val(ws.Range("V4").Value2))
     If mNum = 0 Or yNum < 2024 Or yNum > 2040 Then Exit Sub
 
     Dim newKey As String, oldKey As String
@@ -377,8 +377,8 @@ Private Sub StepStudioMonth(ByVal delta As Long)
     Set ws = GetAnchor("ANCHOR_V2_STUDIO")
     If ws Is Nothing Then Exit Sub
     Dim curM As Long, curY As Long
-    curM = MonthNameToNum(CStr(ws.Range("AA4").Value2))
-    curY = CLng(Val(ws.Range("AE4").Value2))
+    curM = MonthNameToNum(CStr(ws.Range("S4").Value2))
+    curY = CLng(Val(ws.Range("V4").Value2))
     If curM = 0 Then curM = 10
     If curY < 2024 Or curY > 2040 Then curY = 2026
     curM = curM + delta
@@ -390,8 +390,8 @@ Private Sub StepStudioMonth(ByVal delta As Long)
     If curY < 2024 Then curY = 2024
     If curY > 2040 Then curY = 2040
     Application.EnableEvents = False
-    ws.Range("AA4").Value2 = NumToMonthName(curM)
-    ws.Range("AE4").Value2 = curY
+    ws.Range("S4").Value2 = NumToMonthName(curM)
+    ws.Range("V4").Value2 = curY
     Application.EnableEvents = True
     HandleStudioMonthSwitch ws
 End Sub

@@ -118,8 +118,11 @@ def scan_v2_templates() -> list[dict]:
             "category": "Editorial Focus Studio v2 (#121-#130)",
             "stem": stem,
             "title_vi": animal.vi_menu_name if animal else stem.replace("_", " "),
-            "palette": {"primary": animal.primary, "tint": animal.tint, "ink": animal.ink} if animal else {},
-            "audio": "templates_v2/audio/soft_chime.wav",
+            "palette": {"canvas": animal.canvas, "primary": animal.primary, "secondary": animal.secondary, "tint": animal.tint, "ink": animal.ink} if animal else {},
+            "audio": [
+                "templates_v2/audio/cozy_focus_loop.wav",
+                "templates_v2/audio/soft_chime.wav",
+            ],
             "editions": ed_map,
         })
     items.sort(key=lambda x: x["id"])
@@ -131,8 +134,10 @@ def main():
     v2_items = scan_v2_templates()
     all_items = v1_items + v2_items
 
-    audio_rel = "templates_v2/audio/soft_chime.wav"
-    assert (ROOT / audio_rel).exists(), f"Missing audio chime: {audio_rel}"
+    audio_chime = "templates_v2/audio/soft_chime.wav"
+    audio_bgm = "templates_v2/audio/cozy_focus_loop.wav"
+    assert (ROOT / audio_chime).exists(), f"Missing audio chime: {audio_chime}"
+    assert (ROOT / audio_bgm).exists(), f"Missing audio bgm: {audio_bgm}"
 
     manifest = {
         "name": "Habit & Focus Tracker Collection - by Dyu",
@@ -148,7 +153,9 @@ def main():
                 "label": "Bộ Mới - Version 2 (#121-#130): 10 Con Vật Editorial + Đồng Hồ Tập Trung & Nhạc",
                 "count": len(v2_items),
                 "folder": "templates_v2",
-                "audio_chime": audio_rel,
+                "audio_bgm": audio_bgm,
+                "audio_chime": audio_chime,
+                "audio_files": [audio_bgm, audio_chime],
             },
             "v1": {
                 "label": "Bộ Đầy Đủ - Version 1 (#01-#120): Chiikawa, Pokémon, Mèo Shota, Lễ Hội, Core",
