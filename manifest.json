@@ -1,43 +1,71 @@
 {
-  "name": "Habit & Vocabulary Tracker Collection for Everyone — by Dyu",
-  "version": "v5.0",
-  "edition": "120 Templates Complete Edition",
+  "name": "Habit & Focus Tracker Collection - by Dyu",
+  "version": "v6.0",
+  "edition": "Version 1 (#01-#120) + Version 2 Editorial Focus Studio (#121-#130)",
+  "default_branch": "v6-editorial-animals",
+  "repo": "Thitrongdan202/Habit-tracker-for-everyone-by-Dyu",
   "author": "Dyu (Thân Trọng Duy)",
-  "total_templates": 120,
-  "total_files": 480,
+  "total_templates": 130,
+  "total_files": 520,
+  "versions": {
+    "v2": {
+      "label": "Bộ Mới - Version 2 (#121-#130): 10 Con Vật Editorial + Đồng Hồ Tập Trung & Nhạc",
+      "count": 10,
+      "folder": "templates_v2",
+      "audio_chime": "templates_v2/audio/soft_chime.wav"
+    },
+    "v1": {
+      "label": "Bộ Đầy Đủ - Version 1 (#01-#120): Chiikawa, Pokémon, Mèo Shota, Lễ Hội, Core",
+      "count": 120,
+      "folder": "templates"
+    }
+  },
   "collections": [
     {
+      "name": "Editorial Focus Studio v2",
+      "version": "v2",
+      "range": "#121-#130",
+      "count": 10
+    },
+    {
       "name": "Core Collection",
+      "version": "v1",
       "range": "#01-#60",
       "count": 60
     },
     {
       "name": "Loopy & Lotso Collection",
+      "version": "v1",
       "range": "#61-#80",
       "count": 20
     },
     {
       "name": "Holiday Special (Christmas & New Year)",
+      "version": "v1",
       "range": "#81-#95",
       "count": 15
     },
     {
       "name": "Chiikawa Vocabulary Trackers",
+      "version": "v1",
       "range": "#96-#100",
       "count": 5
     },
     {
       "name": "Bonus Meme Edition (Shota Sassy Cat)",
+      "version": "v1",
       "range": "#101",
       "count": 1
     },
     {
       "name": "Chiikawa Grand Finale",
+      "version": "v1",
       "range": "#102-#110",
       "count": 9
     },
     {
       "name": "Pokémon Evolution Finale",
+      "version": "v1",
       "range": "#111-#120",
       "count": 10
     }
@@ -45,8 +73,10 @@
   "templates": [
     {
       "id": 1,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "01_Sunflower_Garden_Blush",
+      "title_vi": "Vườn Hướng Dương Pastel (Sunflower Garden)",
       "editions": {
         "pro_macro": "templates/pro_macro/01_Sunflower_Garden_Blush_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/01_Sunflower_Garden_Blush.xlsx",
@@ -56,8 +86,10 @@
     },
     {
       "id": 2,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "02_Cactus_Bloom_Pastel_Weeks",
+      "title_vi": "Xương Rồng Nở Hoa — 5 Tuần Pastel",
       "editions": {
         "pro_macro": "templates/pro_macro/02_Cactus_Bloom_Pastel_Weeks_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/02_Cactus_Bloom_Pastel_Weeks.xlsx",
@@ -67,8 +99,10 @@
     },
     {
       "id": 3,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "03_Rainbow_Executive_Donuts",
+      "title_vi": "Cầu Vồng Dashboard & 5 Biểu Đồ Tròn",
       "editions": {
         "pro_macro": "templates/pro_macro/03_Rainbow_Executive_Donuts_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/03_Rainbow_Executive_Donuts.xlsx",
@@ -78,8 +112,10 @@
     },
     {
       "id": 4,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "04_Sage_Botanical_Habit_And_Budget",
+      "title_vi": "Lá Xanh Thói Quen & Ngân Sách Cá Nhân",
       "editions": {
         "pro_macro": "templates/pro_macro/04_Sage_Botanical_Habit_And_Budget_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/04_Sage_Botanical_Habit_And_Budget.xlsx",
@@ -89,8 +125,10 @@
     },
     {
       "id": 5,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "05_Lavender_Dream_Wellness_Mood",
+      "title_vi": "Oải Hương Chăm Sóc Giấc Ngủ & Tâm Trạng",
       "editions": {
         "pro_macro": "templates/pro_macro/05_Lavender_Dream_Wellness_Mood_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/05_Lavender_Dream_Wellness_Mood.xlsx",
@@ -100,8 +138,10 @@
     },
     {
       "id": 6,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "06_Midnight_Navy_Blush_Focus",
+      "title_vi": "Navy Tập Trung Deep Work & Điểm XP",
       "editions": {
         "pro_macro": "templates/pro_macro/06_Midnight_Navy_Blush_Focus_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/06_Midnight_Navy_Blush_Focus.xlsx",
@@ -111,8 +151,10 @@
     },
     {
       "id": 7,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "07_Sakura_Zen_Study_Planner",
+      "title_vi": "Hoa Anh Đào Học Tập & Giờ Focus",
       "editions": {
         "pro_macro": "templates/pro_macro/07_Sakura_Zen_Study_Planner_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/07_Sakura_Zen_Study_Planner.xlsx",
@@ -122,8 +164,10 @@
     },
     {
       "id": 8,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "08_Ocean_Coral_Fitness_Energy",
+      "title_vi": "San Hô Đại Dương Tập Luyện & Năng Lượng",
       "editions": {
         "pro_macro": "templates/pro_macro/08_Ocean_Coral_Fitness_Energy_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/08_Ocean_Coral_Fitness_Energy.xlsx",
@@ -133,8 +177,10 @@
     },
     {
       "id": 9,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "09_Matcha_Cafe_Daily_Routine",
+      "title_vi": "Matcha Cafe Lịch Trình Sáng / Tối",
       "editions": {
         "pro_macro": "templates/pro_macro/09_Matcha_Cafe_Daily_Routine_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/09_Matcha_Cafe_Daily_Routine.xlsx",
@@ -144,8 +190,10 @@
     },
     {
       "id": 10,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "10_Aurora_Glow_RPG_Quest_Tracker",
+      "title_vi": "Cực Quang RPG Thăng Cấp Thói Quen",
       "editions": {
         "pro_macro": "templates/pro_macro/10_Aurora_Glow_RPG_Quest_Tracker_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/10_Aurora_Glow_RPG_Quest_Tracker.xlsx",
@@ -155,8 +203,10 @@
     },
     {
       "id": 11,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "11_Velvet_Rose_Garden",
+      "title_vi": "Vườn Hồng Nhung Tím Lavender (Velvet Rose)",
       "editions": {
         "pro_macro": "templates/pro_macro/11_Velvet_Rose_Garden_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/11_Velvet_Rose_Garden.xlsx",
@@ -166,8 +216,10 @@
     },
     {
       "id": 12,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "12_Blue_Tulip_Mint_Breeze",
+      "title_vi": "Tulip Xanh Lam — Dải Màu Mint Chanh",
       "editions": {
         "pro_macro": "templates/pro_macro/12_Blue_Tulip_Mint_Breeze_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/12_Blue_Tulip_Mint_Breeze.xlsx",
@@ -177,8 +229,10 @@
     },
     {
       "id": 13,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "13_Buttercream_Blossom_Bars",
+      "title_vi": "Kem Bơ Biểu Đồ Cột Caramel & Hoa Nở",
       "editions": {
         "pro_macro": "templates/pro_macro/13_Buttercream_Blossom_Bars_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/13_Buttercream_Blossom_Bars.xlsx",
@@ -188,8 +242,10 @@
     },
     {
       "id": 14,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "14_Emerald_Forest_Gold_Stars",
+      "title_vi": "Rừng Ngọc Bích & Sao Vàng (Gold Stars)",
       "editions": {
         "pro_macro": "templates/pro_macro/14_Emerald_Forest_Gold_Stars_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/14_Emerald_Forest_Gold_Stars.xlsx",
@@ -199,8 +255,10 @@
     },
     {
       "id": 15,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "15_Mocha_Rose_Terracotta_Sunflower",
+      "title_vi": "Hướng Dương Mocha & Hồng Đất Terracotta",
       "editions": {
         "pro_macro": "templates/pro_macro/15_Mocha_Rose_Terracotta_Sunflower_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/15_Mocha_Rose_Terracotta_Sunflower.xlsx",
@@ -210,8 +268,10 @@
     },
     {
       "id": 16,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "16_Dream_Home_Architect_Builder",
+      "title_vi": "Xây Ngôi Nhà Mơ Ước (6 Cấp Độ Kiến Trúc)",
       "editions": {
         "pro_macro": "templates/pro_macro/16_Dream_Home_Architect_Builder_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/16_Dream_Home_Architect_Builder.xlsx",
@@ -221,8 +281,10 @@
     },
     {
       "id": 17,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "17_Wildflower_Bloom_Daily_Mood",
+      "title_vi": "Hoa Dại 5 Cánh & Tâm Trạng Mỗi Ngày",
       "editions": {
         "pro_macro": "templates/pro_macro/17_Wildflower_Bloom_Daily_Mood_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/17_Wildflower_Bloom_Daily_Mood.xlsx",
@@ -232,8 +294,10 @@
     },
     {
       "id": 18,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "18_Plum_Oak_Master_Suite",
+      "title_vi": "Cây Sồi Tím Mận & Bảng Tuần/Tháng Toàn Diện",
       "editions": {
         "pro_macro": "templates/pro_macro/18_Plum_Oak_Master_Suite_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/18_Plum_Oak_Master_Suite.xlsx",
@@ -243,8 +307,10 @@
     },
     {
       "id": 19,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "19_Meadow_Emerald_Sunflower",
+      "title_vi": "Hướng Dương Đồng Cỏ Xanh Ngọc Lục Bảo",
       "editions": {
         "pro_macro": "templates/pro_macro/19_Meadow_Emerald_Sunflower_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/19_Meadow_Emerald_Sunflower.xlsx",
@@ -254,8 +320,10 @@
     },
     {
       "id": 20,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "20_Cream_Alpaca_Cozy_Budget",
+      "title_vi": "Alpaca Kem Cozy Cafe (Khăn Len, Mũ Nồi & Latte)",
       "editions": {
         "pro_macro": "templates/pro_macro/20_Cream_Alpaca_Cozy_Budget_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/20_Cream_Alpaca_Cozy_Budget.xlsx",
@@ -265,8 +333,10 @@
     },
     {
       "id": 21,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "21_Blush_Alpaca_Flower_Crown",
+      "title_vi": "Alpaca Hồng Vườn Cổ Tích (Giỏ Hoa & Vòng Hoa)",
       "editions": {
         "pro_macro": "templates/pro_macro/21_Blush_Alpaca_Flower_Crown_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/21_Blush_Alpaca_Flower_Crown.xlsx",
@@ -276,8 +346,10 @@
     },
     {
       "id": 22,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "22_Matcha_Alpaca_Meadow",
+      "title_vi": "Alpaca Matcha Picnic (Yên Thêu & Mũ Cói)",
       "editions": {
         "pro_macro": "templates/pro_macro/22_Matcha_Alpaca_Meadow_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/22_Matcha_Alpaca_Meadow.xlsx",
@@ -287,8 +359,10 @@
     },
     {
       "id": 23,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "23_Bamboo_Panda_Zen_Garden",
+      "title_vi": "Gấu Trúc Mochi Tròn Xoe (Onigiri & Khăn Đỏ)",
       "editions": {
         "pro_macro": "templates/pro_macro/23_Bamboo_Panda_Zen_Garden_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/23_Bamboo_Panda_Zen_Garden.xlsx",
@@ -298,8 +372,10 @@
     },
     {
       "id": 24,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "24_Royal_Cat_Saving_Cash",
+      "title_vi": "Mèo Hoàng Gia Tiết Kiệm & Vương Quốc Mèo",
       "editions": {
         "pro_macro": "templates/pro_macro/24_Royal_Cat_Saving_Cash_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/24_Royal_Cat_Saving_Cash.xlsx",
@@ -309,8 +385,10 @@
     },
     {
       "id": 25,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "25_Ginger_Kitten_Basket_Routine",
+      "title_vi": "Mèo Cam Giỏ Mây & Bảng Xếp Hạng Thói Quen",
       "editions": {
         "pro_macro": "templates/pro_macro/25_Ginger_Kitten_Basket_Routine_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/25_Ginger_Kitten_Basket_Routine.xlsx",
@@ -320,8 +398,10 @@
     },
     {
       "id": 26,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "26_Pastel_Purple_Royal_Cat",
+      "title_vi": "Mèo Ánh Sao Lavender (Trăng Khuyết & Mũ Nồi Sao)",
       "editions": {
         "pro_macro": "templates/pro_macro/26_Pastel_Purple_Royal_Cat_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/26_Pastel_Purple_Royal_Cat.xlsx",
@@ -331,8 +411,10 @@
     },
     {
       "id": 27,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "27_Hatching_Chick_Icon_Studio",
+      "title_vi": "Gà Con Nở Trứng 6 Giai Đoạn (Studio)",
       "editions": {
         "pro_macro": "templates/pro_macro/27_Hatching_Chick_Icon_Studio_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/27_Hatching_Chick_Icon_Studio.xlsx",
@@ -342,8 +424,10 @@
     },
     {
       "id": 28,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "28_Cotton_Candy_Jar_Sweet",
+      "title_vi": "Hũ Kẹo Bông Gòn Pastel Hồng-Xanh",
       "editions": {
         "pro_macro": "templates/pro_macro/28_Cotton_Candy_Jar_Sweet_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/28_Cotton_Candy_Jar_Sweet.xlsx",
@@ -353,8 +437,10 @@
     },
     {
       "id": 29,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "29_Watercolor_Rose_Bouquet",
+      "title_vi": "Bó Hoa Hồng Màu Nước & Chánh Niệm",
       "editions": {
         "pro_macro": "templates/pro_macro/29_Watercolor_Rose_Bouquet_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/29_Watercolor_Rose_Bouquet.xlsx",
@@ -364,8 +450,10 @@
     },
     {
       "id": 30,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "30_Shiba_Inu_Happy_Bork",
+      "title_vi": "Cún Shiba Inu Khăn Đỏ Karakusa & Xương Vàng",
       "editions": {
         "pro_macro": "templates/pro_macro/30_Shiba_Inu_Happy_Bork_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/30_Shiba_Inu_Happy_Bork.xlsx",
@@ -375,8 +463,10 @@
     },
     {
       "id": 31,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "31_Akita_Inu_Snow_Loyal",
+      "title_vi": "Cún Akita Tuyết Trắng & Chuông Shimenawa",
       "editions": {
         "pro_macro": "templates/pro_macro/31_Akita_Inu_Snow_Loyal_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/31_Akita_Inu_Snow_Loyal.xlsx",
@@ -386,8 +476,10 @@
     },
     {
       "id": 32,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "32_Sakura_Blossom_Minimalist",
+      "title_vi": "Cây Hoa Anh Đào Tối Giản (Minimalist)",
       "editions": {
         "pro_macro": "templates/pro_macro/32_Sakura_Blossom_Minimalist_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/32_Sakura_Blossom_Minimalist.xlsx",
@@ -397,8 +489,10 @@
     },
     {
       "id": 33,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "33_Peach_Mochi_Cat_Mood_Suite",
+      "title_vi": "Mèo Mochi Quýt Mikan + 6 Cảm Xúc & To-Do",
       "editions": {
         "pro_macro": "templates/pro_macro/33_Peach_Mochi_Cat_Mood_Suite_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/33_Peach_Mochi_Cat_Mood_Suite.xlsx",
@@ -408,8 +502,10 @@
     },
     {
       "id": 34,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "34_Fluffy_Bunny_Sticker_Pop",
+      "title_vi": "Thỏ Bông Sticker Pop 5 Màu Pastel",
       "editions": {
         "pro_macro": "templates/pro_macro/34_Fluffy_Bunny_Sticker_Pop_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/34_Fluffy_Bunny_Sticker_Pop.xlsx",
@@ -419,8 +515,10 @@
     },
     {
       "id": 35,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "35_Milk_Mocha_Bear_Sweet_Love",
+      "title_vi": "Gấu Milk & Mocha + 5+1 Biểu Đồ Donut",
       "editions": {
         "pro_macro": "templates/pro_macro/35_Milk_Mocha_Bear_Sweet_Love_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/35_Milk_Mocha_Bear_Sweet_Love.xlsx",
@@ -430,8 +528,10 @@
     },
     {
       "id": 36,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "36_Digimon_Veemon_Miracle",
+      "title_vi": "Digimon Veemon → Magnamon (7 Cấp Tiến Hóa)",
       "editions": {
         "pro_macro": "templates/pro_macro/36_Digimon_Veemon_Miracle_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/36_Digimon_Veemon_Miracle.xlsx",
@@ -441,8 +541,10 @@
     },
     {
       "id": 37,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "37_Digimon_Agumon_Courage",
+      "title_vi": "Digimon Agumon → WarGreymon (7 Cấp Tiến Hóa)",
       "editions": {
         "pro_macro": "templates/pro_macro/37_Digimon_Agumon_Courage_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/37_Digimon_Agumon_Courage.xlsx",
@@ -452,8 +554,10 @@
     },
     {
       "id": 38,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "38_Digimon_Gatomon_Light",
+      "title_vi": "Digimon Gatomon → LovelyAngemon (7 Cấp Tiến Hóa)",
       "editions": {
         "pro_macro": "templates/pro_macro/38_Digimon_Gatomon_Light_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/38_Digimon_Gatomon_Light.xlsx",
@@ -463,8 +567,10 @@
     },
     {
       "id": 39,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "39_Digimon_Gabumon_Friendship",
+      "title_vi": "Digimon Gabumon → MetalGarurumon (7 Cấp Tiến Hóa)",
       "editions": {
         "pro_macro": "templates/pro_macro/39_Digimon_Gabumon_Friendship_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/39_Digimon_Gabumon_Friendship.xlsx",
@@ -474,8 +580,10 @@
     },
     {
       "id": 40,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "40_Digimon_Piyomon_Love",
+      "title_vi": "Digimon Piyomon → Phoenixmon (7 Cấp Tiến Hóa)",
       "editions": {
         "pro_macro": "templates/pro_macro/40_Digimon_Piyomon_Love_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/40_Digimon_Piyomon_Love.xlsx",
@@ -485,8 +593,10 @@
     },
     {
       "id": 41,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "41_Digimon_Patamon_Mythical",
+      "title_vi": "Digimon Patamon → Griffomon (7 Cấp Thần Thoại)",
       "editions": {
         "pro_macro": "templates/pro_macro/41_Digimon_Patamon_Mythical_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/41_Digimon_Patamon_Mythical.xlsx",
@@ -496,8 +606,10 @@
     },
     {
       "id": 42,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "42_Digimon_Palmon_Rose",
+      "title_vi": "Digimon Palmon → Rosemon (7 Cấp Tiên Hoa)",
       "editions": {
         "pro_macro": "templates/pro_macro/42_Digimon_Palmon_Rose_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/42_Digimon_Palmon_Rose.xlsx",
@@ -507,8 +619,10 @@
     },
     {
       "id": 43,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "43_Digimon_Gomamon_Arctic",
+      "title_vi": "Digimon Gomamon → AncientMegatheriummon (8 Cấp)",
       "editions": {
         "pro_macro": "templates/pro_macro/43_Digimon_Gomamon_Arctic_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/43_Digimon_Gomamon_Arctic.xlsx",
@@ -518,8 +632,10 @@
     },
     {
       "id": 44,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "44_Digimon_Guilmon_Crimson",
+      "title_vi": "Digimon Guilmon → Gallantmon Crimson (8 Cấp)",
       "editions": {
         "pro_macro": "templates/pro_macro/44_Digimon_Guilmon_Crimson_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/44_Digimon_Guilmon_Crimson.xlsx",
@@ -529,8 +645,10 @@
     },
     {
       "id": 45,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "45_Digimon_Terriermon_Mint",
+      "title_vi": "Digimon Terriermon → MegaGargomon (7 Cấp)",
       "editions": {
         "pro_macro": "templates/pro_macro/45_Digimon_Terriermon_Mint_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/45_Digimon_Terriermon_Mint.xlsx",
@@ -540,8 +658,10 @@
     },
     {
       "id": 46,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "46_Digimon_Renamon_Kuzuhamon",
+      "title_vi": "Digimon Renamon → Kuzuhamon Miko (8 Cấp)",
       "editions": {
         "pro_macro": "templates/pro_macro/46_Digimon_Renamon_Kuzuhamon_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/46_Digimon_Renamon_Kuzuhamon.xlsx",
@@ -551,8 +671,10 @@
     },
     {
       "id": 47,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "47_Digimon_Tentomon_Electro",
+      "title_vi": "Digimon Tentomon → HerakleKabuterimon (7 Cấp)",
       "editions": {
         "pro_macro": "templates/pro_macro/47_Digimon_Tentomon_Electro_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/47_Digimon_Tentomon_Electro.xlsx",
@@ -562,8 +684,10 @@
     },
     {
       "id": 48,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "48_Capybara_Avocado_Zen",
+      "title_vi": "Capybara Bơ Xanh Vẽ Tay (Nước & Bữa Bơ Zen)",
       "editions": {
         "pro_macro": "templates/pro_macro/48_Capybara_Avocado_Zen_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/48_Capybara_Avocado_Zen.xlsx",
@@ -573,8 +697,10 @@
     },
     {
       "id": 49,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "49_Capybara_Yuzu_Onsen_Spa",
+      "title_vi": "Capybara Suối Nóng Yuzu (5 Donut & Thư Giãn Tối)",
       "editions": {
         "pro_macro": "templates/pro_macro/49_Capybara_Yuzu_Onsen_Spa_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/49_Capybara_Yuzu_Onsen_Spa.xlsx",
@@ -584,8 +710,10 @@
     },
     {
       "id": 50,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "50_Capybara_Pip_Puddle_Besties",
+      "title_vi": "Đôi Bạn Pip & Puddle (Hồng-Tím Bestie Bond)",
       "editions": {
         "pro_macro": "templates/pro_macro/50_Capybara_Pip_Puddle_Besties_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/50_Capybara_Pip_Puddle_Besties.xlsx",
@@ -595,8 +723,10 @@
     },
     {
       "id": 51,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "51_Capybara_Boba_Lily_Pond",
+      "title_vi": "Capybara Hồ Sen Trà Sữa (Đếm Ly Boba Tuần)",
       "editions": {
         "pro_macro": "templates/pro_macro/51_Capybara_Boba_Lily_Pond_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/51_Capybara_Boba_Lily_Pond.xlsx",
@@ -606,8 +736,10 @@
     },
     {
       "id": 52,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "52_Capybara_Bookworm_Study",
+      "title_vi": "Capy & Chaptered (Giờ Học & Trang Sách)",
       "editions": {
         "pro_macro": "templates/pro_macro/52_Capybara_Bookworm_Study_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/52_Capybara_Bookworm_Study.xlsx",
@@ -617,8 +749,10 @@
     },
     {
       "id": 53,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "53_Capybara_Lofi_Picnic_Beats",
+      "title_vi": "Capybara Lofi Picnic (Đếm Phút Flow & Playlist)",
       "editions": {
         "pro_macro": "templates/pro_macro/53_Capybara_Lofi_Picnic_Beats_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/53_Capybara_Lofi_Picnic_Beats.xlsx",
@@ -628,8 +762,10 @@
     },
     {
       "id": 54,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "54_Capybara_Foodie_Snack_Club",
+      "title_vi": "Capybara Foodie Club (6 Mốc Mở Khóa Món Ngon)",
       "editions": {
         "pro_macro": "templates/pro_macro/54_Capybara_Foodie_Snack_Club_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/54_Capybara_Foodie_Snack_Club.xlsx",
@@ -639,8 +775,10 @@
     },
     {
       "id": 55,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "55_Capybara_Dino_Hoodie_Play",
+      "title_vi": "Capybara Áo Dino Xanh (Điểm Vui & 5 Thanh Pastel)",
       "editions": {
         "pro_macro": "templates/pro_macro/55_Capybara_Dino_Hoodie_Play_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/55_Capybara_Dino_Hoodie_Play.xlsx",
@@ -650,8 +788,10 @@
     },
     {
       "id": 56,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "56_Capybara_Apple_Orchard_Sweet",
+      "title_vi": "Capybara Vườn Táo Đỏ (Đếm Táo & Biết Ơn)",
       "editions": {
         "pro_macro": "templates/pro_macro/56_Capybara_Apple_Orchard_Sweet_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/56_Capybara_Apple_Orchard_Sweet.xlsx",
@@ -661,8 +801,10 @@
     },
     {
       "id": 57,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "57_Capybara_Pink_Cloud_Chill",
+      "title_vi": "Capybara Mây Hồng Tối Giản (Minimalist Chill)",
       "editions": {
         "pro_macro": "templates/pro_macro/57_Capybara_Pink_Cloud_Chill_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/57_Capybara_Pink_Cloud_Chill.xlsx",
@@ -672,8 +814,10 @@
     },
     {
       "id": 58,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "58_Capybara_Fairy_Party_Wish",
+      "title_vi": "Capybara Tiệc Tiên (5 Điều Ước Sao Tự Thắp Sáng)",
       "editions": {
         "pro_macro": "templates/pro_macro/58_Capybara_Fairy_Party_Wish_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/58_Capybara_Fairy_Party_Wish.xlsx",
@@ -683,8 +827,10 @@
     },
     {
       "id": 59,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "59_Capybara_SelfCare_GlowUp",
+      "title_vi": "Capybara Self-Care GlowUp (3 Thẻ Sáng-Chiều-Tối)",
       "editions": {
         "pro_macro": "templates/pro_macro/59_Capybara_SelfCare_GlowUp_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/59_Capybara_SelfCare_GlowUp.xlsx",
@@ -694,8 +840,10 @@
     },
     {
       "id": 60,
+      "version": "v1",
       "category": "Core Collection (#01-#60)",
       "stem": "60_Capybara_Snapshot_Traveler",
+      "title_vi": "Capybara Lữ Hành (Nhật Ký Polaroid & Dấu Hộ Chiếu)",
       "editions": {
         "pro_macro": "templates/pro_macro/60_Capybara_Snapshot_Traveler_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/60_Capybara_Snapshot_Traveler.xlsx",
@@ -705,8 +853,10 @@
     },
     {
       "id": 61,
-      "category": "Loopy Collection (#61-#70)",
+      "version": "v1",
+      "category": "Loopy & Lotso Collection (#61-#80)",
       "stem": "61_Loopy_Red_Bow_Glow_Up",
+      "title_vi": "Loopy Nơ Đỏ Glow-Up (Checklist 0→100% & Tự Tin)",
       "editions": {
         "pro_macro": "templates/pro_macro/61_Loopy_Red_Bow_Glow_Up_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/61_Loopy_Red_Bow_Glow_Up.xlsx",
@@ -716,8 +866,10 @@
     },
     {
       "id": 62,
-      "category": "Loopy Collection (#61-#70)",
+      "version": "v1",
+      "category": "Loopy & Lotso Collection (#61-#80)",
       "stem": "62_Loopy_Taiyaki_Street_Snack",
+      "title_vi": "Loopy Mũ Bánh Cá Taiyaki & Xiên Dango 3 Màu",
       "editions": {
         "pro_macro": "templates/pro_macro/62_Loopy_Taiyaki_Street_Snack_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/62_Loopy_Taiyaki_Street_Snack.xlsx",
@@ -727,8 +879,10 @@
     },
     {
       "id": 63,
-      "category": "Loopy Collection (#61-#70)",
+      "version": "v1",
+      "category": "Loopy & Lotso Collection (#61-#80)",
       "stem": "63_Loopy_Piggy_Dessert_Cafe",
+      "title_vi": "Loopy Mũ Heo Tiệm Bánh Kem Cherry & Phô Mai",
       "editions": {
         "pro_macro": "templates/pro_macro/63_Loopy_Piggy_Dessert_Cafe_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/63_Loopy_Piggy_Dessert_Cafe.xlsx",
@@ -738,8 +892,10 @@
     },
     {
       "id": 64,
-      "category": "Loopy Collection (#61-#70)",
+      "version": "v1",
+      "category": "Loopy & Lotso Collection (#61-#80)",
       "stem": "64_Loopy_Sauna_Sheep_Detox",
+      "title_vi": "Loopy Khăn Cừu Yangmeori Sauna (5 Donut Detox)",
       "editions": {
         "pro_macro": "templates/pro_macro/64_Loopy_Sauna_Sheep_Detox_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/64_Loopy_Sauna_Sheep_Detox.xlsx",
@@ -749,8 +905,10 @@
     },
     {
       "id": 65,
-      "category": "Loopy Collection (#61-#70)",
+      "version": "v1",
+      "category": "Loopy & Lotso Collection (#61-#80)",
       "stem": "65_Loopy_Honey_Bee_KPI",
+      "title_vi": "Loopy Ong Chăm Chỉ KPI (Deep Work & Hũ Mật)",
       "editions": {
         "pro_macro": "templates/pro_macro/65_Loopy_Honey_Bee_KPI_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/65_Loopy_Honey_Bee_KPI.xlsx",
@@ -760,8 +918,10 @@
     },
     {
       "id": 66,
-      "category": "Loopy Collection (#61-#70)",
+      "version": "v1",
+      "category": "Loopy & Lotso Collection (#61-#80)",
       "stem": "66_Loopy_Poolside_Duck_Chill",
+      "title_vi": "Loopy Hồ Bơi Phao Vịt Vàng (Nước & 5 Thanh Hè)",
       "editions": {
         "pro_macro": "templates/pro_macro/66_Loopy_Poolside_Duck_Chill_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/66_Loopy_Poolside_Duck_Chill.xlsx",
@@ -771,8 +931,10 @@
     },
     {
       "id": 67,
-      "category": "Loopy Collection (#61-#70)",
+      "version": "v1",
+      "category": "Loopy & Lotso Collection (#61-#80)",
       "stem": "67_Loopy_Fluffy_Commuter_Diary",
+      "title_vi": "Loopy Mũ Bông Nhật Ký Đi Làm & Tan Làm Đúng Giờ",
       "editions": {
         "pro_macro": "templates/pro_macro/67_Loopy_Fluffy_Commuter_Diary_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/67_Loopy_Fluffy_Commuter_Diary.xlsx",
@@ -782,8 +944,10 @@
     },
     {
       "id": 68,
-      "category": "Loopy Collection (#61-#70)",
+      "version": "v1",
+      "category": "Loopy & Lotso Collection (#61-#80)",
       "stem": "68_Loopy_Panda_Zen_Study",
+      "title_vi": "Loopy Mũ Gấu Trúc Học Tập Zen (Phút & Trang Sách)",
       "editions": {
         "pro_macro": "templates/pro_macro/68_Loopy_Panda_Zen_Study_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/68_Loopy_Panda_Zen_Study.xlsx",
@@ -793,8 +957,10 @@
     },
     {
       "id": 69,
-      "category": "Loopy Collection (#61-#70)",
+      "version": "v1",
+      "category": "Loopy & Lotso Collection (#61-#80)",
       "stem": "69_Loopy_Ruffle_Sleep_Routine",
+      "title_vi": "Loopy Rèm Bèo Nơ Hồng (Giấc Ngủ Ngon 8 Tiếng)",
       "editions": {
         "pro_macro": "templates/pro_macro/69_Loopy_Ruffle_Sleep_Routine_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/69_Loopy_Ruffle_Sleep_Routine.xlsx",
@@ -804,8 +970,10 @@
     },
     {
       "id": 70,
-      "category": "Loopy Collection (#61-#70)",
+      "version": "v1",
+      "category": "Loopy & Lotso Collection (#61-#80)",
       "stem": "70_Loopy_Hair_Roller_GRWM",
+      "title_vi": "Loopy Cuốn Lô Mái GRWM (Trà Ấm & Soi Gương)",
       "editions": {
         "pro_macro": "templates/pro_macro/70_Loopy_Hair_Roller_GRWM_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/70_Loopy_Hair_Roller_GRWM.xlsx",
@@ -815,8 +983,10 @@
     },
     {
       "id": 71,
-      "category": "Lotso Collection (#71-#80)",
+      "version": "v1",
+      "category": "Loopy & Lotso Collection (#61-#80)",
       "stem": "71_Lotso_Strawberry_Harvest",
+      "title_vi": "Gấu Dâu Lotso Thu Hoạch Dâu Tây (Giỏ Dâu & Mắt Tim)",
       "editions": {
         "pro_macro": "templates/pro_macro/71_Lotso_Strawberry_Harvest_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/71_Lotso_Strawberry_Harvest.xlsx",
@@ -826,8 +996,10 @@
     },
     {
       "id": 72,
-      "category": "Lotso Collection (#71-#80)",
+      "version": "v1",
+      "category": "Loopy & Lotso Collection (#61-#80)",
       "stem": "72_Lotso_Strawberry_Milk_Cafe",
+      "title_vi": "Lotso Quán Sữa Dâu Kem Tươi & Bánh Shortcake",
       "editions": {
         "pro_macro": "templates/pro_macro/72_Lotso_Strawberry_Milk_Cafe_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/72_Lotso_Strawberry_Milk_Cafe.xlsx",
@@ -837,8 +1009,10 @@
     },
     {
       "id": 73,
-      "category": "Lotso Collection (#71-#80)",
+      "version": "v1",
+      "category": "Loopy & Lotso Collection (#61-#80)",
       "stem": "73_Lotso_Berry_Flower_Crown",
+      "title_vi": "Lotso Kết Vương Miện Hoa Cúc & Chùm Dâu Đỏ",
       "editions": {
         "pro_macro": "templates/pro_macro/73_Lotso_Berry_Flower_Crown_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/73_Lotso_Berry_Flower_Crown.xlsx",
@@ -848,8 +1022,10 @@
     },
     {
       "id": 74,
-      "category": "Lotso Collection (#71-#80)",
+      "version": "v1",
+      "category": "Loopy & Lotso Collection (#61-#80)",
       "stem": "74_Lotso_Overalls_Toy_Workshop",
+      "title_vi": "Lotso Quần Yếm Xưởng Đồ Chơi (Sticker & Tên Lửa)",
       "editions": {
         "pro_macro": "templates/pro_macro/74_Lotso_Overalls_Toy_Workshop_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/74_Lotso_Overalls_Toy_Workshop.xlsx",
@@ -859,8 +1035,10 @@
     },
     {
       "id": 75,
-      "category": "Lotso Collection (#71-#80)",
+      "version": "v1",
+      "category": "Loopy & Lotso Collection (#61-#80)",
       "stem": "75_Lotso_LoFi_Earphones_Flow",
+      "title_vi": "Lotso Tai Nghe Lo-Fi (Phút Deep Flow & Playlist)",
       "editions": {
         "pro_macro": "templates/pro_macro/75_Lotso_LoFi_Earphones_Flow_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/75_Lotso_LoFi_Earphones_Flow.xlsx",
@@ -870,8 +1048,10 @@
     },
     {
       "id": 76,
-      "category": "Lotso Collection (#71-#80)",
+      "version": "v1",
+      "category": "Loopy & Lotso Collection (#61-#80)",
       "stem": "76_Lotso_Mood_Detox_Comic",
+      "title_vi": "Lotso Giải Độc Stress Tia Sét → Mưa Tim (5 Donut)",
       "editions": {
         "pro_macro": "templates/pro_macro/76_Lotso_Mood_Detox_Comic_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/76_Lotso_Mood_Detox_Comic.xlsx",
@@ -881,8 +1061,10 @@
     },
     {
       "id": 77,
-      "category": "Lotso Collection (#71-#80)",
+      "version": "v1",
+      "category": "Loopy & Lotso Collection (#61-#80)",
       "stem": "77_Lotso_Floral_Sweet_Dreams",
+      "title_vi": "Lotso Hái Hoa Đỏ & Giấc Mơ Cừu Tím Pastel",
       "editions": {
         "pro_macro": "templates/pro_macro/77_Lotso_Floral_Sweet_Dreams_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/77_Lotso_Floral_Sweet_Dreams.xlsx",
@@ -892,8 +1074,10 @@
     },
     {
       "id": 78,
-      "category": "Lotso Collection (#71-#80)",
+      "version": "v1",
+      "category": "Loopy & Lotso Collection (#61-#80)",
       "stem": "78_Lotso_Daisy_Cheek_Glow",
+      "title_vi": "Lotso Hoa Cúc Trắng Cài Tai & Áp Má Nháy Mắt",
       "editions": {
         "pro_macro": "templates/pro_macro/78_Lotso_Daisy_Cheek_Glow_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/78_Lotso_Daisy_Cheek_Glow.xlsx",
@@ -903,8 +1087,10 @@
     },
     {
       "id": 79,
-      "category": "Lotso Collection (#71-#80)",
+      "version": "v1",
+      "category": "Loopy & Lotso Collection (#61-#80)",
       "stem": "79_Lotso_Bunny_Headband_Selfcare",
+      "title_vi": "Lotso Bờm Tai Thỏ Spa Self-Care (Sáng-Ngày-Tối)",
       "editions": {
         "pro_macro": "templates/pro_macro/79_Lotso_Bunny_Headband_Selfcare_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/79_Lotso_Bunny_Headband_Selfcare.xlsx",
@@ -914,8 +1100,10 @@
     },
     {
       "id": 80,
-      "category": "Lotso Collection (#71-#80)",
+      "version": "v1",
+      "category": "Loopy & Lotso Collection (#61-#80)",
       "stem": "80_Lotso_Berry_Gift_Box_Party",
+      "title_vi": "Lotso Tiệc Hộp Quà Hồng, Cupcake & Confetti 100%",
       "editions": {
         "pro_macro": "templates/pro_macro/80_Lotso_Berry_Gift_Box_Party_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/80_Lotso_Berry_Gift_Box_Party.xlsx",
@@ -925,8 +1113,10 @@
     },
     {
       "id": 81,
+      "version": "v1",
       "category": "Holiday Special (#81-#95)",
       "stem": "81_Christmas_Tree_Glow",
+      "title_vi": "[Noel] Cây Thông Giáng Sinh & Winter Magic Finale",
       "editions": {
         "pro_macro": "templates/pro_macro/81_Christmas_Tree_Glow_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/81_Christmas_Tree_Glow.xlsx",
@@ -936,8 +1126,10 @@
     },
     {
       "id": 82,
+      "version": "v1",
       "category": "Holiday Special (#81-#95)",
       "stem": "82_Cozy_Snowman_Build",
+      "title_vi": "[Noel] Đắp Người Tuyết Ấm Áp & Mưa Tuyết Rơi",
       "editions": {
         "pro_macro": "templates/pro_macro/82_Cozy_Snowman_Build_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/82_Cozy_Snowman_Build.xlsx",
@@ -947,8 +1139,10 @@
     },
     {
       "id": 83,
+      "version": "v1",
       "category": "Holiday Special (#81-#95)",
       "stem": "83_Gingerbread_Bakery",
+      "title_vi": "[Noel] Tiệm Bánh Gừng & Ngôi Nhà Bánh Kem",
       "editions": {
         "pro_macro": "templates/pro_macro/83_Gingerbread_Bakery_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/83_Gingerbread_Bakery.xlsx",
@@ -958,8 +1152,10 @@
     },
     {
       "id": 84,
+      "version": "v1",
       "category": "Holiday Special (#81-#95)",
       "stem": "84_Santa_Gift_Delivery",
+      "title_vi": "[Noel] Ông Già Noel & Xe Trượt Tuyết Phát Quà",
       "editions": {
         "pro_macro": "templates/pro_macro/84_Santa_Gift_Delivery_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/84_Santa_Gift_Delivery.xlsx",
@@ -969,8 +1165,10 @@
     },
     {
       "id": 85,
+      "version": "v1",
       "category": "Holiday Special (#81-#95)",
       "stem": "85_Winter_Hot_Cocoa_Cafe",
+      "title_vi": "[Noel] Quán Ca Cao Nóng Kem Tươi & Kẹo Gậy",
       "editions": {
         "pro_macro": "templates/pro_macro/85_Winter_Hot_Cocoa_Cafe_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/85_Winter_Hot_Cocoa_Cafe.xlsx",
@@ -980,8 +1178,10 @@
     },
     {
       "id": 86,
+      "version": "v1",
       "category": "Holiday Special (#81-#95)",
       "stem": "86_Reindeer_Bell_Parade",
+      "title_vi": "[Noel] Bé Tuần Lộc Đèn Sừng & Chuông Giáng Sinh",
       "editions": {
         "pro_macro": "templates/pro_macro/86_Reindeer_Bell_Parade_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/86_Reindeer_Bell_Parade.xlsx",
@@ -991,8 +1191,10 @@
     },
     {
       "id": 87,
+      "version": "v1",
       "category": "Holiday Special (#81-#95)",
       "stem": "87_Christmas_Snow_Village",
+      "title_vi": "[Noel] Ngôi Làng Tuyết & Nhà Gỗ Sáng Đèn",
       "editions": {
         "pro_macro": "templates/pro_macro/87_Christmas_Snow_Village_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/87_Christmas_Snow_Village.xlsx",
@@ -1002,8 +1204,10 @@
     },
     {
       "id": 88,
+      "version": "v1",
       "category": "Holiday Special (#81-#95)",
       "stem": "88_Christmas_Wreath_Candle",
+      "title_vi": "[Noel] Vòng Nguyệt Quế & Nến Ấm Đêm Đông",
       "editions": {
         "pro_macro": "templates/pro_macro/88_Christmas_Wreath_Candle_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/88_Christmas_Wreath_Candle.xlsx",
@@ -1013,8 +1217,10 @@
     },
     {
       "id": 89,
+      "version": "v1",
       "category": "Holiday Special (#81-#95)",
       "stem": "89_Fireworks_Countdown",
+      "title_vi": "[Năm Mới] Đồng Hồ Giao Thừa & Pháo Hoa 3 Đợt",
       "editions": {
         "pro_macro": "templates/pro_macro/89_Fireworks_Countdown_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/89_Fireworks_Countdown.xlsx",
@@ -1024,8 +1230,10 @@
     },
     {
       "id": 90,
+      "version": "v1",
       "category": "Holiday Special (#81-#95)",
       "stem": "90_Lucky_Red_Envelope",
+      "title_vi": "[Năm Mới] Bao Lì Xì Mai Vàng & Mưa Xu Lộc",
       "editions": {
         "pro_macro": "templates/pro_macro/90_Lucky_Red_Envelope_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/90_Lucky_Red_Envelope.xlsx",
@@ -1035,8 +1243,10 @@
     },
     {
       "id": 91,
+      "version": "v1",
       "category": "Holiday Special (#81-#95)",
       "stem": "91_Maneki_Neko_Fortune",
+      "title_vi": "[Năm Mới] Mèo Thần Tài Vẫy Lộc Phú Quý",
       "editions": {
         "pro_macro": "templates/pro_macro/91_Maneki_Neko_Fortune_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/91_Maneki_Neko_Fortune.xlsx",
@@ -1046,8 +1256,10 @@
     },
     {
       "id": 92,
+      "version": "v1",
       "category": "Holiday Special (#81-#95)",
       "stem": "92_Sakura_Blossom_New_Year",
+      "title_vi": "[Năm Mới] Bonsai Hoa Anh Đào Nở Rộ Khai Xuân",
       "editions": {
         "pro_macro": "templates/pro_macro/92_Sakura_Blossom_New_Year_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/92_Sakura_Blossom_New_Year.xlsx",
@@ -1057,8 +1269,10 @@
     },
     {
       "id": 93,
+      "version": "v1",
       "category": "Holiday Special (#81-#95)",
       "stem": "93_Daruma_Wish_Goal",
+      "title_vi": "[Năm Mới] Búp Bê Daruma Vẽ Mắt Đạt Ước Nguyện",
       "editions": {
         "pro_macro": "templates/pro_macro/93_Daruma_Wish_Goal_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/93_Daruma_Wish_Goal.xlsx",
@@ -1068,8 +1282,10 @@
     },
     {
       "id": 94,
+      "version": "v1",
       "category": "Holiday Special (#81-#95)",
       "stem": "94_Cozy_Tea_New_Year_Mochi",
+      "title_vi": "[Năm Mới] Khay Trà Matcha & Bánh Kagami Mochi",
       "editions": {
         "pro_macro": "templates/pro_macro/94_Cozy_Tea_New_Year_Mochi_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/94_Cozy_Tea_New_Year_Mochi.xlsx",
@@ -1079,8 +1295,10 @@
     },
     {
       "id": 95,
+      "version": "v1",
       "category": "Holiday Special (#81-#95)",
       "stem": "95_New_Year_Festival_Lantern",
+      "title_vi": "[Năm Mới] Đèn Lồng Lễ Hội Hoa Đào Rực Rỡ",
       "editions": {
         "pro_macro": "templates/pro_macro/95_New_Year_Festival_Lantern_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/95_New_Year_Festival_Lantern.xlsx",
@@ -1090,8 +1308,10 @@
     },
     {
       "id": 96,
-      "category": "Chiikawa Vocabulary (#96-#100)",
+      "version": "v1",
+      "category": "Chiikawa Vocabulary Trackers (#96-#100)",
       "stem": "96_Chiikawa_SRS_Daily_Vocab",
+      "title_vi": "[Vocab] Chiikawa Strawberry Milk — SRS 5 Mốc (1–30d)",
       "editions": {
         "pro_macro": "templates/pro_macro/96_Chiikawa_SRS_Daily_Vocab_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/96_Chiikawa_SRS_Daily_Vocab.xlsx",
@@ -1101,8 +1321,10 @@
     },
     {
       "id": 97,
-      "category": "Chiikawa Vocabulary (#96-#100)",
+      "version": "v1",
+      "category": "Chiikawa Vocabulary Trackers (#96-#100)",
       "stem": "97_Hachiware_IELTS_Academic_Vocab",
+      "title_vi": "[Vocab] Hachiware Sky Study — IELTS Band 7.0–8.5",
       "editions": {
         "pro_macro": "templates/pro_macro/97_Hachiware_IELTS_Academic_Vocab_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/97_Hachiware_IELTS_Academic_Vocab.xlsx",
@@ -1112,8 +1334,10 @@
     },
     {
       "id": 98,
-      "category": "Chiikawa Vocabulary (#96-#100)",
+      "version": "v1",
+      "category": "Chiikawa Vocabulary Trackers (#96-#100)",
       "stem": "98_Usagi_Flashcard_Quiz_Speaking",
+      "title_vi": "[Vocab] Usagi Honey Flashcard — Quiz 2 Chiều & Speaking",
       "editions": {
         "pro_macro": "templates/pro_macro/98_Usagi_Flashcard_Quiz_Speaking_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/98_Usagi_Flashcard_Quiz_Speaking.xlsx",
@@ -1123,8 +1347,10 @@
     },
     {
       "id": 99,
-      "category": "Chiikawa Vocabulary (#96-#100)",
+      "version": "v1",
+      "category": "Chiikawa Vocabulary Trackers (#96-#100)",
       "stem": "99_Momonga_MultiLang_Media_Vocab",
+      "title_vi": "[Vocab] Momonga Lavender — Đa Ngôn Ngữ Phim/Nhạc/Sách",
       "editions": {
         "pro_macro": "templates/pro_macro/99_Momonga_MultiLang_Media_Vocab_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/99_Momonga_MultiLang_Media_Vocab.xlsx",
@@ -1134,8 +1360,10 @@
     },
     {
       "id": 100,
-      "category": "Chiikawa Vocabulary (#96-#100)",
+      "version": "v1",
+      "category": "Chiikawa Vocabulary Trackers (#96-#100)",
       "stem": "100_Chiikawa_Exam_Sprint_MistakeBank",
+      "title_vi": "[Vocab] Shisa Matcha — Đếm Ngược Thi & Từ Hay Quên",
       "editions": {
         "pro_macro": "templates/pro_macro/100_Chiikawa_Exam_Sprint_MistakeBank_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/100_Chiikawa_Exam_Sprint_MistakeBank.xlsx",
@@ -1145,8 +1373,10 @@
     },
     {
       "id": 101,
+      "version": "v1",
       "category": "Bonus Meme Edition (#101)",
       "stem": "101_Shota_Sassy_Meme_Cat",
+      "title_vi": "[BONUS #101] Shota Mèo Cợt Nhả (Deadpan → Pure Chaos!)",
       "editions": {
         "pro_macro": "templates/pro_macro/101_Shota_Sassy_Meme_Cat_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/101_Shota_Sassy_Meme_Cat.xlsx",
@@ -1156,8 +1386,10 @@
     },
     {
       "id": 102,
+      "version": "v1",
       "category": "Chiikawa Grand Finale (#102-#110)",
       "stem": "102_Chiikawa_Cloud_Dreamland",
+      "title_vi": "[v5.0 FINALE] Chiikawa Cloud Dreamland (Pastel + Bubble Cloud FX)",
       "editions": {
         "pro_macro": "templates/pro_macro/102_Chiikawa_Cloud_Dreamland_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/102_Chiikawa_Cloud_Dreamland.xlsx",
@@ -1167,8 +1399,10 @@
     },
     {
       "id": 103,
+      "version": "v1",
       "category": "Chiikawa Grand Finale (#102-#110)",
       "stem": "103_Hachiware_Starry_Midnight",
+      "title_vi": "[v5.0 FINALE] Hachiware Starry Midnight (DARK MODE + Meteor Shower FX)",
       "editions": {
         "pro_macro": "templates/pro_macro/103_Hachiware_Starry_Midnight_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/103_Hachiware_Starry_Midnight.xlsx",
@@ -1178,8 +1412,10 @@
     },
     {
       "id": 104,
+      "version": "v1",
       "category": "Chiikawa Grand Finale (#102-#110)",
       "stem": "104_Usagi_Yaha_PopArt_Arcade",
+      "title_vi": "[v5.0 FINALE] Usagi Yaha Pop-Art Arcade (Comic + Gravity Bounce FX)",
       "editions": {
         "pro_macro": "templates/pro_macro/104_Usagi_Yaha_PopArt_Arcade_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/104_Usagi_Yaha_PopArt_Arcade.xlsx",
@@ -1189,8 +1425,10 @@
     },
     {
       "id": 105,
+      "version": "v1",
       "category": "Chiikawa Grand Finale (#102-#110)",
       "stem": "105_Momonga_Velvet_Berry_Y2K",
+      "title_vi": "[v5.0 FINALE] Momonga Velvet Berry Y2K (Glossy + Spiral Vortex FX)",
       "editions": {
         "pro_macro": "templates/pro_macro/105_Momonga_Velvet_Berry_Y2K_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/105_Momonga_Velvet_Berry_Y2K.xlsx",
@@ -1200,8 +1438,10 @@
     },
     {
       "id": 106,
+      "version": "v1",
       "category": "Chiikawa Grand Finale (#102-#110)",
       "stem": "106_Kurimanju_Golden_Sunset",
+      "title_vi": "[v5.0 FINALE] Kurimanju Golden Sunset (Retro Autumn + Lanterns FX)",
       "editions": {
         "pro_macro": "templates/pro_macro/106_Kurimanju_Golden_Sunset_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/106_Kurimanju_Golden_Sunset.xlsx",
@@ -1211,8 +1451,10 @@
     },
     {
       "id": 107,
+      "version": "v1",
       "category": "Chiikawa Grand Finale (#102-#110)",
       "stem": "107_Rakko_Royal_Chronicle",
+      "title_vi": "[v5.0 FINALE] Rakko Royal Chronicle (Knight + Gold Blade Slash FX)",
       "editions": {
         "pro_macro": "templates/pro_macro/107_Rakko_Royal_Chronicle_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/107_Rakko_Royal_Chronicle.xlsx",
@@ -1222,8 +1464,10 @@
     },
     {
       "id": 108,
+      "version": "v1",
       "category": "Chiikawa Grand Finale (#102-#110)",
       "stem": "108_Shisa_Okinawa_Beach",
+      "title_vi": "[v5.0 FINALE] Shisa Okinawa Beach (Tropical Aqua + Ocean Wave FX)",
       "editions": {
         "pro_macro": "templates/pro_macro/108_Shisa_Okinawa_Beach_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/108_Shisa_Okinawa_Beach.xlsx",
@@ -1233,8 +1477,10 @@
     },
     {
       "id": 109,
+      "version": "v1",
       "category": "Chiikawa Grand Finale (#102-#110)",
       "stem": "109_Kani_Vintage_Manga_Studio",
+      "title_vi": "[v5.0 FINALE] Kani Vintage Manga Studio (B&W Manga + Speedlines FX)",
       "editions": {
         "pro_macro": "templates/pro_macro/109_Kani_Vintage_Manga_Studio_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/109_Kani_Vintage_Manga_Studio.xlsx",
@@ -1244,8 +1490,10 @@
     },
     {
       "id": 110,
+      "version": "v1",
       "category": "Chiikawa Grand Finale (#102-#110)",
       "stem": "110_Chiikawa_AllStars_Grand_Finale",
+      "title_vi": "[v5.0 BOSS #110] Chiikawa All-Stars Finale (Fireworks + 6-Frame Dance!)",
       "editions": {
         "pro_macro": "templates/pro_macro/110_Chiikawa_AllStars_Grand_Finale_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/110_Chiikawa_AllStars_Grand_Finale.xlsx",
@@ -1255,8 +1503,10 @@
     },
     {
       "id": 111,
+      "version": "v1",
       "category": "Pokemon Evolution Finale (#111-#120)",
       "stem": "111_Pokemon_Pikachu_Electric_Pokedex",
+      "title_vi": "[v5.0] Pikachu Electric Pokédex (LED Frame + Thunderbolt Surge FX)",
       "editions": {
         "pro_macro": "templates/pro_macro/111_Pokemon_Pikachu_Electric_Pokedex_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/111_Pokemon_Pikachu_Electric_Pokedex.xlsx",
@@ -1266,8 +1516,10 @@
     },
     {
       "id": 112,
+      "version": "v1",
       "category": "Pokemon Evolution Finale (#111-#120)",
       "stem": "112_Pokemon_Charmander_Volcano_Forge",
+      "title_vi": "[v5.0] Charmander Volcano Forge (Dragon Scales + Blaze Inferno FX)",
       "editions": {
         "pro_macro": "templates/pro_macro/112_Pokemon_Charmander_Volcano_Forge_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/112_Pokemon_Charmander_Volcano_Forge.xlsx",
@@ -1277,8 +1529,10 @@
     },
     {
       "id": 113,
+      "version": "v1",
       "category": "Pokemon Evolution Finale (#111-#120)",
       "stem": "113_Pokemon_Bulbasaur_Botanical_Dex",
+      "title_vi": "[v5.0] Bulbasaur Botanical Dex (Vines + Solar Petal Storm FX)",
       "editions": {
         "pro_macro": "templates/pro_macro/113_Pokemon_Bulbasaur_Botanical_Dex_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/113_Pokemon_Bulbasaur_Botanical_Dex.xlsx",
@@ -1288,8 +1542,10 @@
     },
     {
       "id": 114,
+      "version": "v1",
       "category": "Pokemon Evolution Finale (#111-#120)",
       "stem": "114_Pokemon_Squirtle_Hydro_Tide",
+      "title_vi": "[v5.0] Squirtle Hydro Tide (Shell Shield + Hydro Cannon Splash FX)",
       "editions": {
         "pro_macro": "templates/pro_macro/114_Pokemon_Squirtle_Hydro_Tide_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/114_Pokemon_Squirtle_Hydro_Tide.xlsx",
@@ -1299,8 +1555,10 @@
     },
     {
       "id": 115,
+      "version": "v1",
       "category": "Pokemon Evolution Finale (#111-#120)",
       "stem": "115_Pokemon_Gengar_Shadow_Night",
+      "title_vi": "[v5.0] Gengar Shadow Night (DARK MODE + Shadow Ball & Mist FX)",
       "editions": {
         "pro_macro": "templates/pro_macro/115_Pokemon_Gengar_Shadow_Night_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/115_Pokemon_Gengar_Shadow_Night.xlsx",
@@ -1310,8 +1568,10 @@
     },
     {
       "id": 116,
+      "version": "v1",
       "category": "Pokemon Evolution Finale (#111-#120)",
       "stem": "116_Pokemon_Azumarill_Bubble_Fairy",
+      "title_vi": "[v5.0] Azumarill Bubble Fairy (Bubbles + Aqua Fairy Stars FX)",
       "editions": {
         "pro_macro": "templates/pro_macro/116_Pokemon_Azumarill_Bubble_Fairy_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/116_Pokemon_Azumarill_Bubble_Fairy.xlsx",
@@ -1321,8 +1581,10 @@
     },
     {
       "id": 117,
+      "version": "v1",
       "category": "Pokemon Evolution Finale (#111-#120)",
       "stem": "117_Pokemon_Blissey_Center_Wellness",
+      "title_vi": "[v5.0] Blissey Center Wellness (Angel Wings + Soft-Boiled Aura FX)",
       "editions": {
         "pro_macro": "templates/pro_macro/117_Pokemon_Blissey_Center_Wellness_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/117_Pokemon_Blissey_Center_Wellness.xlsx",
@@ -1332,8 +1594,10 @@
     },
     {
       "id": 118,
+      "version": "v1",
       "category": "Pokemon Evolution Finale (#111-#120)",
       "stem": "118_Pokemon_Aggron_Steel_Blueprint",
+      "title_vi": "[v5.0] Aggron Steel Blueprint (Rivets + Iron Tail Shockwave FX)",
       "editions": {
         "pro_macro": "templates/pro_macro/118_Pokemon_Aggron_Steel_Blueprint_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/118_Pokemon_Aggron_Steel_Blueprint.xlsx",
@@ -1343,8 +1607,10 @@
     },
     {
       "id": 119,
+      "version": "v1",
       "category": "Pokemon Evolution Finale (#111-#120)",
       "stem": "119_Pokemon_Swampert_Hoenn_Lagoon",
+      "title_vi": "[v5.0] Swampert Hoenn Lagoon (Explorer Map + Muddy Surf Surge FX)",
       "editions": {
         "pro_macro": "templates/pro_macro/119_Pokemon_Swampert_Hoenn_Lagoon_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/119_Pokemon_Swampert_Hoenn_Lagoon.xlsx",
@@ -1354,13 +1620,205 @@
     },
     {
       "id": 120,
+      "version": "v1",
       "category": "Pokemon Evolution Finale (#111-#120)",
       "stem": "120_Pokemon_Serperior_Unova_Royalty",
+      "title_vi": "[v5.0 BOSS #120] Serperior Unova Royalty (Art-Nouveau + Leaf Storm 120!)",
       "editions": {
         "pro_macro": "templates/pro_macro/120_Pokemon_Serperior_Unova_Royalty_Pro.xlsm",
         "excel_universal_offline": "templates/excel_universal_offline/120_Pokemon_Serperior_Unova_Royalty.xlsx",
         "google_sheets_edition": "templates/google_sheets_edition/120_Pokemon_Serperior_Unova_Royalty.xlsx",
         "mobile_portrait_sheets": "templates/mobile_portrait_sheets/120_Pokemon_Serperior_Unova_Royalty_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 121,
+      "version": "v2",
+      "category": "Editorial Focus Studio v2 (#121-#130)",
+      "stem": "121_RedPanda_Autumn_Tea",
+      "title_vi": "Gấu Trúc Đỏ - Trà Thu (Cam đất kem)",
+      "palette": {
+        "primary": "#C87D55",
+        "tint": "#FBF4EE",
+        "ink": "#4A3228"
+      },
+      "audio": "templates_v2/audio/soft_chime.wav",
+      "editions": {
+        "pro_macro": "templates_v2/pro_macro/121_RedPanda_Autumn_Tea_Pro.xlsm",
+        "excel_universal_offline": "templates_v2/excel_universal_offline/121_RedPanda_Autumn_Tea.xlsx",
+        "google_sheets_edition": "templates_v2/google_sheets_edition/121_RedPanda_Autumn_Tea.xlsx",
+        "mobile_portrait_sheets": "templates_v2/mobile_portrait_sheets/121_RedPanda_Autumn_Tea_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 122,
+      "version": "v2",
+      "category": "Editorial Focus Studio v2 (#121-#130)",
+      "stem": "122_SeaOtter_Misty_Cove",
+      "title_vi": "Rái Cá Biển - Vịnh Sương (Xanh dương khói)",
+      "palette": {
+        "primary": "#6B9EC4",
+        "tint": "#F0F6FA",
+        "ink": "#263B4D"
+      },
+      "audio": "templates_v2/audio/soft_chime.wav",
+      "editions": {
+        "pro_macro": "templates_v2/pro_macro/122_SeaOtter_Misty_Cove_Pro.xlsm",
+        "excel_universal_offline": "templates_v2/excel_universal_offline/122_SeaOtter_Misty_Cove.xlsx",
+        "google_sheets_edition": "templates_v2/google_sheets_edition/122_SeaOtter_Misty_Cove.xlsx",
+        "mobile_portrait_sheets": "templates_v2/mobile_portrait_sheets/122_SeaOtter_Misty_Cove_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 123,
+      "version": "v2",
+      "category": "Editorial Focus Studio v2 (#121-#130)",
+      "stem": "123_Quokka_Butter_Bakery",
+      "title_vi": "Quokka - Tiệm Bánh Bơ (Vàng bơ kem)",
+      "palette": {
+        "primary": "#D4A359",
+        "tint": "#FCF8EE",
+        "ink": "#4D3B26"
+      },
+      "audio": "templates_v2/audio/soft_chime.wav",
+      "editions": {
+        "pro_macro": "templates_v2/pro_macro/123_Quokka_Butter_Bakery_Pro.xlsm",
+        "excel_universal_offline": "templates_v2/excel_universal_offline/123_Quokka_Butter_Bakery.xlsx",
+        "google_sheets_edition": "templates_v2/google_sheets_edition/123_Quokka_Butter_Bakery.xlsx",
+        "mobile_portrait_sheets": "templates_v2/mobile_portrait_sheets/123_Quokka_Butter_Bakery_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 124,
+      "version": "v2",
+      "category": "Editorial Focus Studio v2 (#121-#130)",
+      "stem": "124_ShimaEnaga_Winter_Frost",
+      "title_vi": "Chim Tuyết Shima - Sương Đông (Xanh tuyết dịu)",
+      "palette": {
+        "primary": "#7C9EB2",
+        "tint": "#F2F6F9",
+        "ink": "#2C3E4C"
+      },
+      "audio": "templates_v2/audio/soft_chime.wav",
+      "editions": {
+        "pro_macro": "templates_v2/pro_macro/124_ShimaEnaga_Winter_Frost_Pro.xlsm",
+        "excel_universal_offline": "templates_v2/excel_universal_offline/124_ShimaEnaga_Winter_Frost.xlsx",
+        "google_sheets_edition": "templates_v2/google_sheets_edition/124_ShimaEnaga_Winter_Frost.xlsx",
+        "mobile_portrait_sheets": "templates_v2/mobile_portrait_sheets/124_ShimaEnaga_Winter_Frost_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 125,
+      "version": "v2",
+      "category": "Editorial Focus Studio v2 (#121-#130)",
+      "stem": "125_Axolotl_Sakura_Mist",
+      "title_vi": "Axolotl - Sương Hoa Đào (Hồng phấn sương)",
+      "palette": {
+        "primary": "#D88CA3",
+        "tint": "#FDF3F6",
+        "ink": "#4E2D38"
+      },
+      "audio": "templates_v2/audio/soft_chime.wav",
+      "editions": {
+        "pro_macro": "templates_v2/pro_macro/125_Axolotl_Sakura_Mist_Pro.xlsm",
+        "excel_universal_offline": "templates_v2/excel_universal_offline/125_Axolotl_Sakura_Mist.xlsx",
+        "google_sheets_edition": "templates_v2/google_sheets_edition/125_Axolotl_Sakura_Mist.xlsx",
+        "mobile_portrait_sheets": "templates_v2/mobile_portrait_sheets/125_Axolotl_Sakura_Mist_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 126,
+      "version": "v2",
+      "category": "Editorial Focus Studio v2 (#121-#130)",
+      "stem": "126_ShibaInu_Matcha_Studio",
+      "title_vi": "Cún Shiba - Phòng Trà Matcha (Xanh trà dịu)",
+      "palette": {
+        "primary": "#7A9B76",
+        "tint": "#F3F7F2",
+        "ink": "#2E402C"
+      },
+      "audio": "templates_v2/audio/soft_chime.wav",
+      "editions": {
+        "pro_macro": "templates_v2/pro_macro/126_ShibaInu_Matcha_Studio_Pro.xlsm",
+        "excel_universal_offline": "templates_v2/excel_universal_offline/126_ShibaInu_Matcha_Studio.xlsx",
+        "google_sheets_edition": "templates_v2/google_sheets_edition/126_ShibaInu_Matcha_Studio.xlsx",
+        "mobile_portrait_sheets": "templates_v2/mobile_portrait_sheets/126_ShibaInu_Matcha_Studio_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 127,
+      "version": "v2",
+      "category": "Editorial Focus Studio v2 (#121-#130)",
+      "stem": "127_FennecFox_Starry_Indigo",
+      "title_vi": "Cáo Fennec - Đêm Sao Chàm (Tím chàm nhạt)",
+      "palette": {
+        "primary": "#7F84B8",
+        "tint": "#F3F4FA",
+        "ink": "#2A2D4F"
+      },
+      "audio": "templates_v2/audio/soft_chime.wav",
+      "editions": {
+        "pro_macro": "templates_v2/pro_macro/127_FennecFox_Starry_Indigo_Pro.xlsm",
+        "excel_universal_offline": "templates_v2/excel_universal_offline/127_FennecFox_Starry_Indigo.xlsx",
+        "google_sheets_edition": "templates_v2/google_sheets_edition/127_FennecFox_Starry_Indigo.xlsx",
+        "mobile_portrait_sheets": "templates_v2/mobile_portrait_sheets/127_FennecFox_Starry_Indigo_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 128,
+      "version": "v2",
+      "category": "Editorial Focus Studio v2 (#121-#130)",
+      "stem": "128_HarpSeal_Glacial_Mint",
+      "title_vi": "Hải Cẩu Bông - Băng Bạc Hà (Xanh bạc hà)",
+      "palette": {
+        "primary": "#68A8A0",
+        "tint": "#EFF8F7",
+        "ink": "#22423E"
+      },
+      "audio": "templates_v2/audio/soft_chime.wav",
+      "editions": {
+        "pro_macro": "templates_v2/pro_macro/128_HarpSeal_Glacial_Mint_Pro.xlsm",
+        "excel_universal_offline": "templates_v2/excel_universal_offline/128_HarpSeal_Glacial_Mint.xlsx",
+        "google_sheets_edition": "templates_v2/google_sheets_edition/128_HarpSeal_Glacial_Mint.xlsx",
+        "mobile_portrait_sheets": "templates_v2/mobile_portrait_sheets/128_HarpSeal_Glacial_Mint_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 129,
+      "version": "v2",
+      "category": "Editorial Focus Studio v2 (#121-#130)",
+      "stem": "129_LopBunny_Berry_Cream",
+      "title_vi": "Thỏ Tai Cụp - Kem Dâu (Hồng dâu kem)",
+      "palette": {
+        "primary": "#CF7480",
+        "tint": "#FDF2F4",
+        "ink": "#4F262D"
+      },
+      "audio": "templates_v2/audio/soft_chime.wav",
+      "editions": {
+        "pro_macro": "templates_v2/pro_macro/129_LopBunny_Berry_Cream_Pro.xlsm",
+        "excel_universal_offline": "templates_v2/excel_universal_offline/129_LopBunny_Berry_Cream.xlsx",
+        "google_sheets_edition": "templates_v2/google_sheets_edition/129_LopBunny_Berry_Cream.xlsx",
+        "mobile_portrait_sheets": "templates_v2/mobile_portrait_sheets/129_LopBunny_Berry_Cream_Mobile.xlsx"
+      }
+    },
+    {
+      "id": 130,
+      "version": "v2",
+      "category": "Editorial Focus Studio v2 (#121-#130)",
+      "stem": "130_Koala_Eucalyptus_Cloud",
+      "title_vi": "Gấu Koala - Mây Bạch Đàn (Xanh xám bạch đàn)",
+      "palette": {
+        "primary": "#849B91",
+        "tint": "#F3F6F5",
+        "ink": "#2F3D37"
+      },
+      "audio": "templates_v2/audio/soft_chime.wav",
+      "editions": {
+        "pro_macro": "templates_v2/pro_macro/130_Koala_Eucalyptus_Cloud_Pro.xlsm",
+        "excel_universal_offline": "templates_v2/excel_universal_offline/130_Koala_Eucalyptus_Cloud.xlsx",
+        "google_sheets_edition": "templates_v2/google_sheets_edition/130_Koala_Eucalyptus_Cloud.xlsx",
+        "mobile_portrait_sheets": "templates_v2/mobile_portrait_sheets/130_Koala_Eucalyptus_Cloud_Mobile.xlsx"
       }
     }
   ]
