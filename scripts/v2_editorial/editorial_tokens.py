@@ -50,8 +50,9 @@ class EditorialAnimal:
     en_sub: str                 # e.g. Autumn Tea
     vi_menu_name: str           # Natural Vietnamese menu label for download.ps1/sh
     vi_tagline: str             # Quiet editorial subtitle
-    # 4-Layer Harmonious Pastel Palette + Anti-Glare Tinted Paper Canvas (~95-96% lightness)
-    canvas: str                 # Soft anti-glare pastel paper canvas (e.g. #F2F6FA)
+    # 4-Layer Harmonious Pastel Palette + 2-Layer Anti-Glare Stationery Paper
+    canvas: str                 # Outer paper canvas (~91-93% lightness, e.g. #E9F0F6)
+    paper: str                  # Inner soft ivory/pastel card & grid paper (~97% lightness, e.g. #F8FAFC)
     primary: str                # Primary pastel mid-tone (e.g. #7BAFD4 Ice Blue)
     tint: str                   # Primary soft card fill (e.g. #E6F2FA)
     secondary: str              # Analogous pastel partner (e.g. #A79ED6 Mist Lavender)
@@ -67,18 +68,18 @@ class EditorialAnimal:
 
     @property
     def tint_soft(self) -> str:
-        """Ultra-delicate alternate row tint (62% white + 38% tint)."""
-        return blend_hex(self.tint, "#FFFFFF", 0.62)
+        """Ultra-delicate alternate row tint blended cleanly with soft inner paper."""
+        return blend_hex(self.tint, self.paper, 0.56)
 
     @property
     def border(self) -> str:
-        """Thin crisp 1px editorial card hairline (primary side)."""
-        return blend_hex(self.primary, "#FFFFFF", 0.54)
+        """Crisp 1px editorial hairline tuned for clear separation on soft tinted paper."""
+        return blend_hex(self.primary, self.paper, 0.44)
 
     @property
     def secondary_border(self) -> str:
-        """Thin crisp 1px editorial card hairline (secondary lavender/partner side)."""
-        return blend_hex(self.secondary, "#FFFFFF", 0.48)
+        """Crisp 1px secondary hairline tuned for soft tinted paper."""
+        return blend_hex(self.secondary, self.paper, 0.40)
 
     @property
     def muted(self) -> str:
@@ -143,9 +144,9 @@ EDITORIAL_ANIMALS: list[EditorialAnimal] = [
     EditorialAnimal(
         num=121, folder="121_red_panda", stem="121_RedPanda_Autumn_Tea",
         en_title="Red Panda", en_sub="Autumn Tea",
-        vi_menu_name="Gấu Trúc Đỏ - Trà Thu (Cam đất kem)",
+        vi_menu_name="Bé Gấu Trúc Đỏ - Trà Thu (Tông cam đất kem sữa)",
         vi_tagline="Nhịp sống chậm rãi bên tách trà thu ấm và từng thói quen nhỏ mỗi ngày.",
-        canvas="#F8F3EE", primary="#C87D55", tint="#F6E8DC", secondary="#D9A78B", secondary_tint="#F7ECE4", ink="#3D2820", warm_fill="#FDF5DC", warm_border="#E8D49B", warm_ink="#5A4520",
+        canvas="#F2EAE2", paper="#FCF9F6", primary="#C87D55", tint="#F3E3D5", secondary="#D9A78B", secondary_tint="#F5E8DE", ink="#3D2820", warm_fill="#FDF5DC", warm_border="#E4CE92", warm_ink="#5A4520",
         habits=(
             ("Pha tách trà ấm & khởi động sáng nhẹ nhàng", 26, 0.88),
             ("Tập trung sâu 2 phiên Focus không điện thoại", 26, 0.84),
@@ -168,9 +169,9 @@ EDITORIAL_ANIMALS: list[EditorialAnimal] = [
     EditorialAnimal(
         num=122, folder="122_sea_otter", stem="122_SeaOtter_Misty_Cove",
         en_title="Sea Otter", en_sub="Misty Cove",
-        vi_menu_name="Rái Cá Biển - Vịnh Sương (Xanh băng & Tím sương)",
+        vi_menu_name="Bé Rái Cá Biển - Vịnh Sương (Tông xanh dương khói & tím nhạt)",
         vi_tagline="Lắng dịu tâm trí như mặt vịnh sớm, kiên trì từng vòng tập trung.",
-        canvas="#F2F6FA", primary="#7BAFD4", tint="#E6F2FA", secondary="#A79ED6", secondary_tint="#EAE6F8", ink="#1E2D3D", warm_fill="#FDF6DC", warm_border="#E8D59C", warm_ink="#5B4B24",
+        canvas="#E9F0F6", paper="#F8FAFC", primary="#7BAFD4", tint="#E1EEF8", secondary="#A79ED6", secondary_tint="#E6E2F6", ink="#1E2D3D", warm_fill="#FDF6DC", warm_border="#E4CE92", warm_ink="#5B4B24",
         habits=(
             ("Uống một cốc nước ấm ngay sau khi thức dậy", 28, 0.88),
             ("Hoàn thành 2 phiên Focus 25 phút đầu ngày", 26, 0.84),
@@ -193,9 +194,9 @@ EDITORIAL_ANIMALS: list[EditorialAnimal] = [
     EditorialAnimal(
         num=123, folder="123_quokka", stem="123_Quokka_Butter_Bakery",
         en_title="Quokka", en_sub="Butter Bakery",
-        vi_menu_name="Quokka - Tiệm Bánh Bơ (Vàng bơ kem)",
+        vi_menu_name="Bé Quokka - Tiệm Bánh Bơ (Tông vàng bơ kem ấm)",
         vi_tagline="Mỗi thói quen hoàn thành là một mẻ bánh ấm thơm vừa ra lò.",
-        canvas="#F9F5EB", primary="#D4A359", tint="#F9EEDB", secondary="#DFAF9A", secondary_tint="#F8EBE5", ink="#42311E", warm_fill="#EEF5E8", warm_border="#C7DDB9", warm_ink="#334B2B",
+        canvas="#F3ECE0", paper="#FCF9F2", primary="#D4A359", tint="#F6EAD4", secondary="#DFAF9A", secondary_tint="#F5E6DF", ink="#42311E", warm_fill="#EEF5E8", warm_border="#C0D8B1", warm_ink="#334B2B",
         habits=(
             ("Ăn sáng đủ chất trước khi bắt đầu công việc", 28, 0.88),
             ("Chốt 3 ưu tiên chính của ngày trong 5 phút", 26, 0.84),
@@ -218,9 +219,9 @@ EDITORIAL_ANIMALS: list[EditorialAnimal] = [
     EditorialAnimal(
         num=124, folder="124_shima_enaga", stem="124_ShimaEnaga_Winter_Frost",
         en_title="Shima Enaga", en_sub="Winter Frost",
-        vi_menu_name="Chim Tuyết Shima - Sương Đông (Xanh tuyết dịu)",
+        vi_menu_name="Bé Chim Tuyết Shima - Sương Đông (Tông xanh tuyết & hồng phấn)",
         vi_tagline="Tối giản, trong trẻo và tập trung như buổi sớm mùa đông tinh khôi.",
-        canvas="#F2F6F9", primary="#7C9EB2", tint="#E7F0F5", secondary="#D49AA8", secondary_tint="#F7EBF0", ink="#243440", warm_fill="#FDF6E2", warm_border="#E8D8A6", warm_ink="#594A25",
+        canvas="#E9EFF4", paper="#F8FAFC", primary="#7C9EB2", tint="#E1ECF2", secondary="#D49AA8", secondary_tint="#F4E6EC", ink="#243440", warm_fill="#FDF6E2", warm_border="#E5D39E", warm_ink="#594A25",
         habits=(
             ("Mở cửa đón ánh sáng tự nhiên 10 phút sáng", 26, 0.86),
             ("Làm việc sâu 50 phút cho đầu việc quan trọng nhất", 26, 0.82),
@@ -243,9 +244,9 @@ EDITORIAL_ANIMALS: list[EditorialAnimal] = [
     EditorialAnimal(
         num=125, folder="125_axolotl", stem="125_Axolotl_Sakura_Mist",
         en_title="Axolotl", en_sub="Sakura Mist",
-        vi_menu_name="Axolotl - Sương Hoa Đào (Hồng phấn sương)",
+        vi_menu_name="Bé Kỳ Nhông Axolotl - Hoa Anh Đào (Tông hồng phấn sữa)",
         vi_tagline="Dịu dàng với bản thân mỗi ngày, nuôi dưỡng sự kiên trì bền bỉ.",
-        canvas="#FAF2F5", primary="#D88CA3", tint="#FCEAF0", secondary="#ABA1D8", secondary_tint="#EEEBF9", ink="#452630", warm_fill="#FDF6E0", warm_border="#E8D6A2", warm_ink="#5B4A24",
+        canvas="#F4E9EE", paper="#FCF8FA", primary="#D88CA3", tint="#F8E4EC", secondary="#ABA1D8", secondary_tint="#EAE6F7", ink="#452630", warm_fill="#FDF6E0", warm_border="#E4D19B", warm_ink="#5B4A24",
         habits=(
             ("Chăm sóc da buổi sáng và uống cốc nước lọc", 28, 0.88),
             ("Hoàn thành 2 phiên Focus tập trung không gián đoạn", 26, 0.84),
@@ -268,9 +269,9 @@ EDITORIAL_ANIMALS: list[EditorialAnimal] = [
     EditorialAnimal(
         num=126, folder="126_shiba_inu", stem="126_ShibaInu_Matcha_Studio",
         en_title="Shiba Inu", en_sub="Matcha Studio",
-        vi_menu_name="Cún Shiba - Phòng Trà Matcha (Xanh trà dịu)",
+        vi_menu_name="Bé Cún Shiba - Phòng Trà Matcha (Tông xanh trà sữa dịu)",
         vi_tagline="Tĩnh tại trong phòng trà xanh, tập trung sâu và hoàn thành trọn việc.",
-        canvas="#F3F6F1", primary="#7A9B76", tint="#E8F2E6", secondary="#CFAF82", secondary_tint="#F6EFE3", ink="#263624", warm_fill="#FDF6DE", warm_border="#E6D69F", warm_ink="#574922",
+        canvas="#EAEFE7", paper="#F9FBF8", primary="#7A9B76", tint="#E3EFE0", secondary="#CFAF82", secondary_tint="#F4EBD9", ink="#263624", warm_fill="#FDF6DE", warm_border="#E2D199", warm_ink="#574922",
         habits=(
             ("Thức dậy đúng giờ và dọn giường gọn gàng", 28, 0.88),
             ("Hoàn thành phiên Deep Work 50 phút buổi sáng", 26, 0.84),
@@ -294,8 +295,8 @@ EDITORIAL_ANIMALS: list[EditorialAnimal] = [
         num=127, folder="127_fennec_fox", stem="127_FennecFox_Starry_Indigo",
         en_title="Fennec Fox", en_sub="Starry Lavender",
         vi_tagline="Tĩnh lặng dưới ánh sao tím dịu, giữ tâm trí sáng rõ từng giờ.",
-        vi_menu_name="Cáo Fennec - Đêm Sao Tím (Tím oải hương sáng dịu)",
-        canvas="#F3F3FA", primary="#7F84B8", tint="#EAEBF9", secondary="#B89AD4", secondary_tint="#F3ECFA", ink="#25284A", warm_fill="#FDF6DC", warm_border="#E8D59C", warm_ink="#5B4B24",
+        vi_menu_name="Bé Cáo Fennec - Đêm Sao Tím (Tông tím oải hương sáng dịu)",
+        canvas="#ECECF6", paper="#F9F9FC", primary="#7F84B8", tint="#E5E6F7", secondary="#B89AD4", secondary_tint="#EFE7F8", ink="#25284A", warm_fill="#FDF6DC", warm_border="#E4CE92", warm_ink="#5B4B24",
         habits=(
             ("Xác định 3 đầu việc quan trọng nhất đầu ngày", 26, 0.86),
             ("Tập trung sâu 2 phiên đồng hồ không xao nhãng", 26, 0.84),
@@ -318,9 +319,9 @@ EDITORIAL_ANIMALS: list[EditorialAnimal] = [
     EditorialAnimal(
         num=128, folder="128_harp_seal", stem="128_HarpSeal_Glacial_Mint",
         en_title="Harp Seal", en_sub="Glacial Mint",
-        vi_menu_name="Hải Cẩu Bông - Băng Bạc Hà (Xanh bạc hà)",
+        vi_menu_name="Bé Hải Cẩu Bông - Băng Bạc Hà (Tông xanh bạc hà mát lành)",
         vi_tagline="Mát lành, thanh thoát và đều đặn cho cả sức khỏe lẫn công việc.",
-        canvas="#F0F7F6", primary="#68A8A0", tint="#E4F4F2", secondary="#9CB4DF", secondary_tint="#EAF0FA", ink="#1D3B37", warm_fill="#FCF6E0", warm_border="#E5D6A2", warm_ink="#584A24",
+        canvas="#E7F1EF", paper="#F7FBFA", primary="#68A8A0", tint="#DFF0ED", secondary="#9CB4DF", secondary_tint="#E5ECFA", ink="#1D3B37", warm_fill="#FCF6E0", warm_border="#E1D19B", warm_ink="#584A24",
         habits=(
             ("Uống nước lọc và hít thở sâu 5 phút buổi sáng", 28, 0.88),
             ("Hoàn thành 2 phiên Focus liền mạch 25 phút", 26, 0.84),
@@ -343,9 +344,9 @@ EDITORIAL_ANIMALS: list[EditorialAnimal] = [
     EditorialAnimal(
         num=129, folder="129_lop_bunny", stem="129_LopBunny_Berry_Cream",
         en_title="Lop Bunny", en_sub="Berry Cream",
-        vi_menu_name="Thỏ Tai Cụp - Kem Dâu (Hồng dâu kem)",
+        vi_menu_name="Bé Thỏ Tai Cụp - Kem Dâu (Tông hồng dâu & xanh lá dịu)",
         vi_tagline="Ngọt ngào vừa đủ, chăm chút từng thói quen nhỏ như giỏ dâu mới hái.",
-        canvas="#FAF2F3", primary="#CF7480", tint="#FAE8EB", secondary="#8FB58E", secondary_tint="#EAF3EA", ink="#472027", warm_fill="#FDF6E0", warm_border="#E8D7A2", warm_ink="#5A4A24",
+        canvas="#F4E9EB", paper="#FCF8F9", primary="#CF7480", tint="#F7E3E7", secondary="#8FB58E", secondary_tint="#E5F0E5", ink="#472027", warm_fill="#FDF6E0", warm_border="#E4D29B", warm_ink="#5A4A24",
         habits=(
             ("Thức dậy nhẹ nhàng và chuẩn bị bữa sáng lành mạnh", 28, 0.88),
             ("Hoàn thành 2 phiên Focus không lướt điện thoại", 26, 0.84),
@@ -368,9 +369,9 @@ EDITORIAL_ANIMALS: list[EditorialAnimal] = [
     EditorialAnimal(
         num=130, folder="130_koala", stem="130_Koala_Eucalyptus_Cloud",
         en_title="Koala", en_sub="Eucalyptus Cloud",
-        vi_menu_name="Gấu Koala - Mây Bạch Đàn (Xanh xám bạch đàn)",
+        vi_menu_name="Bé Gấu Koala - Mây Bạch Đàn (Tông xanh xám bạch đàn & tím dịu)",
         vi_tagline="Thư thái giữa tầng mây bạch đàn, kỷ luật bền vững không kiệt sức.",
-        canvas="#F2F5F4", primary="#849B91", tint="#E8F0ED", secondary="#B5A6D4", secondary_tint="#F1EEF9", ink="#27352F", warm_fill="#FBF5DE", warm_border="#E5D5A0", warm_ink="#574924",
+        canvas="#E9EEEC", paper="#F8FAF9", primary="#849B91", tint="#E2ECE8", secondary="#B5A6D4", secondary_tint="#ECE8F7", ink="#27352F", warm_fill="#FBF5DE", warm_border="#E1D099", warm_ink="#574924",
         habits=(
             ("Khởi đầu chậm rãi không cầm điện thoại 20 phút đầu", 26, 0.86),
             ("Hoàn thành 2 phiên Focus sâu 25–50 phút", 26, 0.84),

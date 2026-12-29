@@ -19,8 +19,8 @@ sys.path.insert(0, str(ROOT / "scripts" / "v2_editorial"))
 
 from editorial_tokens import EDITORIAL_ANIMALS
 
-# Change this ONE line to "main" after merging `v6-editorial-animals` into `main`
-DEFAULT_BRANCH = "v6-editorial-animals"
+# Change this ONE line to "main" after merging `version2` into `main`
+DEFAULT_BRANCH = "version2"
 REPO_SLUG = "Thitrongdan202/Habit-tracker-for-everyone-by-Dyu"
 
 V1_DIR = ROOT / "templates"
@@ -118,7 +118,7 @@ def scan_v2_templates() -> list[dict]:
             "category": "Editorial Focus Studio v2 (#121-#130)",
             "stem": stem,
             "title_vi": animal.vi_menu_name if animal else stem.replace("_", " "),
-            "palette": {"canvas": animal.canvas, "primary": animal.primary, "secondary": animal.secondary, "tint": animal.tint, "ink": animal.ink} if animal else {},
+            "palette": {"canvas": animal.canvas, "paper": animal.paper, "primary": animal.primary, "secondary": animal.secondary, "tint": animal.tint, "ink": animal.ink} if animal else {},
             "audio": [
                 "templates_v2/audio/cozy_focus_loop.wav",
                 "templates_v2/audio/soft_chime.wav",

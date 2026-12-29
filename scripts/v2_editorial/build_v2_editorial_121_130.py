@@ -94,8 +94,8 @@ N_GOALS = 15
 # Default branch for raw sprite URLs in Cloud/Mobile (`main` works permanently after merge;
 # let's point to `main` or keep raw URL clean? Wait: during branch preview on GitHub,
 # `main` won't have `editorial_animals_121_130/` until merged — wait: `v6-editorial-animals` vs `main`?
-# Using `main` matches repo convention, or let's define `SPRITE_URL_BRANCH = "v6-editorial-animals"` at top!)
-SPRITE_URL_BRANCH = "v6-editorial-animals"
+# Using `main` matches repo convention, or let's define `SPRITE_URL_BRANCH = "version2"` at top!)
+SPRITE_URL_BRANCH = "version2"
 RAW_V2_ASSETS = f"https://raw.githubusercontent.com/Thitrongdan202/Habit-tracker-for-everyone-by-Dyu/{SPRITE_URL_BRANCH}/assets/editorial_animals_121_130/"
 
 THISWORKBOOK_V2_VBA = (
@@ -240,7 +240,7 @@ def build_v2_base(a: EditorialAnimal, edition: str) -> dict:
 
     fmt_cache: dict[tuple, object] = {}
     def F(**kw):
-        props = {"font_name": sans, "font_size": 9.5, "font_color": a.ink, "bg_color": "#FFFFFF", "valign": "vcenter"}
+        props = {"font_name": sans, "font_size": 9.5, "font_color": a.ink, "bg_color": a.paper, "valign": "vcenter"}
         props.update(kw)
         key = tuple(sorted(props.items()))
         if key not in fmt_cache:
@@ -413,7 +413,7 @@ def build_v2_base(a: EditorialAnimal, edition: str) -> dict:
     ws_guide.merge_range(2, 1, 2, 6, a.vi_tagline,
                          F(font_name=serif, font_size=10.5, italic=True, align="center", bg_color=a.tint, font_color=a.ink))
     ws_guide.merge_range(3, 1, 3, 6, f"{ver_label}  •  Thiết kế Editorial Pastel 4 lớp chống chói  •  5 trang tinh gọn",
-                         F(font_size=9, bold=True, align="center", bg_color="#FFFFFF", font_color=a.primary_dark,
+                         F(font_size=9, bold=True, align="center", bg_color=a.paper, font_color=a.primary_dark,
                            bottom=1, bottom_color=a.border))
 
     ws_guide.set_row(4, 10)
@@ -450,8 +450,8 @@ def build_v2_base(a: EditorialAnimal, edition: str) -> dict:
     for i in range(5):
         rr = 8 + i
         ws_guide.set_row(rr, 46)
-        bg_l = "#FFFFFF" if i % 2 == 0 else a.tint_soft
-        bg_r = "#FFFFFF" if i % 2 == 0 else a.secondary_tint
+        bg_l = a.paper if i % 2 == 0 else a.tint_soft
+        bg_r = a.paper if i % 2 == 0 else a.secondary_tint
         ws_guide.write(rr, 1, left_rows[i][0], F(bold=True, font_size=9.5, align="left", indent=1, text_wrap=True, bg_color=bg_l, font_color=a.primary_dark, bottom=1, bottom_color=a.border, left=1, left_color=a.border))
         ws_guide.merge_range(rr, 2, rr, 3, left_rows[i][1], F(font_size=9.2, align="left", indent=1, text_wrap=True, bg_color=bg_l, bottom=1, bottom_color=a.border, right=1, right_color=a.border))
         ws_guide.write(rr, 4, right_rows[i][0], F(bold=True, font_size=9.5, align="left", indent=1, text_wrap=True, bg_color=bg_r, font_color=a.secondary_dark, bottom=1, bottom_color=a.secondary_border, left=1, left_color=a.secondary_border))
@@ -464,11 +464,11 @@ def build_v2_base(a: EditorialAnimal, edition: str) -> dict:
                          F(font_name=serif, font_size=10.5, bold=True, align="left", indent=1, bg_color=a.grad_start, font_color="#FFFFFF"))
     ws_guide.set_row(15, 25)
     ws_guide.write(15, 1, "Ngưỡng Stage 2:", F(bold=True, align="right", indent=1, bg_color=a.tint, border=1, border_color=a.border))
-    ws_guide.write_number(15, 2, 0.25, F(font_name=serif, bold=True, align="center", num_format="0%", bg_color="#FFFFFF", font_color=a.primary_dark, border=1, border_color=a.border))
+    ws_guide.write_number(15, 2, 0.25, F(font_name=serif, bold=True, align="center", num_format="0%", bg_color=a.paper, font_color=a.primary_dark, border=1, border_color=a.border))
     ws_guide.write(15, 3, "Ngưỡng Stage 3:", F(bold=True, align="right", indent=1, bg_color=a.tint, border=1, border_color=a.border))
-    ws_guide.write_number(15, 4, 0.50, F(font_name=serif, bold=True, align="center", num_format="0%", bg_color="#FFFFFF", font_color=a.primary_dark, border=1, border_color=a.border))
+    ws_guide.write_number(15, 4, 0.50, F(font_name=serif, bold=True, align="center", num_format="0%", bg_color=a.paper, font_color=a.primary_dark, border=1, border_color=a.border))
     ws_guide.write(15, 5, "Ngưỡng Stage 4:", F(bold=True, align="right", indent=1, bg_color=a.tint, border=1, border_color=a.border))
-    ws_guide.write_number(15, 6, 0.75, F(font_name=serif, bold=True, align="center", num_format="0%", bg_color="#FFFFFF", font_color=a.primary_dark, border=1, border_color=a.border))
+    ws_guide.write_number(15, 6, 0.75, F(font_name=serif, bold=True, align="center", num_format="0%", bg_color=a.paper, font_color=a.primary_dark, border=1, border_color=a.border))
     wb.define_name("CFG_THR_1", f"={q_gd}!$C$16")
     wb.define_name("CFG_THR_2", f"={q_gd}!$E$16")
     wb.define_name("CFG_THR_3", f"={q_gd}!$G$16")
@@ -485,11 +485,11 @@ def build_v2_base(a: EditorialAnimal, edition: str) -> dict:
                                               font_color=("#FFFFFF" if k == 5 else a.ink),
                                               border=1, border_color=a.border))
         if is_universal:
-            ws_guide.write_blank(17, c, None, F(bg_color="#FFFFFF", border=1, border_color=a.border))
+            ws_guide.write_blank(17, c, None, F(bg_color=a.paper, border=1, border_color=a.border))
             static_pics.append({"name": f"Guide_Stage{k}", "sheet": SH_GUIDE, "r1": 17, "c1": c, "r2": 17, "c2": c, "formula": f"=_Assets!$B${2 + k}"})
         else:
-            ws_guide.write_formula(17, c, f"=_Assets!$B${2 + k}", F(align="center", bg_color="#FFFFFF", border=1, border_color=a.border))
-        ws_guide.write(18, c, st_subs[k], F(font_size=8.5, align="center", bg_color=(a.warm_fill if k == 5 else "#FFFFFF"),
+            ws_guide.write_formula(17, c, f"=_Assets!$B${2 + k}", F(align="center", bg_color=a.paper, border=1, border_color=a.border))
+        ws_guide.write(18, c, st_subs[k], F(font_size=8.5, align="center", bg_color=(a.warm_fill if k == 5 else a.paper),
                                             font_color=(a.warm_ink if k == 5 else a.muted), border=1, border_color=a.border))
 
     ws_guide.set_row(19, 10)
@@ -504,7 +504,7 @@ def build_v2_base(a: EditorialAnimal, edition: str) -> dict:
     ws_studio.set_tab_color(a.grad_start)
     ws_studio.set_zoom(64)
     ws_studio.set_column(0, 0, 2.6, f_canvas)       # A: soft anti-glare left margin
-    ws_studio.set_column(1, 1, 42.0, f_canvas)      # B: Habit Name (~256pt, ZERO clipping!)
+    ws_studio.set_column(1, 1, 47.0, f_canvas)      # B: Habit Name (~285pt + WrapText, 0 clipping!)
     ws_studio.set_column(2, 32, 7.3, f_canvas)      # C..AG: Days 1..31 (~45pt wide -> 40pt crisp sprites!)
     ws_studio.set_column(33, 33, 8.0, f_canvas)     # AH: Goal
     ws_studio.set_column(34, 34, 11.5, f_canvas)    # AI: Progress bar
@@ -556,7 +556,7 @@ def build_v2_base(a: EditorialAnimal, edition: str) -> dict:
                                 right=1, right_color=a.secondary_border))
         ws_studio.merge_range(5, 2, 6, 11,
                               '=HYPERLINK("https://www.youtube.com/results?search_query=lofi+study+music+no+lyrics","Mở nhạc tập trung Lo-Fi không lời (YouTube)  ->")',
-                              F(font_size=9.5, bold=True, align="left", indent=1, bg_color="#FFFFFF", font_color=a.primary_dark, underline=True,
+                              F(font_size=9.5, bold=True, align="left", indent=1, bg_color=a.paper, font_color=a.primary_dark, underline=True,
                                 border=1, border_color=a.secondary_border))
 
     # 2) Slim Horizontal Focus Timer Bar (`B9:L10` -> rows 8..9, exact height = 50pt, Soft Ice Blue `#E6F2FA`)
@@ -572,20 +572,20 @@ def build_v2_base(a: EditorialAnimal, edition: str) -> dict:
     if is_pro:
         ws_studio.merge_range(8, 1, 9, 1, "25 : 00",
                               F(font_name=serif, font_size=24, bold=True, align="center",
-                                bg_color="#FFFFFF", font_color=a.ink, border=1, border_color=a.border, num_format="@"))
+                                bg_color=a.paper, font_color=a.ink, border=1, border_color=a.border, num_format="@"))
         ws_studio.merge_range(8, 2, 9, 11, "", F(bg_color=a.tint, top=1, bottom=1, right=1,
                                                  top_color=a.border, bottom_color=a.border, right_color=a.border))
     else:
         ws_studio.merge_range(8, 1, 9, 1, '=MAX(0,DATE($K$10,$I$10,$G$10)-TODAY())&" ngày"',
                               F(font_name=serif, font_size=22, bold=True, align="center",
-                                bg_color="#FFFFFF", font_color=a.ink, border=1, border_color=a.border))
+                                bg_color=a.paper, font_color=a.ink, border=1, border_color=a.border))
         ws_studio.merge_range(8, 2, 9, 5, "Đếm ngược tới ngày mục tiêu:", F(font_size=8.8, bold=True, align="right", indent=1, bg_color=a.tint, font_color=a.ink, top=1, bottom=1, top_color=a.border, bottom_color=a.border))
         ws_studio.merge_range(8, 6, 8, 7, "Ngày", F(font_size=7.8, bold=True, align="center", bg_color=a.tint, font_color=a.muted, top=1, top_color=a.border))
         ws_studio.merge_range(8, 8, 8, 9, "Tháng", F(font_size=7.8, bold=True, align="center", bg_color=a.tint, font_color=a.muted, top=1, top_color=a.border))
         ws_studio.merge_range(8, 10, 8, 11, "Năm", F(font_size=7.8, bold=True, align="center", bg_color=a.tint, font_color=a.muted, top=1, top_color=a.border, right=1, right_color=a.border))
-        ws_studio.merge_range(9, 6, 9, 7, 31, F(font_name=serif, font_size=11, bold=True, align="center", bg_color="#FFFFFF", font_color=a.primary_dark, border=1, border_color=a.border))
-        ws_studio.merge_range(9, 8, 9, 9, 12, F(font_name=serif, font_size=11, bold=True, align="center", bg_color="#FFFFFF", font_color=a.primary_dark, border=1, border_color=a.border))
-        ws_studio.merge_range(9, 10, 9, 11, 2026, F(font_name=serif, font_size=11, bold=True, align="center", bg_color="#FFFFFF", font_color=a.primary_dark, border=1, border_color=a.border))
+        ws_studio.merge_range(9, 6, 9, 7, 31, F(font_name=serif, font_size=11, bold=True, align="center", bg_color=a.paper, font_color=a.primary_dark, border=1, border_color=a.border))
+        ws_studio.merge_range(9, 8, 9, 9, 12, F(font_name=serif, font_size=11, bold=True, align="center", bg_color=a.paper, font_color=a.primary_dark, border=1, border_color=a.border))
+        ws_studio.merge_range(9, 10, 9, 11, 2026, F(font_name=serif, font_size=11, bold=True, align="center", bg_color=a.paper, font_color=a.primary_dark, border=1, border_color=a.border))
 
     # 3) Warm Butter-Cream Daily Accent Strip (`B12:L13` -> rows 11..12, `#FDF6DC` warm highlight!)
     if is_pro:
@@ -621,20 +621,20 @@ def build_v2_base(a: EditorialAnimal, edition: str) -> dict:
     # Spacious Hero Mascot Portrait Bay (`N4:R12` -> cols 13..17, ~217 x 180pt!)
     dyn_anims = []
     if is_universal:
-        ws_studio.merge_range(3, 13, 11, 17, "", F(align="center", bg_color="#FFFFFF", border=1, border_color=a.border))
+        ws_studio.merge_range(3, 13, 11, 17, "", F(align="center", bg_color=a.paper, border=1, border_color=a.border))
         dyn_anims.append({
             "name": "Anim_V2_Hero", "refers_to": f"=INDEX({SH_ASSETS}!$B$2:$B$7,{q_ca}!$C$14)",
             "sheet": SH_STUDIO, "r1": 3, "c1": 13, "r2": 11, "c2": 17, "align_bottom": False,
         })
     else:
         ws_studio.merge_range(3, 13, 11, 17, f"=INDEX({SH_ASSETS}!$B$2:$B$7,{q_ca}!$C$14)",
-                              F(align="center", bg_color="#FFFFFF", border=1, border_color=a.border))
+                              F(align="center", bg_color=a.paper, border=1, border_color=a.border))
 
     # Month & Year inline dropdowns (`S4:U4` & `V4:W4`) + Space for `<` `>` & Motion toggle (`X4:Z4`)
     ws_studio.merge_range(3, 18, 3, 20, "October",
-                          F(font_name=serif, font_size=10.8, bold=True, align="center", bg_color="#FFFFFF", font_color=a.ink, border=1, border_color=a.primary))
+                          F(font_name=serif, font_size=10.8, bold=True, align="center", bg_color=a.paper, font_color=a.ink, border=1, border_color=a.primary))
     ws_studio.merge_range(3, 21, 3, 22, 2026,
-                          F(font_name=serif, font_size=10.8, bold=True, align="center", bg_color="#FFFFFF", font_color=a.ink, border=1, border_color=a.primary))
+                          F(font_name=serif, font_size=10.8, bold=True, align="center", bg_color=a.paper, font_color=a.ink, border=1, border_color=a.primary))
     ws_studio.data_validation("S4", {"validate": "list", "source": f"={q_ca}!$AJ$1:$AJ$12"})
     ws_studio.data_validation("V4", {"validate": "list", "source": f"={q_ca}!$AK$1:$AK$17"})
     ws_studio.merge_range(3, 23, 3, 25, "" if is_pro else "2024–2040",
@@ -645,7 +645,7 @@ def build_v2_base(a: EditorialAnimal, edition: str) -> dict:
                           F(font_name=serif, font_size=32, bold=True, align="center", num_format="0%",
                             bg_color=a.tint, font_color=a.ink, right=1, right_color=a.border))
     ws_studio.merge_range(7, 18, 7, 25, f"={q_ca}!$C$6",
-                          F(align="center", num_format=";;;", bg_color="#FFFFFF", border=1, border_color=a.border))
+                          F(align="center", num_format=";;;", bg_color=a.paper, border=1, border_color=a.border))
     ws_studio.conditional_format("S8:Z8", {
         "type": "data_bar", "bar_color": a.grad_start, "bar_solid": True,
         "min_type": "num", "min_value": 0, "max_type": "num", "max_value": 1,
@@ -654,16 +654,16 @@ def build_v2_base(a: EditorialAnimal, edition: str) -> dict:
 
     # Dual-Pastel Mini KPIs (`S9:V10` Ice Blue Card + `W9:Z10` Mist Lavender Card)
     ws_studio.merge_range(8, 18, 8, 21, "CHUỖI TỐT NHẤT", F(font_size=7.8, bold=True, align="center", bg_color=a.tint, font_color=a.muted))
-    ws_studio.merge_range(9, 18, 9, 21, f'={q_ca}!$C$11&" ngày"', F(font_name=serif, font_size=12.5, bold=True, align="center", bg_color="#FFFFFF", font_color=a.primary_dark, border=1, border_color=a.border))
+    ws_studio.merge_range(9, 18, 9, 21, f'={q_ca}!$C$11&" ngày"', F(font_name=serif, font_size=12.5, bold=True, align="center", bg_color=a.paper, font_color=a.primary_dark, border=1, border_color=a.border))
     ws_studio.merge_range(8, 22, 8, 25, "NGÀY 100%", F(font_size=7.8, bold=True, align="center", bg_color=a.secondary_tint, font_color=a.muted, right=1, right_color=a.border))
-    ws_studio.merge_range(9, 22, 9, 25, f'={q_ca}!$C$10&" ngày"', F(font_name=serif, font_size=12.5, bold=True, align="center", bg_color="#FFFFFF", font_color=a.secondary_dark, border=1, border_color=a.secondary_border))
+    ws_studio.merge_range(9, 22, 9, 25, f'={q_ca}!$C$10&" ngày"', F(font_name=serif, font_size=12.5, bold=True, align="center", bg_color=a.paper, font_color=a.secondary_dark, border=1, border_color=a.secondary_border))
 
     # Gentle Editorial Whisper (`S11:Z12`)
     w_args = ",".join('"' + w.replace('"', '""') + '"' for w in a.whispers)
     ws_studio.merge_range(10, 18, 11, 25, f"=CHOOSE({q_ca}!$C$14,{w_args})",
                           F(font_name=serif, font_size=9.4, italic=True, align="center", text_wrap=True, bg_color=a.tint, font_color=a.ink, right=1, right_color=a.border))
     ws_studio.merge_range(12, 13, 12, 25, "Tiến hóa qua 6 giai đoạn theo tỷ lệ hoàn thành tháng",
-                          F(font_size=8.2, italic=True, align="left", indent=1, bg_color="#FFFFFF", font_color=a.muted, border=1, border_color=a.border))
+                          F(font_size=8.2, italic=True, align="left", indent=1, bg_color=a.paper, font_color=a.muted, border=1, border_color=a.border))
 
     # --- UPPER RIGHT CARD (`AB3:AJ13` -> cols 27..35): Astra Editorial Mood Showcase ---
     ws_studio.merge_range(2, 27, 2, 35, f"   GÓC CẢM HỨNG  •  {a.en_sub.upper()}",
@@ -682,7 +682,7 @@ def build_v2_base(a: EditorialAnimal, edition: str) -> dict:
     f_ghdr_main = F(font_name=serif, font_size=10, bold=True, align="left", indent=1, bg_color=a.grad_start, font_color="#FFFFFF")
     ws_studio.write(14, 1, "THÓI QUEN HÀNG NGÀY", f_ghdr_main)
     ws_studio.write(15, 1, f'="Đang theo dõi: "&{q_ca}!$C$4&" thói quen"', F(font_size=8.6, italic=True, align="left", indent=1, bg_color=a.tint, font_color=a.muted, left=1, left_color=a.border, right=1, right_color=a.border))
-    ws_studio.write(16, 1, f"{a.en_title}  •  Tiến hóa ngày", F(font_name=serif, font_size=9.8, italic=True, align="left", indent=1, bg_color="#FFFFFF", font_color=a.primary_dark, left=1, left_color=a.border, right=1, right_color=a.border, bottom=1, bottom_color=a.border))
+    ws_studio.write(16, 1, f"{a.en_title}  •  Tiến hóa ngày", F(font_name=serif, font_size=9.8, italic=True, align="left", indent=1, bg_color=a.paper, font_color=a.primary_dark, left=1, left_color=a.border, right=1, right_color=a.border, bottom=1, bottom_color=a.border))
 
     w_hdrs = a.week_headers
     w_tints = a.week_tints
@@ -695,7 +695,7 @@ def build_v2_base(a: EditorialAnimal, edition: str) -> dict:
         ws_studio.write_formula(15, c, f'=IF({dc_ref}="","",CHOOSE(WEEKDAY(DATE({q_ca}!$C$2,{q_ca}!$C$1,{d}),2),"T2","T3","T4","T5","T6","T7","CN"))',
                                 F(font_size=8.0, bold=True, align="center", bg_color=w_tints[wi], font_color=a.muted))
         if is_universal:
-            ws_studio.write_blank(16, c, None, F(bg_color="#FFFFFF", bottom=1, bottom_color=a.border))
+            ws_studio.write_blank(16, c, None, F(bg_color=a.paper, bottom=1, bottom_color=a.border))
             dyn_anims.append({
                 "name": f"Anim_V2_Day{d:02d}",
                 "refers_to": f"=INDEX({SH_ASSETS}!$B$2:$B$8,{q_ca}!{xl_rowcol_to_cell(14, d, True, True)})",
@@ -703,7 +703,7 @@ def build_v2_base(a: EditorialAnimal, edition: str) -> dict:
             })
         else:
             ws_studio.write_formula(16, c, f'=IF({dc_ref}="","",INDEX({SH_ASSETS}!$B$2:$B$8,{q_ca}!{xl_rowcol_to_cell(14, d, True, True)}))',
-                                    F(align="center", bg_color="#FFFFFF", bottom=1, bottom_color=a.border))
+                                    F(align="center", bg_color=a.paper, bottom=1, bottom_color=a.border))
 
     f_ghdr_r = F(font_name=serif, font_size=9.5, bold=True, align="center", bg_color=a.grad_end, font_color="#FFFFFF")
     ws_studio.write(14, 33, "Mục tiêu", f_ghdr_r)
@@ -711,19 +711,19 @@ def build_v2_base(a: EditorialAnimal, edition: str) -> dict:
     ws_studio.write(14, 35, "Chuỗi", f_ghdr_r)
     for rc_i in (33, 34, 35):
         ws_studio.write_blank(15, rc_i, None, F(bg_color=a.secondary_tint, right=(1 if rc_i == 35 else 0), right_color=a.secondary_border))
-        ws_studio.write_blank(16, rc_i, None, F(bg_color="#FFFFFF", bottom=1, bottom_color=a.border, right=(1 if rc_i == 35 else 0), right_color=a.secondary_border))
+        ws_studio.write_blank(16, rc_i, None, F(bg_color=a.paper, bottom=1, bottom_color=a.border, right=(1 if rc_i == 35 else 0), right_color=a.secondary_border))
 
     # 16 Habit Rows (`Rows 18..33` -> 0-based 17..32)
     for i in range(N_HABITS):
         rr = 17 + i
         ex_r = rr + 1
-        ws_studio.set_row(rr, 24)
-        rbg = "#FFFFFF" if i % 2 == 0 else a.tint_soft
+        ws_studio.set_row(rr, 26)
+        rbg = a.paper if i % 2 == 0 else a.tint_soft
         has_h = (i < len(a.habits))
         h_name = a.habits[i][0] if has_h else ""
         h_goal = a.habits[i][1] if has_h else ""
 
-        ws_studio.write(rr, 1, h_name, F(font_size=9.8, align="left", indent=1, bg_color=rbg, font_color=a.ink,
+        ws_studio.write(rr, 1, h_name, F(font_size=9.8, align="left", indent=1, text_wrap=True, bg_color=rbg, font_color=a.ink,
                                          left=1, left_color=a.border, right=1, right_color=a.border, bottom=1, bottom_color=a.border))
         for d in range(1, 32):
             c = 1 + d
@@ -762,7 +762,7 @@ def build_v2_base(a: EditorialAnimal, edition: str) -> dict:
     # 4-Layer Alternating Weekly Pastel Conditional Formatting on Grid (`C18:AG33`)
     ws_studio.conditional_format("AE18:AG33", {
         "type": "formula", "criteria": '=AE$15=""',
-        "format": wb.add_format({"bg_color": "#FFFFFF", "font_color": "#FFFFFF"}), "stop_if_true": True,
+        "format": wb.add_format({"bg_color": a.paper, "font_color": a.paper}), "stop_if_true": True,
     })
     for wrng, cfill, cfont in (
         ("C18:I33",   a.checked_fill,     a.primary_dark),
@@ -816,8 +816,8 @@ def build_v2_base(a: EditorialAnimal, edition: str) -> dict:
     ch.set_x_axis({"num_font": {"name": sans, "size": 8.2, "color": a.muted}, "line": {"color": a.border},
                    "major_tick_mark": "none", "position_axis": "on_tick"})
     ch.set_legend({"none": True})
-    ch.set_chartarea({"border": {"color": a.border, "width": 0.85}, "fill": {"color": "#FFFFFF"}})
-    ch.set_plotarea({"layout": {"x": 0.04, "y": 0.18, "width": 0.94, "height": 0.68}, "fill": {"color": "#FFFFFF"}})
+    ch.set_chartarea({"border": {"color": a.border, "width": 0.85}, "fill": {"color": a.paper}})
+    ch.set_plotarea({"layout": {"x": 0.04, "y": 0.18, "width": 0.94, "height": 0.68}, "fill": {"color": a.paper}})
     ch.set_size({"width": 1760, "height": 264})
     ws_studio.insert_chart(35, 1, ch, {"x_offset": 0, "y_offset": 0})
 
@@ -856,9 +856,9 @@ def build_v2_base(a: EditorialAnimal, edition: str) -> dict:
     ws_tasks.merge_range(1, 1, 1, 7, f"FOCUS & DAILY TASKS  —  {a.en_title}",
                          F(font_name=serif, font_size=15, bold=True, align="left", indent=1, bg_color=a.grad_start, font_color="#FFFFFF"))
     ws_tasks.merge_range(3, 1, 3, 2, "NGÀY ĐANG GHI CHÉP", F(font_size=9, bold=True, align="center", bg_color=a.tint, font_color=a.ink, border=1, border_color=a.border))
-    ws_tasks.write_number(3, 3, 21, F(font_name=serif, font_size=12, bold=True, align="center", bg_color="#FFFFFF", font_color=a.primary_dark, border=1, border_color=a.primary))
-    ws_tasks.write(3, 4, "October", F(font_name=serif, font_size=11, bold=True, align="center", bg_color="#FFFFFF", font_color=a.primary_dark, border=1, border_color=a.primary))
-    ws_tasks.write_number(3, 5, 2026, F(font_name=serif, font_size=12, bold=True, align="center", bg_color="#FFFFFF", font_color=a.primary_dark, border=1, border_color=a.primary))
+    ws_tasks.write_number(3, 3, 21, F(font_name=serif, font_size=12, bold=True, align="center", bg_color=a.paper, font_color=a.primary_dark, border=1, border_color=a.primary))
+    ws_tasks.write(3, 4, "October", F(font_name=serif, font_size=11, bold=True, align="center", bg_color=a.paper, font_color=a.primary_dark, border=1, border_color=a.primary))
+    ws_tasks.write_number(3, 5, 2026, F(font_name=serif, font_size=12, bold=True, align="center", bg_color=a.paper, font_color=a.primary_dark, border=1, border_color=a.primary))
     ws_tasks.data_validation("D4", {"validate": "list", "source": f"={q_ca}!$AL$1:$AL$31"})
     ws_tasks.data_validation("E4", {"validate": "list", "source": f"={q_ca}!$AJ$1:$AJ$12"})
     ws_tasks.data_validation("F4", {"validate": "list", "source": f"={q_ca}!$AK$1:$AK$17"})
@@ -871,7 +871,7 @@ def build_v2_base(a: EditorialAnimal, edition: str) -> dict:
     for i in range(N_TASKS):
         rr = 7 + i
         ws_tasks.set_row(rr, 32 if i < len(SAMPLE_DAILY_TASKS) else 26)
-        rbg = "#FFFFFF" if i % 2 == 0 else a.tint_soft
+        rbg = a.paper if i % 2 == 0 else a.tint_soft
         if i < len(SAMPLE_DAILY_TASKS):
             done, tnm, cat, prio, note = SAMPLE_DAILY_TASKS[i]
         else:
@@ -894,7 +894,7 @@ def build_v2_base(a: EditorialAnimal, edition: str) -> dict:
 
     # Right Sidebar on `Focus & Tasks`: Progress Summary + Vignette 2 + Warm Note
     ws_tasks.write(6, 7, "TIẾN ĐỘ NGÀY", F(font_name=serif, font_size=9.5, bold=True, align="center", bg_color=a.grad_end, font_color="#FFFFFF"))
-    ws_tasks.merge_range(7, 7, 9, 7, f"={q_ca}!$AZ$3", F(font_name=serif, font_size=26, bold=True, align="center", num_format="0%", bg_color="#FFFFFF", font_color=a.ink, border=1, border_color=a.secondary_border))
+    ws_tasks.merge_range(7, 7, 9, 7, f"={q_ca}!$AZ$3", F(font_name=serif, font_size=26, bold=True, align="center", num_format="0%", bg_color=a.paper, font_color=a.ink, border=1, border_color=a.secondary_border))
     ws_tasks.write_formula(10, 7, f'={q_ca}!$AZ$1&" / "&{q_ca}!$AZ$2&" việc đã hoàn thành"', F(font_size=9, bold=True, align="center", bg_color=a.secondary_tint, font_color=a.secondary_dark, border=1, border_color=a.secondary_border))
     ws_tasks.merge_range(12, 7, 17, 7, "", F(bg_color=a.secondary_tint, border=1, border_color=a.secondary_border))  # mood_card_2
     ws_tasks.write(19, 7, "ĐIỂM NHẤN HÔM NAY", F(font_name=serif, font_size=9.2, bold=True, align="center", bg_color=a.grad_end, font_color="#FFFFFF"))
@@ -923,7 +923,7 @@ def build_v2_base(a: EditorialAnimal, edition: str) -> dict:
     ws_goals.merge_range(1, 1, 1, 5, f"YEARLY GOALS & HABITS  —  {a.en_title}",
                          F(font_name=serif, font_size=15, bold=True, align="left", indent=1, bg_color=a.grad_start, font_color="#FFFFFF"))
     ws_goals.write(1, 7, "NĂM MỤC TIÊU", F(font_size=9, bold=True, align="center", bg_color=a.grad_end, font_color="#FFFFFF"))
-    ws_goals.write_number(2, 7, 2026, F(font_name=serif, font_size=14, bold=True, align="center", bg_color="#FFFFFF", font_color=a.ink, border=1, border_color=a.secondary_border))
+    ws_goals.write_number(2, 7, 2026, F(font_name=serif, font_size=14, bold=True, align="center", bg_color=a.paper, font_color=a.ink, border=1, border_color=a.secondary_border))
     ws_goals.data_validation("H3", {"validate": "list", "source": f"={q_ca}!$AK$1:$AK$17"})
     ws_goals.merge_range(2, 1, 2, 5, "Chuyển hóa mục tiêu năm thành nhịp hành động nhẹ nhàng theo Tháng, Tuần và Ngày.",
                          F(font_size=9.5, italic=True, align="left", indent=1, bg_color=a.warm_fill, font_color=a.warm_ink, bottom=1, bottom_color=a.warm_border))
@@ -934,7 +934,7 @@ def build_v2_base(a: EditorialAnimal, edition: str) -> dict:
     for i in range(N_GOALS):
         rr = 6 + i
         ws_goals.set_row(rr, 34 if i < len(SAMPLE_YEARLY_GOALS) else 25)
-        rbg = "#FFFFFF" if i % 2 == 0 else a.tint_soft
+        rbg = a.paper if i % 2 == 0 else a.tint_soft
         if i < len(SAMPLE_YEARLY_GOALS):
             chk, g, m, w, d = SAMPLE_YEARLY_GOALS[i]
         else:
@@ -954,7 +954,7 @@ def build_v2_base(a: EditorialAnimal, edition: str) -> dict:
     })
 
     ws_goals.write(5, 7, "TIẾN ĐỘ MỤC TIÊU", F(font_name=serif, font_size=9.5, bold=True, align="center", bg_color=a.grad_end, font_color="#FFFFFF"))
-    ws_goals.merge_range(6, 7, 8, 7, f'={q_ca}!$AZ$6&" / "&{q_ca}!$AZ$7', F(font_name=serif, font_size=24, bold=True, align="center", bg_color="#FFFFFF", font_color=a.ink, border=1, border_color=a.secondary_border))
+    ws_goals.merge_range(6, 7, 8, 7, f'={q_ca}!$AZ$6&" / "&{q_ca}!$AZ$7', F(font_name=serif, font_size=24, bold=True, align="center", bg_color=a.paper, font_color=a.ink, border=1, border_color=a.secondary_border))
     ws_goals.write_formula(9, 7, f"={q_ca}!$AZ$8", F(font_name=serif, font_size=12, bold=True, align="center", num_format="0%", bg_color=a.secondary_tint, font_color=a.secondary_dark, border=1, border_color=a.secondary_border))
     ws_goals.merge_range(11, 7, 16, 7, "", F(bg_color=a.secondary_tint, border=1, border_color=a.secondary_border))  # mood_card_1
 
@@ -984,7 +984,7 @@ def build_v2_base(a: EditorialAnimal, edition: str) -> dict:
 
     # Header & Year Selector
     ws_hm.write(2, 1, "CHỌN NĂM", F(font_size=8.2, bold=True, align="center", bg_color=a.grad_start, font_color="#FFFFFF"))
-    ws_hm.write_number(3, 1, 2026, F(font_name=serif, font_size=15, bold=True, align="center", bg_color="#FFFFFF", font_color=a.ink, border=1, border_color=a.primary))
+    ws_hm.write_number(3, 1, 2026, F(font_name=serif, font_size=15, bold=True, align="center", bg_color=a.paper, font_color=a.ink, border=1, border_color=a.primary))
     ws_hm.write(4, 1, "2024–2040", F(font_size=7.6, italic=True, align="center", bg_color=a.tint, font_color=a.muted, border=1, border_color=a.border))
     ws_hm.data_validation("B4", {"validate": "list", "source": f"={q_ca}!$AK$1:$AK$17"})
 
@@ -1002,7 +1002,7 @@ def build_v2_base(a: EditorialAnimal, edition: str) -> dict:
     ]
     for c1, c2, lbl, val_f, nfmt, sub_f, kbg, kbd, ktop in kpis:
         ws_hm.merge_range(6, c1, 6, c2, lbl, F(font_size=8.2, bold=True, align="center", bg_color=kbg, font_color=a.muted, top=1, top_color=ktop, left=1, left_color=kbd, right=1, right_color=kbd))
-        ws_hm.merge_range(7, c1, 7, c2, val_f, F(font_name=serif, font_size=19, bold=True, align="center", num_format=nfmt, bg_color="#FFFFFF", font_color=a.ink, left=1, left_color=kbd, right=1, right_color=kbd))
+        ws_hm.merge_range(7, c1, 7, c2, val_f, F(font_name=serif, font_size=19, bold=True, align="center", num_format=nfmt, bg_color=a.paper, font_color=a.ink, left=1, left_color=kbd, right=1, right_color=kbd))
         ws_hm.merge_range(8, c1, 8, c2, sub_f, F(font_size=8.0, italic=True, align="center", bg_color=kbg, font_color=a.ink, bottom=1, bottom_color=kbd, left=1, left_color=kbd, right=1, right_color=kbd))
 
     # 365-Day Pastel Heatmap Grid (`B11:AG25` -> 0-based rows 10..24)
@@ -1014,11 +1014,11 @@ def build_v2_base(a: EditorialAnimal, edition: str) -> dict:
 
     ramp = a.heatmap_5
     f_sq = F(font_size=7, align="center", num_format=";;;", bg_color=ramp[0], font_color=ramp[0],
-             top=2, top_color="#FFFFFF", bottom=2, bottom_color="#FFFFFF", left=2, left_color="#FFFFFF", right=2, right_color="#FFFFFF")
+             top=2, top_color=a.paper, bottom=2, bottom_color=a.paper, left=2, left_color=a.paper, right=2, right_color=a.paper)
     for m in range(1, 13):
         rr = 11 + m  # 0-based 12..23 -> Excel rows 13..24
         ws_hm.set_row(rr, 22)
-        ws_hm.write(rr, 1, f"Tháng {m:02d}", F(font_size=8.4, bold=True, align="center", bg_color="#FFFFFF", font_color=a.ink, left=1, left_color=a.border))
+        ws_hm.write(rr, 1, f"Tháng {m:02d}", F(font_size=8.4, bold=True, align="center", bg_color=a.paper, font_color=a.ink, left=1, left_color=a.border))
         for d in range(1, 32):
             cc = 1 + d
             st_col = xl_col_to_name(cc)       # C..AG on Monthly Studio
@@ -1035,7 +1035,7 @@ def build_v2_base(a: EditorialAnimal, edition: str) -> dict:
 
     ws_hm.conditional_format("C13:AG24", {
         "type": "formula", "criteria": '=C13=""',
-        "format": wb.add_format({"bg_color": "#FFFFFF", "font_color": "#FFFFFF"}), "stop_if_true": True,
+        "format": wb.add_format({"bg_color": a.paper, "font_color": a.paper}), "stop_if_true": True,
     })
     for thr, hex_c in ((0.90, ramp[4]), (0.65, ramp[3]), (0.35, ramp[2]), (0.0001, ramp[1])):
         ws_hm.conditional_format("C13:AG24", {
@@ -1084,8 +1084,8 @@ def build_v2_base(a: EditorialAnimal, edition: str) -> dict:
                      "major_gridlines": {"visible": True, "line": {"color": a.border, "width": 0.5, "dash_type": "dash"}}})
     ch_y.set_x_axis({"num_font": {"name": sans, "size": 8, "color": a.muted}, "line": {"color": a.border}})
     ch_y.set_legend({"none": True})
-    ch_y.set_chartarea({"border": {"color": a.border, "width": 0.75}, "fill": {"color": "#FFFFFF"}})
-    ch_y.set_plotarea({"layout": {"x": 0.07, "y": 0.18, "width": 0.89, "height": 0.68}, "fill": {"color": "#FFFFFF"}})
+    ch_y.set_chartarea({"border": {"color": a.border, "width": 0.75}, "fill": {"color": a.paper}})
+    ch_y.set_plotarea({"layout": {"x": 0.07, "y": 0.18, "width": 0.89, "height": 0.68}, "fill": {"color": a.paper}})
     ws_hm.insert_chart(26, 1, ch_y, {"x_offset": 2, "y_offset": 2, "width": 650, "height": 255})
 
     # 5-Tier Breakdown Table (`W27:AG35` -> cols 22..32)
@@ -1104,7 +1104,7 @@ def build_v2_base(a: EditorialAnimal, edition: str) -> dict:
     ]
     for ti, (sw_c, tlbl, tf) in enumerate(tiers):
         rr = 28 + ti
-        bg = "#FFFFFF" if ti % 2 == 0 else a.tint_soft
+        bg = a.paper if ti % 2 == 0 else a.tint_soft
         ws_hm.write_blank(rr, 22, None, wb.add_format({"bg_color": sw_c, "top": 2, "top_color": bg, "bottom": 2, "bottom_color": bg, "left": 1, "left_color": a.border, "right": 2, "right_color": bg}))
         ws_hm.merge_range(rr, 23, rr, 28, tlbl, F(font_size=8.8, bold=(ti == 0), align="left", indent=1, bg_color=bg, bottom=1, bottom_color=a.border))
         ws_hm.merge_range(rr, 29, rr, 30, tf, F(font_name=serif, font_size=9.2, bold=True, align="center", num_format="0", bg_color=bg, font_color=a.primary_dark, bottom=1, bottom_color=a.border))
@@ -1170,11 +1170,11 @@ def build_v2_base(a: EditorialAnimal, edition: str) -> dict:
             ws_assets.write_formula(1 + k, 1, f'=IMAGE("{url}",1)', F(align="center"))
             ws_assets.write(1 + k, 2, url, F(font_size=8.5, font_color=a.muted))
         else:
-            ws_assets.write_blank(1 + k, 1, None, F(bg_color="#FFFFFF"))
+            ws_assets.write_blank(1 + k, 1, None, F(bg_color=a.paper))
             ws_assets.write(1 + k, 2, f"800x800 RGBA Stage {k}", F(font_size=8.5, font_color=a.muted))
     ws_assets.set_row(7, 24)
     ws_assets.write(7, 0, "(Blank)", F(align="center", bg_color=a.tint))
-    ws_assets.write_blank(7, 1, None, F(bg_color="#FFFFFF"))
+    ws_assets.write_blank(7, 1, None, F(bg_color=a.paper))
     ws_assets.write(7, 2, "Giữ ô B8 trống để ẩn ngày ngoài tháng", F(font_size=8.5, font_color=a.muted))
     if is_gs:
         burl = f"{RAW_V2_ASSETS}{a.folder}/hero_card_banner.png"
@@ -1275,6 +1275,7 @@ def mount_v2_top_nav_and_clock_controls(wb, a: EditorialAnimal):
     bgr_sbd = _hex_bgr(a.secondary_border)
     bgr_ink = _hex_bgr(a.ink)
     bgr_wht = _hex_bgr("#FFFFFF")
+    bgr_pap = _hex_bgr(a.paper)
 
     cdir = CARDS_DIR / a.folder
     nav_grad_p = (cdir / "top_nav_grad.png").resolve()
@@ -1387,7 +1388,7 @@ def mount_v2_top_nav_and_clock_controls(wb, a: EditorialAnimal):
 
     # [ ⏮ ] (34pt)
     sh_prev = _add_editorial_pill(ws_s, "BTN_MUSIC_PREV", "", mx, mt, 34.0, mh,
-                                  bgr_wht, bgr_sbd, bgr_ink, "modFocusClock.PrevFocusTrack", font_size=8.0)
+                                  bgr_pap, bgr_sbd, bgr_ink, "modFocusClock.PrevFocusTrack", font_size=8.0)
     try:
         sh_prev.Adjustments[1] = 0.45
     except Exception:
@@ -1413,7 +1414,7 @@ def mount_v2_top_nav_and_clock_controls(wb, a: EditorialAnimal):
 
     # [ ⏭ ] (34pt)
     sh_next = _add_editorial_pill(ws_s, "BTN_MUSIC_NEXT", "", mx, mt, 34.0, mh,
-                                  bgr_wht, bgr_sbd, bgr_ink, "modFocusClock.NextFocusTrack", font_size=8.0)
+                                  bgr_pap, bgr_sbd, bgr_ink, "modFocusClock.NextFocusTrack", font_size=8.0)
     try:
         sh_next.Adjustments[1] = 0.45
     except Exception:
@@ -1423,7 +1424,7 @@ def mount_v2_top_nav_and_clock_controls(wb, a: EditorialAnimal):
 
     # [ Chọn MP3 ] (118pt sleek hairline pill)
     sh_pick = _add_editorial_pill(ws_s, "BTN_MUSIC_PICK", "     Chọn MP3", mx, mt, 118.0, mh,
-                                  bgr_wht, bgr_sbd, bgr_ink, "modFocusClock.PickAndPlayMusic",
+                                  bgr_pap, bgr_sbd, bgr_ink, "modFocusClock.PickAndPlayMusic",
                                   font_size=8.4, bold=False, align=1, margin_l=11.0)
     try:
         sh_pick.Adjustments[1] = 0.45
@@ -1449,7 +1450,7 @@ def mount_v2_top_nav_and_clock_controls(wb, a: EditorialAnimal):
         is_def = (pi == 1)
         sh_p = _add_editorial_pill(
             ws_s, f"BTN_PRESET_{pi}", plbl, tx, tt, 42.0, th,
-            bgr_pri if is_def else bgr_wht, bgr_pri if is_def else bgr_brd,
+            bgr_pri if is_def else bgr_pap, bgr_pri if is_def else bgr_brd,
             bgr_wht if is_def else bgr_ink, pmac, font_size=8.4, bold=True,
         )
         try:
@@ -1468,7 +1469,7 @@ def mount_v2_top_nav_and_clock_controls(wb, a: EditorialAnimal):
     )):
         sh_c = _add_editorial_pill(
             ws_s, f"BTN_CTL_{ci}", clbl, tx, tt, bw, th,
-            bgr_pri if is_p else bgr_wht, bgr_pri if is_p else bgr_brd,
+            bgr_pri if is_p else bgr_pap, bgr_pri if is_p else bgr_brd,
             bgr_wht if is_p else bgr_ink, cmac, font_size=8.2, bold=is_p, align=1, margin_l=10.0,
         )
         try:
@@ -1483,11 +1484,11 @@ def mount_v2_top_nav_and_clock_controls(wb, a: EditorialAnimal):
     mn_t = float(r_mnav.Top) + (float(r_mnav.Height) - 18.0) / 2.0
     mx0 = float(r_mnav.Left) + 2.0
     _add_editorial_pill(ws_s, "BTN_PREV_M", "<", mx0, mn_t, 20.0, 18.0,
-                        bgr_wht, bgr_brd, bgr_ink, "modEditorialState.BtnPrevMonthV2", font_size=8.5)
+                        bgr_pap, bgr_brd, bgr_ink, "modEditorialState.BtnPrevMonthV2", font_size=8.5)
     _add_editorial_pill(ws_s, "BTN_NEXT_M", ">", mx0 + 25.0, mn_t, 20.0, 18.0,
-                        bgr_wht, bgr_brd, bgr_ink, "modEditorialState.BtnNextMonthV2", font_size=8.5)
+                        bgr_pap, bgr_brd, bgr_ink, "modEditorialState.BtnNextMonthV2", font_size=8.5)
     _add_editorial_pill(ws_s, "BTN_MOTION_TOGGLE", "Hiệu ứng: Bật", mx0 + 52.0, mn_t, 76.0, 18.0,
-                        bgr_wht, bgr_brd, bgr_ink, "modFocusClock.ToggleSubtleMotion", font_size=7.6, bold=False)
+                        bgr_pap, bgr_brd, bgr_ink, "modFocusClock.ToggleSubtleMotion", font_size=7.6, bold=False)
 
 
 def mount_v2_editorial_illustrations_and_icons(wb, a: EditorialAnimal):
@@ -1973,7 +1974,7 @@ def build_v2_mobile(a: EditorialAnimal):
         slug=f"editorial_{a.folder}", ed_folder=a.folder,
         name=f"{a.en_title} - {a.en_sub}", emoji="",
         tagline_vi=a.vi_tagline,
-        page=a.canvas, card="#FFFFFF", ink=a.ink, muted=a.muted, line=a.border,
+        page=a.canvas, card=a.paper, ink=a.ink, muted=a.muted, line=a.border,
         primary=a.grad_start, primary_dark=a.primary_dark, on_primary="#FFFFFF", soft=a.tint,
         chart_fill=blend_hex(a.primary, "#FFFFFF", 0.72), chart_line=a.grad_end,
         week_head=w_head, week_tint=w_tint, week_check=w_chk, week_on=["#FFFFFF"] * 5,

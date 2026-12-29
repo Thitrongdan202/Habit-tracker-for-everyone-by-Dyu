@@ -252,8 +252,10 @@ def audit_com_40(targets: list[EditorialAnimal], tmp_dir: Path) -> tuple[int, li
                         t_rst = str(ws_s.Range("B9").Value)
                         clock_ok = (t_set == "15 : 00" and running_ok and t_tick == "14 : 59" and paused_ok and t_rst == "15 : 00")
 
-                        # 4) Daily Sprite size (`38-44pt`) + Subtle Mascot (`delta=0.000`, `0` orphans)
+                        # 4) Daily Sprite size (`38-44pt`), Col B width & WrapText, + Subtle Mascot (`delta=0.000`)
                         day_w = float(ws_s.Shapes("SPR_D01_S0").Width)
+                        col_b_w = float(ws_s.Columns(2).ColumnWidth)
+                        col_b_wrap = bool(ws_s.Range("B19").WrapText)
                         cnt_before = ws_s.Shapes.Count
                         hero_shp = None
                         for k in range(5, -1, -1):
@@ -266,7 +268,7 @@ def audit_com_40(targets: list[EditorialAnimal], tmp_dir: Path) -> tuple[int, li
                         xl.Run(f"'{wb.Name}'!modFocusClock.AnimateMascotSubtle")
                         cnt_after = ws_s.Shapes.Count
                         delta = (abs(float(hero_shp.Top) - top0) + abs(float(hero_shp.Left) - left0)) if hero_shp is not None else 99.0
-                        mascot_ok = (cnt_before == cnt_after) and (delta < 0.01) and (38.0 <= day_w <= 46.0)
+                        mascot_ok = (cnt_before == cnt_after) and (delta < 0.01) and (38.0 <= day_w <= 46.0) and (col_b_w >= 45.0) and col_b_wrap
 
                         # 5) Zen Mode + StopFocusTimer + Workbook_BeforeClose safe restore
                         xl.Run(f"'{wb.Name}'!modFocusClock.ToggleZenMode")
@@ -403,22 +405,24 @@ def _capture_hwnd_pil(hwnd: int) -> Image.Image:
     return Image.frombuffer("RGBA", (w, h), buf, "raw", "BGRA", 0, 1).convert("RGB")
 
 
-def capture_final_verification_grid(tmp_dir: Path, out_jpg: Path):
-    """Capture:
-      - Top Left : Close-up of #122 Music Mini-Card WHILE PLAYING (`Tạm dừng`, single Pause icon, 0 overlap)
-      - Top Right: Close-up of #122 `Hướng Dẫn` (full edge-to-edge Banner + wrapped titles)
-      - 2x2 Grid : Panoramic `Monthly Studio` of #121 Red Panda, #122 Sea Otter, #125 Axolotl, #127 Fennec Fox
+def capture_final_verification_grid(tmp_dir: Path, out_antiglare: Path, out_showcase: Path):
+    """Capture TWO high-resolution publication & verification boards after 2-layer anti-glare update:
+      1. `assets/editorial_animals_121_130/verify_antiglare_v2.jpg`:
+           - Top Row: Close-up `#122` PLAYING `Tạm dừng` button + Close-up `#125 Axolotl` Col B long habit & soft paper checkboxes
+           - Bottom Row: Panoramic `#122 Sea Otter (#E9F0F6 / #F8FAFC)` + `#125 Axolotl (#F4E9EE / #FCF8FA)`
+      2. `assets/previews/v2_editorial_showcase_121_130.jpg`:
+           - Clean 2x2 README Showcase of `#121 Red Panda`, `#122 Sea Otter`, `#125 Axolotl`, `#126 Shiba Inu`
     """
-    print("\n=== 3. CAPTURING FINAL VERIFICATION GRID (verify_v2_final_grid.jpg) ===", flush=True)
+    print("\n=== 3. CAPTURING ANTI-GLARE VERIFICATION & README SHOWCASE IMAGES ===", flush=True)
     try:
         ctypes.windll.user32.SetProcessDPIAware()
     except Exception:
         pass
     by_n = {a.num: a for a in EDITORIAL_ANIMALS}
-    grid_nums = [121, 122, 125, 127]
+    grid_nums = [121, 122, 125, 126]
     shots: dict[int, Image.Image] = {}
-    im_music_playing = None
-    im_guide_122 = None
+    im_122_play = None
+    im_125_colb = None
 
     for wav_nm in ("cozy_focus_loop.wav", "soft_chime.wav"):
         src_w = AUDIO_DIR / wav_nm
@@ -460,33 +464,26 @@ def capture_final_verification_grid(tmp_dir: Path, out_jpg: Path):
                     shots[n] = im_full
 
                     if n == 122:
-                        # Trigger live ToggleFocusMusic so button switches to PLAYING (`icoMusicPause` + `Tạm dừng`)!
                         rc_p = int(xl.Run(f"'{wb.Name}'!modFocusClock.ToggleFocusMusic"))
-                        xl.ActiveWindow.Zoom = 100
+                        xl.ActiveWindow.Zoom = 96
                         ws_s.Range("A1").Select()
-                        time.sleep(0.7)
+                        time.sleep(0.6)
                         im_z = _capture_hwnd_pil(hwnd)
                         im_z = im_z.crop((8, 42, im_z.width - 24, im_z.height - 28))
-                        # Crop crisp upper-left Music Mini-Card + Slim Timer Bar (playing state!)
-                        im_music_playing = im_z.crop((0, 0, min(1420, im_z.width), min(620, im_z.height)))
-                        # Stop music cleanly immediately after capturing!
+                        im_122_play = im_z.crop((0, 0, min(1450, im_z.width), min(640, im_z.height)))
                         xl.Run(f"'{wb.Name}'!modFocusClock.StopAllAudioSafe")
-                        print(f"  ✓ Captured #122 PLAYING close-up (rc={rc_p}): {im_music_playing.size}", flush=True)
-
-                        # Capture #122 `Hướng Dẫn` (edge-to-edge banner + wrapped right-column titles!)
-                        ws_g = wb.Worksheets(SH_GUIDE)
-                        ws_g.Activate()
-                        xl.ActiveWindow.DisplayHeadings = False
-                        xl.ActiveWindow.DisplayGridlines = False
-                        xl.ActiveWindow.DisplayWorkbookTabs = False
-                        xl.ActiveWindow.Zoom = 78
-                        ws_g.Range("A1").Select()
+                        print(f"  ✓ Captured #122 PLAYING close-up (rc={rc_p}): {im_122_play.size}", flush=True)
+                    elif n == 125:
+                        xl.ActiveWindow.Zoom = 92
+                        ws_s.Range("A1").Select()
                         time.sleep(0.6)
-                        im_g = _capture_hwnd_pil(hwnd)
-                        im_guide_122 = im_g.crop((8, 42, im_g.width - 24, im_g.height - 28))
-                        print(f"  ✓ Captured #122 Guide sheet: {im_guide_122.size}", flush=True)
+                        im_z = _capture_hwnd_pil(hwnd)
+                        im_z = im_z.crop((8, 42, im_z.width - 24, im_z.height - 28))
+                        # Focus squarely on Col B habit text + Daily Sprites + soft paper checkboxes!
+                        im_125_colb = im_z.crop((0, min(320, im_z.height // 3), min(1550, im_z.width), min(1040, im_z.height)))
+                        print(f"  ✓ Captured #125 Axolotl Col B & soft paper close-up: {im_125_colb.size}", flush=True)
 
-                    print(f"  ✓ Captured #{n} {a.en_title} ({a.canvas}): {im_full.size}", flush=True)
+                    print(f"  ✓ Captured #{n} {a.en_title} (canvas={a.canvas}, paper={a.paper}): {im_full.size}", flush=True)
                 finally:
                     try:
                         xl.ExecuteExcel4Macro('SHOW.TOOLBAR("Ribbon",True)')
@@ -502,53 +499,64 @@ def capture_final_verification_grid(tmp_dir: Path, out_jpg: Path):
         finally:
             _quit_excel_safe(xl, pid)
 
-    # Compose crisp high-resolution final verification board
-    CW, CH_TOP, CH_MAIN = 980, 460, 540
-    PAD, GAP, HDR, LBL = 24, 20, 62, 28
-    W = PAD * 2 + CW * 2 + GAP
-    H = HDR + (LBL + CH_TOP) + GAP + 2 * (LBL + CH_MAIN + GAP) + PAD
-    sh = Image.new("RGB", (W, H), (246, 247, 250))
-    dr = ImageDraw.Draw(sh)
     fh = ImageFont.truetype(r"C:\Windows\Fonts\georgiab.ttf", 22)
     fl = ImageFont.truetype(r"C:\Windows\Fonts\segoeuib.ttf", 14)
 
-    dr.text((PAD, 18), "VERSION 2 EDITORIAL STUDIO — FINAL VERIFICATION GRID (PLAYING BUTTON + GUIDE WRAP + 4 ANTI-GLARE THEMES)",
-            fill=(30, 45, 61), font=fh)
-
-    def _fit_paste(im: Image.Image, x0: int, y0: int, bw: int, bh: int):
-        # Preserve aspect ratio cleanly on subtle paper card
-        dr.rectangle([x0, y0, x0 + bw, y0 + bh], fill=(255, 255, 255), outline=(198, 208, 218), width=2)
+    def _fit_paste(dst_im: Image.Image, dr_obj: ImageDraw.ImageDraw, im: Image.Image, x0: int, y0: int, bw: int, bh: int):
+        dr_obj.rectangle([x0, y0, x0 + bw, y0 + bh], fill=(252, 250, 248), outline=(202, 208, 216), width=2)
         sc = min((bw - 4) / im.width, (bh - 4) / im.height)
         nw, nh = int(round(im.width * sc)), int(round(im.height * sc))
-        sh.paste(im.resize((nw, nh), Image.Resampling.LANCZOS), (x0 + (bw - nw) // 2, y0 + (bh - nh) // 2))
+        dst_im.paste(im.resize((nw, nh), Image.Resampling.LANCZOS), (x0 + (bw - nw) // 2, y0 + (bh - nh) // 2))
 
-    # Row 0: Close-up PLAYING Music Button + #122 Guide Edge-to-Edge Banner & Wrapped Text
-    y_top = HDR
-    dr.text((PAD, y_top + 4), "CẬN CẢNH #122 TRẠNG THÁI ĐANG PHÁT (1 icon Pause + chữ 'Tạm dừng' sắc nét, 0 chồng đè)", fill=(45, 62, 82), font=fl)
-    dr.text((PAD + CW + GAP, y_top + 4), "TAB HƯỚNG DẪN #122 (Banner khít mép + WrapText đầy đủ, 0 cụt chữ)", fill=(45, 62, 82), font=fl)
-    if im_music_playing is not None:
-        _fit_paste(im_music_playing, PAD, y_top + LBL, CW, CH_TOP)
-    if im_guide_122 is not None:
-        _fit_paste(im_guide_122, PAD + CW + GAP, y_top + LBL, CW, CH_TOP)
+    # 1. `verify_antiglare_v2.jpg` (#122 Sea Otter + #125 Axolotl close-ups & panoramics!)
+    CW, CH_TOP, CH_BOT = 980, 450, 540
+    PAD, GAP, HDR, LBL = 24, 20, 62, 28
+    W1 = PAD * 2 + CW * 2 + GAP
+    H1 = HDR + (LBL + CH_TOP) + GAP + (LBL + CH_BOT) + PAD
+    ag = Image.new("RGB", (W1, H1), (242, 240, 238))
+    dra = ImageDraw.Draw(ag)
+    dra.text((PAD, 18), "ANTI-GLARE 2-LAYER SOFT PAPER VERIFICATION — #122 SEA OTTER & #125 AXOLOTL (NO HARSH #FFFFFF)",
+             fill=(30, 45, 61), font=fh)
 
-    # Row 1 & Row 2: 2x2 Anti-Glare Pastel Themes (#121, #122, #125, #127)
-    labels = [
-        (121, "#121 Red Panda (Autumn Tea) — Nền chống chói #F8F3EE | Cam đất + Kem đào"),
-        (122, "#122 Sea Otter (Misty Cove) — Nền chống chói #F2F6FA | Xanh băng + Tím sương"),
-        (125, "#125 Axolotl (Sakura Mist) — Nền chống chói #FAF2F5 | Hồng đào + Tím lilac"),
-        (127, "#127 Fennec Fox (Starry Lavender) — Nền chống chói SÁNG DỊU #F3F3FA | Chàm nhạt + Oải hương"),
+    dra.text((PAD, HDR + 4), "CẬN CẢNH #122 ĐANG PHÁT NHẠC (Canvas #E9F0F6 / Giấy #F8FAFC • Nút 'Tạm dừng' 0 chồng icon)", fill=(45, 62, 82), font=fl)
+    dra.text((PAD + CW + GAP, HDR + 4), "CẬN CẢNH #125 AXOLOTL CỘT B & Ô TICK (Canvas #F4E9EE / Giấy #FCF8FA • 0 cắt chữ dài)", fill=(69, 38, 48), font=fl)
+    if im_122_play is not None:
+        _fit_paste(ag, dra, im_122_play, PAD, HDR + LBL, CW, CH_TOP)
+    if im_125_colb is not None:
+        _fit_paste(ag, dra, im_125_colb, PAD + CW + GAP, HDR + LBL, CW, CH_TOP)
+
+    y_bot = HDR + LBL + CH_TOP + GAP
+    dra.text((PAD, y_bot + 4), "TOÀN CẢNH #122 SEA OTTER (MISTY COVE) — Giấy sổ tay xanh khói dịu mắt (#E9F0F6 -> #F8FAFC)", fill=(45, 62, 82), font=fl)
+    dra.text((PAD + CW + GAP, y_bot + 4), "TOÀN CẢNH #125 AXOLOTL (SAKURA MIST) — Giấy sổ tay hồng phấn dịu mắt (#F4E9EE -> #FCF8FA)", fill=(69, 38, 48), font=fl)
+    _fit_paste(ag, dra, shots[122], PAD, y_bot + LBL, CW, CH_BOT)
+    _fit_paste(ag, dra, shots[125], PAD + CW + GAP, y_bot + LBL, CW, CH_BOT)
+    out_antiglare.parent.mkdir(parents=True, exist_ok=True)
+    ag.save(out_antiglare, quality=93)
+    print(f"  ✓ Saved anti-glare verification: {out_antiglare} ({out_antiglare.stat().st_size:,} B, {ag.size})", flush=True)
+
+    # 2. `assets/previews/v2_editorial_showcase_121_130.jpg` (Clean 2x2 README Showcase of #121, #122, #125, #126!)
+    SC_W, SC_H = 980, 540
+    W2 = PAD * 2 + SC_W * 2 + GAP
+    H2 = HDR + 2 * (LBL + SC_H + GAP) + PAD - GAP
+    sc_im = Image.new("RGB", (W2, H2), (246, 243, 239))
+    drs = ImageDraw.Draw(sc_im)
+    drs.text((PAD, 18), "VERSION 2 EDITORIAL FOCUS STUDIO (#121–#130) — 2-LAYER ANTI-GLARE PAPER • FOCUS CLOCK & CHILL AUDIO",
+             fill=(45, 40, 38), font=fh)
+    sc_labels = [
+        (121, "#121 Bé Gấu Trúc Đỏ — Trà Thu (Canvas #F2EAE2 / Giấy #FCF9F6)"),
+        (122, "#122 Bé Rái Cá Biển — Vịnh Sương (Canvas #E9F0F6 / Giấy #F8FAFC)"),
+        (125, "#125 Bé Kỳ Nhông Axolotl — Hoa Anh Đào (Canvas #F4E9EE / Giấy #FCF8FA)"),
+        (126, "#126 Bé Cún Shiba — Phòng Trà Matcha (Canvas #EAEFE7 / Giấy #F9FBF8)"),
     ]
-    y_grid = y_top + LBL + CH_TOP + GAP
-    for idx, (num, title) in enumerate(labels):
+    for idx, (num, title) in enumerate(sc_labels):
         r, c = divmod(idx, 2)
-        x0 = PAD + c * (CW + GAP)
-        y0 = y_grid + r * (LBL + CH_MAIN + GAP)
-        dr.text((x0, y0 + 4), title, fill=(45, 62, 82), font=fl)
-        _fit_paste(shots[num], x0, y0 + LBL, CW, CH_MAIN)
-
-    out_jpg.parent.mkdir(parents=True, exist_ok=True)
-    sh.save(out_jpg, quality=93)
-    print(f"  ✓ Saved final verification grid: {out_jpg} ({out_jpg.stat().st_size:,} B, {sh.size})", flush=True)
+        x0 = PAD + c * (SC_W + GAP)
+        y0 = HDR + r * (LBL + SC_H + GAP)
+        drs.text((x0, y0 + 4), title, fill=(52, 48, 46), font=fl)
+        _fit_paste(sc_im, drs, shots[num], x0, y0 + LBL, SC_W, SC_H)
+    out_showcase.parent.mkdir(parents=True, exist_ok=True)
+    sc_im.save(out_showcase, quality=93)
+    print(f"  ✓ Saved README showcase: {out_showcase} ({out_showcase.stat().st_size:,} B, {sc_im.size})", flush=True)
 
 
 def main():
@@ -563,7 +571,11 @@ def main():
         xml_bad = audit_xml_20(targets)
         checked, fails = audit_com_40(targets, tmp_dir)
         if not args.skip_capture and len(targets) >= 4:
-            capture_final_verification_grid(tmp_dir, ED_ASSETS / "verify_v2_final_grid.jpg")
+            capture_final_verification_grid(
+                tmp_dir,
+                ED_ASSETS / "verify_antiglare_v2.jpg",
+                ROOT / "assets" / "previews" / "v2_editorial_showcase_121_130.jpg",
+            )
         print(f"\n=== AUDIT SUMMARY: checked={checked} files, xml_issues={xml_bad}, com_failures={len(fails)} ===", flush=True)
         if xml_bad or fails:
             for f in fails:

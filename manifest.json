@@ -2,7 +2,7 @@
   "name": "Habit & Focus Tracker Collection - by Dyu",
   "version": "v6.0",
   "edition": "Version 1 (#01-#120) + Version 2 Editorial Focus Studio (#121-#130)",
-  "default_branch": "v6-editorial-animals",
+  "default_branch": "version2",
   "repo": "Thitrongdan202/Habit-tracker-for-everyone-by-Dyu",
   "author": "Dyu (Thân Trọng Duy)",
   "total_templates": 130,
@@ -1641,12 +1641,13 @@
       "version": "v2",
       "category": "Editorial Focus Studio v2 (#121-#130)",
       "stem": "121_RedPanda_Autumn_Tea",
-      "title_vi": "Gấu Trúc Đỏ - Trà Thu (Cam đất kem)",
+      "title_vi": "Bé Gấu Trúc Đỏ - Trà Thu (Tông cam đất kem sữa)",
       "palette": {
-        "canvas": "#F8F3EE",
+        "canvas": "#F2EAE2",
+        "paper": "#FCF9F6",
         "primary": "#C87D55",
         "secondary": "#D9A78B",
-        "tint": "#F6E8DC",
+        "tint": "#F3E3D5",
         "ink": "#3D2820"
       },
       "audio": [
@@ -1665,12 +1666,13 @@
       "version": "v2",
       "category": "Editorial Focus Studio v2 (#121-#130)",
       "stem": "122_SeaOtter_Misty_Cove",
-      "title_vi": "Rái Cá Biển - Vịnh Sương (Xanh băng & Tím sương)",
+      "title_vi": "Bé Rái Cá Biển - Vịnh Sương (Tông xanh dương khói & tím nhạt)",
       "palette": {
-        "canvas": "#F2F6FA",
+        "canvas": "#E9F0F6",
+        "paper": "#F8FAFC",
         "primary": "#7BAFD4",
         "secondary": "#A79ED6",
-        "tint": "#E6F2FA",
+        "tint": "#E1EEF8",
         "ink": "#1E2D3D"
       },
       "audio": [
@@ -1689,12 +1691,13 @@
       "version": "v2",
       "category": "Editorial Focus Studio v2 (#121-#130)",
       "stem": "123_Quokka_Butter_Bakery",
-      "title_vi": "Quokka - Tiệm Bánh Bơ (Vàng bơ kem)",
+      "title_vi": "Bé Quokka - Tiệm Bánh Bơ (Tông vàng bơ kem ấm)",
       "palette": {
-        "canvas": "#F9F5EB",
+        "canvas": "#F3ECE0",
+        "paper": "#FCF9F2",
         "primary": "#D4A359",
         "secondary": "#DFAF9A",
-        "tint": "#F9EEDB",
+        "tint": "#F6EAD4",
         "ink": "#42311E"
       },
       "audio": [
@@ -1713,12 +1716,13 @@
       "version": "v2",
       "category": "Editorial Focus Studio v2 (#121-#130)",
       "stem": "124_ShimaEnaga_Winter_Frost",
-      "title_vi": "Chim Tuyết Shima - Sương Đông (Xanh tuyết dịu)",
+      "title_vi": "Bé Chim Tuyết Shima - Sương Đông (Tông xanh tuyết & hồng phấn)",
       "palette": {
-        "canvas": "#F2F6F9",
+        "canvas": "#E9EFF4",
+        "paper": "#F8FAFC",
         "primary": "#7C9EB2",
         "secondary": "#D49AA8",
-        "tint": "#E7F0F5",
+        "tint": "#E1ECF2",
         "ink": "#243440"
       },
       "audio": [
@@ -1737,12 +1741,13 @@
       "version": "v2",
       "category": "Editorial Focus Studio v2 (#121-#130)",
       "stem": "125_Axolotl_Sakura_Mist",
-      "title_vi": "Axolotl - Sương Hoa Đào (Hồng phấn sương)",
+      "title_vi": "Bé Kỳ Nhông Axolotl - Hoa Anh Đào (Tông hồng phấn sữa)",
       "palette": {
-        "canvas": "#FAF2F5",
+        "canvas": "#F4E9EE",
+        "paper": "#FCF8FA",
         "primary": "#D88CA3",
         "secondary": "#ABA1D8",
-        "tint": "#FCEAF0",
+        "tint": "#F8E4EC",
         "ink": "#452630"
       },
       "audio": [
@@ -1761,12 +1766,13 @@
       "version": "v2",
       "category": "Editorial Focus Studio v2 (#121-#130)",
       "stem": "126_ShibaInu_Matcha_Studio",
-      "title_vi": "Cún Shiba - Phòng Trà Matcha (Xanh trà dịu)",
+      "title_vi": "Bé Cún Shiba - Phòng Trà Matcha (Tông xanh trà sữa dịu)",
       "palette": {
-        "canvas": "#F3F6F1",
+        "canvas": "#EAEFE7",
+        "paper": "#F9FBF8",
         "primary": "#7A9B76",
         "secondary": "#CFAF82",
-        "tint": "#E8F2E6",
+        "tint": "#E3EFE0",
         "ink": "#263624"
       },
       "audio": [
@@ -1785,12 +1791,13 @@
       "version": "v2",
       "category": "Editorial Focus Studio v2 (#121-#130)",
       "stem": "127_FennecFox_Starry_Indigo",
-      "title_vi": "Cáo Fennec - Đêm Sao Tím (Tím oải hương sáng dịu)",
+      "title_vi": "Bé Cáo Fennec - Đêm Sao Tím (Tông tím oải hương sáng dịu)",
       "palette": {
-        "canvas": "#F3F3FA",
+        "canvas": "#ECECF6",
+        "paper": "#F9F9FC",
         "primary": "#7F84B8",
         "secondary": "#B89AD4",
-        "tint": "#EAEBF9",
+        "tint": "#E5E6F7",
         "ink": "#25284A"
       },
       "audio": [
@@ -1809,12 +1816,13 @@
       "version": "v2",
       "category": "Editorial Focus Studio v2 (#121-#130)",
       "stem": "128_HarpSeal_Glacial_Mint",
-      "title_vi": "Hải Cẩu Bông - Băng Bạc Hà (Xanh bạc hà)",
+      "title_vi": "Bé Hải Cẩu Bông - Băng Bạc Hà (Tông xanh bạc hà mát lành)",
       "palette": {
-        "canvas": "#F0F7F6",
+        "canvas": "#E7F1EF",
+        "paper": "#F7FBFA",
         "primary": "#68A8A0",
         "secondary": "#9CB4DF",
-        "tint": "#E4F4F2",
+        "tint": "#DFF0ED",
         "ink": "#1D3B37"
       },
       "audio": [
@@ -1833,12 +1841,13 @@
       "version": "v2",
       "category": "Editorial Focus Studio v2 (#121-#130)",
       "stem": "129_LopBunny_Berry_Cream",
-      "title_vi": "Thỏ Tai Cụp - Kem Dâu (Hồng dâu kem)",
+      "title_vi": "Bé Thỏ Tai Cụp - Kem Dâu (Tông hồng dâu & xanh lá dịu)",
       "palette": {
-        "canvas": "#FAF2F3",
+        "canvas": "#F4E9EB",
+        "paper": "#FCF8F9",
         "primary": "#CF7480",
         "secondary": "#8FB58E",
-        "tint": "#FAE8EB",
+        "tint": "#F7E3E7",
         "ink": "#472027"
       },
       "audio": [
@@ -1857,12 +1866,13 @@
       "version": "v2",
       "category": "Editorial Focus Studio v2 (#121-#130)",
       "stem": "130_Koala_Eucalyptus_Cloud",
-      "title_vi": "Gấu Koala - Mây Bạch Đàn (Xanh xám bạch đàn)",
+      "title_vi": "Bé Gấu Koala - Mây Bạch Đàn (Tông xanh xám bạch đàn & tím dịu)",
       "palette": {
-        "canvas": "#F2F5F4",
+        "canvas": "#E9EEEC",
+        "paper": "#F8FAF9",
         "primary": "#849B91",
         "secondary": "#B5A6D4",
-        "tint": "#E8F0ED",
+        "tint": "#E2ECE8",
         "ink": "#27352F"
       },
       "audio": [
