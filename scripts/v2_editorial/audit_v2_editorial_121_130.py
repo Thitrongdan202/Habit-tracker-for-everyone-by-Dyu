@@ -405,22 +405,130 @@ def _capture_hwnd_pil(hwnd: int) -> Image.Image:
     return Image.frombuffer("RGBA", (w, h), buf, "raw", "BGRA", 0, 1).convert("RGB")
 
 
-def capture_final_verification_grid(tmp_dir: Path, out_antiglare: Path, out_showcase: Path):
-    """Capture TWO high-resolution publication & verification boards after 2-layer anti-glare update:
-      1. `assets/editorial_animals_121_130/verify_antiglare_v2.jpg`:
-           - Top Row: Close-up `#122` PLAYING `Tạm dừng` button + Close-up `#125 Axolotl` Col B long habit & soft paper checkboxes
-           - Bottom Row: Panoramic `#122 Sea Otter (#E9F0F6 / #F8FAFC)` + `#125 Axolotl (#F4E9EE / #FCF8FA)`
-      2. `assets/previews/v2_editorial_showcase_121_130.jpg`:
-           - Clean 2x2 README Showcase of `#121 Red Panda`, `#122 Sea Otter`, `#125 Axolotl`, `#126 Shiba Inu`
+def _smart_trim_excel_chrome(im: Image.Image, canvas_hex: str, margin: int = 12) -> Image.Image:
+    """Strip 100% of Excel titlebar, window borders, dark status bar, scrollbars, and empty
+    right/bottom pastel whitespace — returning ONLY the tight, crisp editorial sheet content
+    surrounded by a clean uniform `margin` px of the theme's soft anti-glare paper canvas."""
+    w, h = im.size
+    inner = im.crop((10, 44, max(20, w - 26), max(20, h - 36)))
+    iw, ih = inner.size
+    px = inner.load()
+
+    s = canvas_hex.lstrip("#")
+    cr, cg, cb = int(s[0:2], 16), int(s[2:4], 16), int(s[4:6], 16)
+
+    def _is_dark_chrome(r, g, b):
+        return (r < 95 and g < 95 and b < 95)
+
+    def _is_canvas(r, g, b):
+        return (abs(r - cr) <= 10 and abs(g - cg) <= 10 and abs(b - cb) <= 10)
+
+    top_y = 0
+    while top_y < ih - 10:
+        dark = sum(1 for x in range(0, iw, 8) if _is_dark_chrome(*px[x, top_y]))
+        if dark > (iw // 8) * 0.25:
+            top_y += 1
+        else:
+            break
+    bot_y = ih - 1
+    while bot_y > top_y + 10:
+        dark = sum(1 for x in range(0, iw, 8) if _is_dark_chrome(*px[x, bot_y]))
+        if dark > (iw // 8) * 0.15:
+            bot_y -= 1
+        else:
+            break
+    left_x = 0
+    while left_x < iw - 10:
+        dark = sum(1 for y in range(top_y, bot_y, 8) if _is_dark_chrome(*px[left_x, y]))
+        if dark > ((bot_y - top_y) // 8) * 0.20:
+            left_x += 1
+        else:
+            break
+    right_x = iw - 1
+    while right_x > left_x + 10:
+        dark = sum(1 for y in range(top_y, bot_y, 8) if _is_dark_chrome(*px[right_x, y]))
+        if dark > ((bot_y - top_y) // 8) * 0.20:
+            right_x -= 1
+        else:
+            break
+
+    clean = inner.crop((left_x, top_y, right_x + 1, bot_y + 1))
+    cw, ch = clean.size
+    cpx = clean.load()
+
+    x_min, x_max, y_min, y_max = cw, 0, ch, 0
+    for y in range(0, ch, 2):
+        for x in range(0, cw, 2):
+            if not _is_canvas(*cpx[x, y]):
+                if x < x_min: x_min = x
+                if x > x_max: x_max = x
+                if y < y_min: y_min = y
+                if y > y_max: y_max = y
+    if x_max <= x_min + 40 or y_max <= y_min + 40:
+        return clean
+
+    x0 = max(0, x_min - margin)
+    y0 = max(0, y_min - margin)
+    x1 = min(cw, x_max + margin)
+    y1 = min(ch, y_max + margin)
+    return clean.crop((x0, y0, x1, y1))
+
+
+def _load_v2_font(local_nm: str, win_fb: str, sz: int, wght: int | None = None) -> ImageFont.FreeTypeFont:
+    p = V2_DIR / "fonts" / local_nm
+    f = ImageFont.truetype(str(p if p.exists() else win_fb), sz)
+    if wght is not None:
+        try:
+            f.set_variation_by_axes([wght])
+        except Exception:
+            pass
+    return f
+
+
+def _rounded_crop_paste(dst_rgba: Image.Image, src_rgb: Image.Image, x0: int, y0: int, bw: int, bh: int,
+                        radius: int = 16, border_rgba: tuple[int, int, int, int] = (226, 232, 240, 255)):
+    """Resize `src_rgb` with LANCZOS (width-fit anchored top so Top Bar + cards + 6 habit rows stay ultra-crisp!)
+    and composite with crisp 2x supersampled rounded corners onto RGBA transparent background."""
+    sc = bw / src_rgb.width
+    nw = bw
+    nh = int(round(src_rgb.height * sc))
+    resized = src_rgb.resize((nw, nh), Image.Resampling.LANCZOS)
+    if nh >= bh:
+        tile = resized.crop((0, 0, bw, bh)).convert("RGBA")
+    else:
+        bg_c = resized.getpixel((bw // 2, nh - 1))
+        tile = Image.new("RGBA", (bw, bh), (*bg_c, 255))
+        tile.paste(resized.convert("RGBA"), (0, 0))
+
+    m_hi = Image.new("L", (bw * 2, bh * 2), 0)
+    ImageDraw.Draw(m_hi).rounded_rectangle([0, 0, bw * 2 - 1, bh * 2 - 1], radius=radius * 2, fill=255)
+    mask = m_hi.resize((bw, bh), Image.Resampling.LANCZOS)
+    clipped = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
+    clipped.paste(tile, (0, 0), mask)
+
+    b_hi = Image.new("RGBA", (bw * 2, bh * 2), (0, 0, 0, 0))
+    ImageDraw.Draw(b_hi).rounded_rectangle([1, 1, bw * 2 - 2, bh * 2 - 2], radius=radius * 2, outline=border_rgba, width=3)
+    clipped = Image.alpha_composite(clipped, b_hi.resize((bw, bh), Image.Resampling.LANCZOS))
+    dst_rgba.alpha_composite(clipped, (x0, y0))
+
+
+def capture_final_verification_grid(tmp_dir: Path, out_typo: Path, out_showcase_png: Path):
+    """Capture TWO ultra-crisp verification & publication boards after Editorial Airy Typography update:
+      1. `assets/editorial_animals_121_130/verify_typography_v2.jpg`:
+           - Top Row: Close-up `#122` PLAYING (`|| Tạm dừng`, airy `25 : 00`, pastel headers) + Close-up `#125` Col B (`ă/â/đ/ệ/ữ`, airy rows, checkboxes)
+           - Bottom Row: Clean hero/grid views of `#122 Sea Otter` & `#125 Axolotl`
+      2. `assets/previews/v2_editorial_showcase_121_130.png` (RGBA transparent background):
+           - Clean 2x2 rounded cards (`radius=16px`), ZERO black Excel chrome/tabs/whitespace,
+             focused on Top Bar + Music/Clock/Mascot + first 6 habit rows, ZERO hex codes in titles!
     """
-    print("\n=== 3. CAPTURING ANTI-GLARE VERIFICATION & README SHOWCASE IMAGES ===", flush=True)
+    print("\n=== 3. CAPTURING AIRY TYPOGRAPHY VERIFICATION & ROUNDED TRANSPARENT PNG SHOWCASE ===", flush=True)
     try:
         ctypes.windll.user32.SetProcessDPIAware()
     except Exception:
         pass
     by_n = {a.num: a for a in EDITORIAL_ANIMALS}
     grid_nums = [121, 122, 125, 126]
-    shots: dict[int, Image.Image] = {}
+    shots_showcase: dict[int, Image.Image] = {}
     im_122_play = None
     im_125_colb = None
 
@@ -439,8 +547,12 @@ def capture_final_verification_grid(tmp_dir: Path, out_antiglare: Path, out_show
             with _excel_timeout(pid, 55.0, f"CAPTURE {src.name}"):
                 xl.DisplayAlerts = False
                 xl.WindowState = -4143
-                xl.Left, xl.Top, xl.Width, xl.Height = 0, 0, 1280, 740
+                xl.Left, xl.Top, xl.Width, xl.Height = 0, 0, 1480, 820
                 xl.DisplayFormulaBar = False
+                try:
+                    xl.DisplayStatusBar = False
+                except Exception:
+                    pass
                 wb = xl.Workbooks.Open(str(dst.resolve()))
                 try:
                     try:
@@ -454,36 +566,44 @@ def capture_final_verification_grid(tmp_dir: Path, out_antiglare: Path, out_show
                     xl.ActiveWindow.DisplayHeadings = False
                     xl.ActiveWindow.DisplayGridlines = False
                     xl.ActiveWindow.DisplayWorkbookTabs = False
+                    try:
+                        xl.ActiveWindow.DisplayHorizontalScrollBar = False
+                        xl.ActiveWindow.DisplayVerticalScrollBar = False
+                    except Exception:
+                        pass
 
-                    # Full panoramic Monthly Studio (50% zoom)
-                    xl.ActiveWindow.Zoom = 50
-                    ws_s.Range("A1").Select()
-                    time.sleep(0.7)
-                    im_full = _capture_hwnd_pil(hwnd)
-                    im_full = im_full.crop((8, 42, im_full.width - 24, im_full.height - 28))
-                    shots[n] = im_full
+                    # High-res showcase shot (Zoom 66% -> full B..AJ + ZEN MODE + Chuỗi guaranteed inside frame!)
+                    xl.ActiveWindow.Zoom = 66
+                    ws_s.Range("AZ60").Select()
+                    xl.ActiveWindow.ScrollRow = 1
+                    xl.ActiveWindow.ScrollColumn = 1
+                    time.sleep(0.75)
+                    raw_sc = _capture_hwnd_pil(hwnd)
+                    trimmed = _smart_trim_excel_chrome(raw_sc, a.canvas, margin=12)
+                    shots_showcase[n] = trimmed
 
                     if n == 122:
                         rc_p = int(xl.Run(f"'{wb.Name}'!modFocusClock.ToggleFocusMusic"))
                         xl.ActiveWindow.Zoom = 96
-                        ws_s.Range("A1").Select()
+                        ws_s.Range("AZ60").Select()
+                        xl.ActiveWindow.ScrollRow = 1
+                        xl.ActiveWindow.ScrollColumn = 1
                         time.sleep(0.6)
-                        im_z = _capture_hwnd_pil(hwnd)
-                        im_z = im_z.crop((8, 42, im_z.width - 24, im_z.height - 28))
-                        im_122_play = im_z.crop((0, 0, min(1450, im_z.width), min(640, im_z.height)))
+                        raw_z = _smart_trim_excel_chrome(_capture_hwnd_pil(hwnd), a.canvas, margin=8)
+                        im_122_play = raw_z.crop((0, 0, min(1480, raw_z.width), min(680, raw_z.height)))
                         xl.Run(f"'{wb.Name}'!modFocusClock.StopAllAudioSafe")
                         print(f"  ✓ Captured #122 PLAYING close-up (rc={rc_p}): {im_122_play.size}", flush=True)
                     elif n == 125:
-                        xl.ActiveWindow.Zoom = 92
-                        ws_s.Range("A1").Select()
+                        xl.ActiveWindow.Zoom = 94
+                        ws_s.Range("AZ60").Select()
+                        xl.ActiveWindow.ScrollRow = 1
+                        xl.ActiveWindow.ScrollColumn = 1
                         time.sleep(0.6)
-                        im_z = _capture_hwnd_pil(hwnd)
-                        im_z = im_z.crop((8, 42, im_z.width - 24, im_z.height - 28))
-                        # Focus squarely on Col B habit text + Daily Sprites + soft paper checkboxes!
-                        im_125_colb = im_z.crop((0, min(320, im_z.height // 3), min(1550, im_z.width), min(1040, im_z.height)))
-                        print(f"  ✓ Captured #125 Axolotl Col B & soft paper close-up: {im_125_colb.size}", flush=True)
+                        raw_z = _smart_trim_excel_chrome(_capture_hwnd_pil(hwnd), a.canvas, margin=8)
+                        im_125_colb = raw_z.crop((0, min(280, raw_z.height // 4), min(1560, raw_z.width), min(1020, raw_z.height)))
+                        print(f"  ✓ Captured #125 Axolotl typography & Col B close-up: {im_125_colb.size}", flush=True)
 
-                    print(f"  ✓ Captured #{n} {a.en_title} (canvas={a.canvas}, paper={a.paper}): {im_full.size}", flush=True)
+                    print(f"  ✓ Captured clean showcase #{n} {a.en_title}: {trimmed.size}", flush=True)
                 finally:
                     try:
                         xl.ExecuteExcel4Macro('SHOW.TOOLBAR("Ribbon",True)')
@@ -491,72 +611,96 @@ def capture_final_verification_grid(tmp_dir: Path, out_antiglare: Path, out_show
                         pass
                     xl.DisplayFormulaBar = True
                     try:
+                        xl.DisplayStatusBar = True
                         xl.ActiveWindow.DisplayHeadings = True
                         xl.ActiveWindow.DisplayWorkbookTabs = True
+                        xl.ActiveWindow.DisplayHorizontalScrollBar = True
+                        xl.ActiveWindow.DisplayVerticalScrollBar = True
                     except Exception:
                         pass
                     wb.Close(SaveChanges=False)
         finally:
             _quit_excel_safe(xl, pid)
 
-    fh = ImageFont.truetype(r"C:\Windows\Fonts\georgiab.ttf", 22)
-    fl = ImageFont.truetype(r"C:\Windows\Fonts\segoeuib.ttf", 14)
+    # 1. `assets/editorial_animals_121_130/verify_typography_v2.jpg`
+    fh = _load_v2_font("Lora-Regular.ttf", r"C:\Windows\Fonts\pala.ttf", 24, wght=400)
+    fl = _load_v2_font("BeVietnamPro-Regular.ttf", r"C:\Windows\Fonts\segoeui.ttf", 14)
 
     def _fit_paste(dst_im: Image.Image, dr_obj: ImageDraw.ImageDraw, im: Image.Image, x0: int, y0: int, bw: int, bh: int):
-        dr_obj.rectangle([x0, y0, x0 + bw, y0 + bh], fill=(252, 250, 248), outline=(202, 208, 216), width=2)
+        dr_obj.rectangle([x0, y0, x0 + bw, y0 + bh], fill=(252, 250, 248), outline=(214, 218, 224), width=2)
         sc = min((bw - 4) / im.width, (bh - 4) / im.height)
         nw, nh = int(round(im.width * sc)), int(round(im.height * sc))
         dst_im.paste(im.resize((nw, nh), Image.Resampling.LANCZOS), (x0 + (bw - nw) // 2, y0 + (bh - nh) // 2))
 
-    # 1. `verify_antiglare_v2.jpg` (#122 Sea Otter + #125 Axolotl close-ups & panoramics!)
-    CW, CH_TOP, CH_BOT = 980, 450, 540
-    PAD, GAP, HDR, LBL = 24, 20, 62, 28
+    CW, CH_TOP, CH_BOT = 980, 460, 520
+    PAD, GAP, HDR, LBL = 24, 20, 60, 28
     W1 = PAD * 2 + CW * 2 + GAP
     H1 = HDR + (LBL + CH_TOP) + GAP + (LBL + CH_BOT) + PAD
-    ag = Image.new("RGB", (W1, H1), (242, 240, 238))
+    ag = Image.new("RGB", (W1, H1), (247, 245, 242))
     dra = ImageDraw.Draw(ag)
-    dra.text((PAD, 18), "ANTI-GLARE 2-LAYER SOFT PAPER VERIFICATION — #122 SEA OTTER & #125 AXOLOTL (NO HARSH #FFFFFF)",
-             fill=(30, 45, 61), font=fh)
+    dra.text((PAD, 16), "Editorial Airy Typography Verification  ·  #122 Sea Otter & #125 Axolotl (Palatino Linotype + Segoe UI)",
+             fill=(46, 58, 70), font=fh)
 
-    dra.text((PAD, HDR + 4), "CẬN CẢNH #122 ĐANG PHÁT NHẠC (Canvas #E9F0F6 / Giấy #F8FAFC • Nút 'Tạm dừng' 0 chồng icon)", fill=(45, 62, 82), font=fl)
-    dra.text((PAD + CW + GAP, HDR + 4), "CẬN CẢNH #125 AXOLOTL CỘT B & Ô TICK (Canvas #F4E9EE / Giấy #FCF8FA • 0 cắt chữ dài)", fill=(69, 38, 48), font=fl)
+    dra.text((PAD, HDR + 4), "Cận cảnh #122 đang phát nhạc (Header pastel dịu · Đồng hồ Segoe UI Regular 25 : 00 · Nút Tạm dừng 0 chồng icon)", fill=(48, 62, 78), font=fl)
+    dra.text((PAD + CW + GAP, HDR + 4), "Cận cảnh #125 Axolotl cột B & dấu tiếng Việt (ă/â/đ/ệ/ữ thoáng · 0 cắt chữ · chữ mảnh dịu mắt)", fill=(86, 56, 66), font=fl)
     if im_122_play is not None:
         _fit_paste(ag, dra, im_122_play, PAD, HDR + LBL, CW, CH_TOP)
     if im_125_colb is not None:
         _fit_paste(ag, dra, im_125_colb, PAD + CW + GAP, HDR + LBL, CW, CH_TOP)
 
     y_bot = HDR + LBL + CH_TOP + GAP
-    dra.text((PAD, y_bot + 4), "TOÀN CẢNH #122 SEA OTTER (MISTY COVE) — Giấy sổ tay xanh khói dịu mắt (#E9F0F6 -> #F8FAFC)", fill=(45, 62, 82), font=fl)
-    dra.text((PAD + CW + GAP, y_bot + 4), "TOÀN CẢNH #125 AXOLOTL (SAKURA MIST) — Giấy sổ tay hồng phấn dịu mắt (#F4E9EE -> #FCF8FA)", fill=(69, 38, 48), font=fl)
-    _fit_paste(ag, dra, shots[122], PAD, y_bot + LBL, CW, CH_BOT)
-    _fit_paste(ag, dra, shots[125], PAD + CW + GAP, y_bot + LBL, CW, CH_BOT)
-    out_antiglare.parent.mkdir(parents=True, exist_ok=True)
-    ag.save(out_antiglare, quality=93)
-    print(f"  ✓ Saved anti-glare verification: {out_antiglare} ({out_antiglare.stat().st_size:,} B, {ag.size})", flush=True)
+    dra.text((PAD, y_bot + 4), "Khung chính #122 Rái Cá Biển · Vịnh Sương (đã cắt sạch viền Excel)", fill=(48, 62, 78), font=fl)
+    dra.text((PAD + CW + GAP, y_bot + 4), "Khung chính #125 Kỳ Nhông Hồng · Anh Đào (đã cắt sạch viền Excel)", fill=(86, 56, 66), font=fl)
+    _fit_paste(ag, dra, shots_showcase[122], PAD, y_bot + LBL, CW, CH_BOT)
+    _fit_paste(ag, dra, shots_showcase[125], PAD + CW + GAP, y_bot + LBL, CW, CH_BOT)
+    out_typo.parent.mkdir(parents=True, exist_ok=True)
+    ag.save(out_typo, quality=94)
+    print(f"  ✓ Saved typography verification: {out_typo} ({out_typo.stat().st_size:,} B, {ag.size})", flush=True)
 
-    # 2. `assets/previews/v2_editorial_showcase_121_130.jpg` (Clean 2x2 README Showcase of #121, #122, #125, #126!)
-    SC_W, SC_H = 980, 540
-    W2 = PAD * 2 + SC_W * 2 + GAP
-    H2 = HDR + 2 * (LBL + SC_H + GAP) + PAD - GAP
-    sc_im = Image.new("RGB", (W2, H2), (246, 243, 239))
+    # 2. `assets/previews/v2_editorial_showcase_121_130.png` (RGBA Transparent 2x2 Rounded Cards, ZERO hex codes, ZERO black borders!)
+    SC_W, SC_H = 920, 385
+    SPAD, SGAP, SLBL = 16, 26, 36
+    W2 = SPAD * 2 + SC_W * 2 + SGAP
+    H2 = SPAD * 2 + 2 * (SLBL + SC_H) + SGAP
+    sc_im = Image.new("RGBA", (W2, H2), (0, 0, 0, 0))
     drs = ImageDraw.Draw(sc_im)
-    drs.text((PAD, 18), "VERSION 2 EDITORIAL FOCUS STUDIO (#121–#130) — 2-LAYER ANTI-GLARE PAPER • FOCUS CLOCK & CHILL AUDIO",
-             fill=(45, 40, 38), font=fh)
+    f_card_ttl = _load_v2_font("Lora-Regular.ttf", r"C:\Windows\Fonts\pala.ttf", 19, wght=400)
+    f_card_sub = _load_v2_font("Lora-Italic.ttf", r"C:\Windows\Fonts\palai.ttf", 16, wght=400)
+
     sc_labels = [
-        (121, "#121 Bé Gấu Trúc Đỏ — Trà Thu (Canvas #F2EAE2 / Giấy #FCF9F6)"),
-        (122, "#122 Bé Rái Cá Biển — Vịnh Sương (Canvas #E9F0F6 / Giấy #F8FAFC)"),
-        (125, "#125 Bé Kỳ Nhông Axolotl — Hoa Anh Đào (Canvas #F4E9EE / Giấy #FCF8FA)"),
-        (126, "#126 Bé Cún Shiba — Phòng Trà Matcha (Canvas #EAEFE7 / Giấy #F9FBF8)"),
+        (121, "#121 Gấu Trúc Đỏ",   "Trà Thu"),
+        (122, "#122 Rái Cá Biển",   "Vịnh Sương"),
+        (125, "#125 Kỳ Nhông Hồng", "Anh Đào"),
+        (126, "#126 Cún Shiba",     "Matcha"),
     ]
-    for idx, (num, title) in enumerate(sc_labels):
+    for idx, (num, title_vi, sub_vi) in enumerate(sc_labels):
+        a = by_n[num]
         r, c = divmod(idx, 2)
-        x0 = PAD + c * (SC_W + GAP)
-        y0 = HDR + r * (LBL + SC_H + GAP)
-        drs.text((x0, y0 + 4), title, fill=(52, 48, 46), font=fl)
-        _fit_paste(sc_im, drs, shots[num], x0, y0 + LBL, SC_W, SC_H)
-    out_showcase.parent.mkdir(parents=True, exist_ok=True)
-    sc_im.save(out_showcase, quality=93)
-    print(f"  ✓ Saved README showcase: {out_showcase} ({out_showcase.stat().st_size:,} B, {sc_im.size})", flush=True)
+        x0 = SPAD + c * (SC_W + SGAP)
+        y0 = SPAD + r * (SLBL + SC_H + SGAP)
+
+        s_p = a.paper.lstrip("#")
+        p_rgb = (int(s_p[0:2], 16), int(s_p[2:4], 16), int(s_p[4:6], 16))
+        s_i = a.soft_ink.lstrip("#")
+        i_rgb = (int(s_i[0:2], 16), int(s_i[2:4], 16), int(s_i[4:6], 16))
+        s_d = a.primary_dark.lstrip("#")
+        d_rgb = (int(s_d[0:2], 16), int(s_d[2:4], 16), int(s_d[4:6], 16))
+
+        t1 = f"{title_vi}  ·  "
+        b1 = drs.textbbox((0, 0), t1, font=f_card_ttl)
+        b2 = drs.textbbox((0, 0), sub_vi, font=f_card_sub)
+        pill_w = (b1[2] - b1[0]) + (b2[2] - b2[0]) + 32
+        pill_h = 30
+        drs.rounded_rectangle([x0, y0, x0 + pill_w, y0 + pill_h], radius=15,
+                              fill=(*p_rgb, 255), outline=(226, 232, 240, 255), width=1)
+        drs.text((x0 + 16, y0 + 3), t1, fill=(*i_rgb, 255), font=f_card_ttl)
+        drs.text((x0 + 16 + (b1[2] - b1[0]), y0 + 6), sub_vi, fill=(*d_rgb, 255), font=f_card_sub)
+
+        _rounded_crop_paste(sc_im, shots_showcase[num], x0, y0 + SLBL, SC_W, SC_H, radius=16)
+
+    out_showcase_png.parent.mkdir(parents=True, exist_ok=True)
+    sc_im.save(out_showcase_png, "PNG", optimize=True)
+    print(f"  ✓ Saved rounded transparent README showcase PNG: {out_showcase_png} ({out_showcase_png.stat().st_size:,} B, {sc_im.size})", flush=True)
 
 
 def main():
@@ -573,8 +717,8 @@ def main():
         if not args.skip_capture and len(targets) >= 4:
             capture_final_verification_grid(
                 tmp_dir,
-                ED_ASSETS / "verify_antiglare_v2.jpg",
-                ROOT / "assets" / "previews" / "v2_editorial_showcase_121_130.jpg",
+                ED_ASSETS / "verify_typography_v2.jpg",
+                ROOT / "assets" / "previews" / "v2_editorial_showcase_121_130.png",
             )
         print(f"\n=== AUDIT SUMMARY: checked={checked} files, xml_issues={xml_bad}, com_failures={len(fails)} ===", flush=True)
         if xml_bad or fails:

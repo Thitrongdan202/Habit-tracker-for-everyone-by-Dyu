@@ -202,19 +202,19 @@ def _finish_mobile_sheet(ws, cv: Canvas, tab_color: str, zoom: int = 100):
     cv.flush()
 
 
-def build_mobile_workbook(tdef, out_path: Path) -> dict:
+def build_mobile_workbook(tdef, out_path: Path, editorial_v2: bool = False) -> dict:
     """
     Build one complete Mobile Portrait `.xlsx` workbook for `tdef` (TemplateDef from excel_builder.py).
     Strictly fits within columns `B:I` on all 4 visible tabs, optimized for Google Sheets Mobile:
-      - Unified `Be Vietnam Pro` typography (min 10pt body/labels/checkboxes, 11-16pt bold headers)
+      - Unified `Be Vietnam Pro` typography (or `Lora` + `Be Vietnam Pro` airy Regular when `editorial_v2=True`)
       - Hidden `_Assets` image cache (6-8 unique `=IMAGE(...,1)`) + instant `=INDEX(_Assets!...)`
       - Fast native `cellIs == TRUE` conditional formatting on checkbox grids
     """
     t: Theme = replace(
         tdef.theme,
         font="Be Vietnam Pro",
-        font_title="Be Vietnam Pro",
-        font_month="Be Vietnam Pro",
+        font_title="Lora" if editorial_v2 else "Be Vietnam Pro",
+        font_month="Lora" if editorial_v2 else "Be Vietnam Pro",
     )
     habits: list[Habit] = list(tdef.habits[:8])
     year, month_idx, week_num = 2026, 10, 1
@@ -227,6 +227,20 @@ def build_mobile_workbook(tdef, out_path: Path) -> dict:
     wb.formats[0].set_font_name("Be Vietnam Pro")
     wb.formats[0].set_font_size(10)
     styles = Styles(wb, t, gsheets=True)
+    if editorial_v2:
+        def _airy_get(props: dict):
+            p = styles.base()
+            p.update({k: v for k, v in props.items() if v is not None})
+            p["font_name"] = "Lora" if props.get("font_name") == "Lora" else "Be Vietnam Pro"
+            p["bold"] = False
+            fs = p.get("font_size", 10)
+            if isinstance(fs, (int, float)):
+                p["font_size"] = max(9, int(round(fs)))
+            key = tuple(sorted((k, str(v)) for k, v in p.items()))
+            if key not in styles._cache:
+                styles._cache[key] = styles.wb.add_format(p)
+            return styles._cache[key]
+        styles.get = _airy_get
 
     # Create tabs in MOBILE-FIRST ORDER: 1. Week -> 2. Daily Tasks -> 3. Goals & Achievements -> 4. Guide -> hidden helpers
     ws_wk = wb.add_worksheet(MOBILE_WEEK_SHEET)

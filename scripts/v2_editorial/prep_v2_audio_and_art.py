@@ -288,9 +288,9 @@ def render_cards_for(a: EditorialAnimal):
     with Image.open(adir / "mood_vignette_2.png") as v2:
         _rounded_card_png(v2, (600, 400), radius=26, border_hex=a.secondary_border).save(out_d / "mood_card_2.png", optimize=True)
 
-    # Top Nav Gradient Bar + Card Header Gradient Strip
-    _linear_gradient_bar((1800, 56), a.grad_start, a.grad_end, radius=14).save(out_d / "top_nav_grad.png", optimize=True)
-    _linear_gradient_bar((900, 48), a.grad_start, a.grad_end, radius=10).save(out_d / "card_hdr_grad.png", optimize=True)
+    # Soft Airy Pastel Top Nav Gradient Bar + Card Header Gradient Strip
+    _linear_gradient_bar((1800, 56), a.nav_soft_start, a.nav_soft_end, radius=14).save(out_d / "top_nav_grad.png", optimize=True)
+    _linear_gradient_bar((900, 48), a.hdr_band_pri, a.hdr_band_sec, radius=10).save(out_d / "card_hdr_grad.png", optimize=True)
     _mascot_pastel_aura(a, 440).save(out_d / "mascot_aura.png", optimize=True)
 
 

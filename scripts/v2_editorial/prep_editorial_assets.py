@@ -129,14 +129,26 @@ def fetch_and_render_lucide_15():
         print(f"  ✓ #{a.num} {a.stem:28s} | {len(LUCIDE_15)*3} icons (72x72)", flush=True)
 
 
+def _load_editorial_font(local_name: str, win_fallback: str, size: int, wght: int | None = None) -> ImageFont.FreeTypeFont:
+    p = V2_DIR / "fonts" / local_name
+    f = ImageFont.truetype(str(p if p.exists() else win_fallback), size)
+    if wght is not None:
+        try:
+            f.set_variation_by_axes([wght])
+        except Exception:
+            pass
+    return f
+
+
 def render_editorial_banners():
-    """Render minimalist Serif editorial title onto copies of `hero_card_banner.png` (1400x360),
-    keeping Astra's original clean artwork intact in `assets/editorial_animals_121_130/`."""
+    """Render airy, refined Editorial Serif title onto copies of `hero_card_banner.png` (1400x360)
+    using Lora Regular/Italic + Be Vietnam Pro Regular (ZERO heavy Bold!), keeping Astra's original
+    clean artwork intact in `assets/editorial_animals_121_130/`."""
     BANNERS_OUT.mkdir(parents=True, exist_ok=True)
-    print("\n=== RENDERING SERIF EDITORIAL BANNERS (1400x360, Georgia) ===", flush=True)
-    f_kicker = ImageFont.truetype(r"C:\Windows\Fonts\segoeui.ttf", 19)
-    f_title = ImageFont.truetype(r"C:\Windows\Fonts\georgiab.ttf", 54)
-    f_sub = ImageFont.truetype(r"C:\Windows\Fonts\georgiai.ttf", 25)
+    print("\n=== RENDERING AIRY EDITORIAL BANNERS (1400x360, Lora Regular/Italic + Be Vietnam Pro) ===", flush=True)
+    f_kicker = _load_editorial_font("BeVietnamPro-Regular.ttf", r"C:\Windows\Fonts\segoeui.ttf", 16)
+    f_title = _load_editorial_font("Lora-Regular.ttf", r"C:\Windows\Fonts\pala.ttf", 52, wght=400)
+    f_sub = _load_editorial_font("Lora-Italic.ttf", r"C:\Windows\Fonts\palai.ttf", 25, wght=400)
 
     for a in EDITORIAL_ANIMALS:
         src = ASSETS_ED_DIR / a.folder / "hero_card_banner.png"
@@ -144,20 +156,21 @@ def render_editorial_banners():
         W, H = im.size
         dr = ImageDraw.Draw(im)
         pri = _hex_rgb(a.primary)
-        ink = _hex_rgb(a.ink)
+        pri_dk = _hex_rgb(a.primary_dark)
+        ink = _hex_rgb(a.soft_ink)
         mut = _hex_rgb(a.muted)
 
-        # Delicate 2px monochrome hairline top & bottom border
-        dr.rectangle([0, 0, W - 1, 2], fill=(*pri, 165))
-        dr.rectangle([0, H - 3, W - 1, H - 1], fill=(*pri, 165))
+        # Whisper-thin 1px pastel hairline top & bottom border
+        dr.rectangle([0, 0, W - 1, 1], fill=(*pri, 140))
+        dr.rectangle([0, H - 2, W - 1, H - 1], fill=(*pri, 140))
 
-        # Editorial typography locked in clean left breathing zone (x = 58)
-        x0 = 58
-        dr.text((x0, 62), f"HABIT & FOCUS STUDIO  •  EDITION 02  •  NO. {a.num}", fill=(*mut, 255), font=f_kicker)
-        dr.text((x0, 104), a.en_title, fill=(*ink, 255), font=f_title)
-        dr.text((x0, 178), a.en_sub, fill=(*pri, 255), font=f_sub)
-        # Short editorial accent rule
-        dr.rectangle([x0, 234, x0 + 96, 237], fill=(*pri, 220))
+        # Airy editorial typography locked in clean left breathing zone (x = 60)
+        x0 = 60
+        dr.text((x0, 68), f"HABIT & FOCUS STUDIO  ·  EDITION 02  ·  NO. {a.num}", fill=(*mut, 255), font=f_kicker)
+        dr.text((x0, 108), a.en_title, fill=(*ink, 255), font=f_title)
+        dr.text((x0, 180), a.en_sub, fill=(*pri_dk, 255), font=f_sub)
+        # Delicate 1.5px editorial accent rule
+        dr.rectangle([x0, 232, x0 + 82, 233], fill=(*pri, 200))
 
         out_p = BANNERS_OUT / f"{a.folder}_banner.png"
         im.convert("RGB").save(out_p, format="PNG", optimize=True)

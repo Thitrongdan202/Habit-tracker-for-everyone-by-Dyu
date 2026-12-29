@@ -97,6 +97,36 @@ class EditorialAnimal:
         return blend_hex(self.secondary, self.ink, 0.54)
 
     @property
+    def soft_ink(self) -> str:
+        """Gently softened Deep Ink for long-session editorial reading (still > 8.5:1 WCAG AAA on paper)."""
+        return blend_hex(self.ink, self.paper, 0.14)
+
+    @property
+    def hdr_band_pri(self) -> str:
+        """Airy pastel primary header band (replaces harsh dark saturated bars)."""
+        return blend_hex(self.primary, self.paper, 0.54)
+
+    @property
+    def hdr_band_sec(self) -> str:
+        """Airy pastel secondary header band."""
+        return blend_hex(self.secondary, self.paper, 0.54)
+
+    @property
+    def nav_soft_start(self) -> str:
+        """Soft airy pastel left stop for Top Navigation Bar (pairs with soft_ink Regular text)."""
+        return blend_hex(self.primary, self.paper, 0.44)
+
+    @property
+    def nav_soft_end(self) -> str:
+        """Soft airy pastel right stop for Top Navigation Bar."""
+        return blend_hex(self.secondary, self.paper, 0.44)
+
+    @property
+    def btn_accent(self) -> str:
+        """Calm dusty-pastel active pill accent (softer than harsh dark grad_start, crisp with white Regular text)."""
+        return blend_hex(self.primary, self.ink, 0.16)
+
+    @property
     def grad_start(self) -> str:
         """Left stop of sleek Top Navigation & Header linear gradient."""
         return blend_hex(self.primary, self.ink, 0.28)
@@ -118,9 +148,9 @@ class EditorialAnimal:
 
     @property
     def week_headers(self) -> tuple[str, str, str, str, str]:
-        """5 alternating refined deep-pastel week headers (Primary <-> Secondary)."""
-        a_hdr = blend_hex(self.primary, self.ink, 0.26)
-        b_hdr = blend_hex(self.secondary, self.ink, 0.24)
+        """5 alternating airy pastel week headers (Primary <-> Secondary, paired with soft_ink Regular)."""
+        a_hdr = blend_hex(self.primary, self.paper, 0.48)
+        b_hdr = blend_hex(self.secondary, self.paper, 0.48)
         return (a_hdr, b_hdr, a_hdr, b_hdr, a_hdr)
 
     @property

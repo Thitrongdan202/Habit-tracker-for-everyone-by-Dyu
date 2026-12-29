@@ -9,85 +9,84 @@
 ![Google Sheets & Mobile](https://img.shields.io/badge/Google_Sheets_%26_Mobile-4_Phi%C3%AAn_B%E1%BA%A3n-D88CA3?style=for-the-badge&logo=googlesheets&logoColor=white)
 
 <p align="center">
-  <a href="#bộ-mới-version-2-121130--editorial-focus-studio"><b>Bộ Mới Version 2 (#121–#130)</b></a> &nbsp;•&nbsp;
-  <a href="#cách-tải-siêu-dễ-trong-10-giây-không-cần-rành-it"><b>Cách Tải Trong 10 Giây</b></a> &nbsp;•&nbsp;
-  <a href="#bộ-đầy-đủ-version-1-01120--120-mẫu-cổ-điển"><b>Bộ Đầy Đủ Version 1 (#01–#120)</b></a> &nbsp;•&nbsp;
-  <a href="#ủng-hộ-dyu"><b>Ủng Hộ Dyu</b></a>
+  <a href="#bắt-đầu-nhanh"><b>Bắt Đầu Nhanh (3 Bước)</b></a> &nbsp;·&nbsp;
+  <a href="#bộ-mới-version-2-121130--editorial-focus-studio"><b>Bộ Mới Version 2 (#121–#130)</b></a> &nbsp;·&nbsp;
+  <a href="#bộ-đầy-đủ-version-1-01120--120-mẫu-cổ-điển"><b>Bộ Đầy Đủ Version 1 (#01–#120)</b></a> &nbsp;·&nbsp;
+  <a href="#bảng-tải-trực-tiếp-toàn-bộ-120-mẫu-template-đủ-4-phiên-bản--480-tệp"><b>Bảng Tải 120 Mẫu V1</b></a>
 </p>
+
+<a id="bắt-đầu-nhanh"></a>
 
 <table width="100%">
   <tr>
-    <td width="68%" valign="middle">
-      <p><b>Bộ sưu tập 130 mẫu Habit, Focus &amp; Vocabulary Tracker miễn phí 100% (520 tệp đủ 4 phiên bản) — tối ưu cho cả người chưa từng dùng GitHub.</b></p>
-      <p><b>Mới nhất — Version 2 Editorial Focus Studio (<code>#121</code>–<code>#130</code>):</b> 10 bé động vật pastel độc bản thiết kế như sổ tay tạp chí trên <b>nền giấy 2 lớp chống chói mắt</b>, tích hợp <b>Đồng hồ đếm ngược Focus (15p/25p/50p)</b>, <b>Trình phát nhạc chill không cần mạng</b>, <b>Bản đồ nhiệt 365 ngày</b> và vi-hiệu ứng linh vật nhún nhẹ cực êm.</p>
-      <p><b>Trọn bộ Version 1 Classic (<code>#01</code>–<code>#120</code>):</b> 120 mẫu hoạt ảnh tiến hóa <code>0% → 100%</code> gồm 10 Pokémon Ghibli, 9 Chiikawa Grand Finale, Mèo Shota #101, 5 Từ Vựng Chiikawa, 15 Lễ Hội, 20 Loopy &amp; Lotso và 60 Core Collection.</p>
-      <p>Chạy mượt <b>100% Offline trên Microsoft Excel (Windows &amp; Mac)</b> kèm bản nhẹ không Macro cho Excel 2016–365, Google Sheets Desktop và Mobile Portrait. Nếu bộ mẫu giúp bạn giữ nhịp mỗi ngày vui hơn, tặng repo một nút <b>Star</b> ở góc trên bên phải nhé!</p>
+    <td width="65%" valign="top">
+      <h3>Bắt đầu nhanh (3 bước dễ dùng)</h3>
+      <ol>
+        <li><b>Chọn bộ sưu tập:</b> Thử ngay <b>Bộ Mới Version 2 (<code>#121–#130</code>)</b> — 10 bé động vật pastel nền giấy chống chói, chữ mảnh thanh lịch, có Đồng hồ Focus &amp; Nhạc chill — hoặc chọn <b>Bộ Đầy Đủ Version 1 (<code>#01–#120</code>)</b>.</li>
+        <li><b>Mở nhanh hoặc tải về máy:</b> Dùng ngay trên <b>Google Drive / Google Sheets</b> (tải bản Google Sheets → đưa lên Drive → <i>Tệp → Lưu dưới dạng Google Trang tính / Tạo bản sao</i>), hoặc chạy <b>1 dòng lệnh tải tự động</b> ngay bên dưới để máy tự tải kèm nhạc nền và tự gỡ chặn Excel.</li>
+        <li><b>Bắt đầu theo dõi:</b> Mở file Excel, nếu thấy thanh màu vàng phía trên thì bấm <b><code>Enable Content</code></b> một lần duy nhất là đồng hồ Focus và nhạc hoạt động mượt mà (100% Offline).</li>
+      </ol>
+      <p><i>Toàn bộ 130 mẫu (520 tệp đủ 4 phiên bản Excel Pro, Excel Offline không Macro, Google Sheets và Mobile) hoàn toàn miễn phí — không cần cài phần mềm hay đăng nhập GitHub.</i></p>
     </td>
-    <td width="32%" align="center" valign="middle" id="ủng-hộ-dyu">
-      <img src="assets/donate_qr.png" width="250" alt="VietQR Techcombank - Than Trong Duy - 1903 6969 0770 14" />
+    <td width="35%" valign="top" align="center">
+      <img src="assets/donate_qr.png" width="228" alt="VietQR Techcombank - Than Trong Duy - 1903 6969 0770 14" />
+      <br/>
+      <sub>Miễn phí — mời Dyu ly cà phê tùy tâm.</sub>
     </td>
   </tr>
 </table>
+
+### Tải tự động 1 dòng lệnh (tự tải kèm nhạc & tự gỡ chặn Excel)
+
+- **Windows:** Bấm **`Win + X`** → chọn **Terminal / PowerShell** → dán lệnh dưới rồi bấm **Enter**:
+```powershell
+irm https://raw.githubusercontent.com/Thitrongdan202/Habit-tracker-for-everyone-by-Dyu/version2/download.ps1 | iex
+```
+- **macOS / Linux:** Mở **Terminal** → dán lệnh dưới rồi bấm **Enter**:
+```bash
+curl -fsSL https://raw.githubusercontent.com/Thitrongdan202/Habit-tracker-for-everyone-by-Dyu/version2/download.sh | bash
+```
 
 ---
 
 ## Bộ Mới Version 2 (`#121`–`#130`) — Editorial Focus Studio
 
-<p align="center">
-  <img src="assets/previews/v2_animals_strip_121_130.jpg" width="100%" alt="Version 2 Editorial Focus Studio — 10 Bé Động Vật Pastel #121-#130"/>
-</p>
+### 10 bé động vật pastel độc bản (`#121`–`#130`)
 
 <p align="center">
-  <img src="assets/previews/v2_editorial_showcase_121_130.jpg" width="100%" alt="Version 2 Editorial Focus Studio — 4 Mẫu Giao Diện Nền Giấy Chống Chói #121, #122, #125, #126"/>
+  <img src="assets/previews/v2_animals_strip_121_130.png" width="100%" alt="Version 2 Editorial Focus Studio — 10 Bé Động Vật Pastel #121-#130"/>
 </p>
+
+<br/>
+
+### Giao diện thực tế trên Excel — Chữ mảnh dịu mắt & nền giấy chống chói
+
+<p align="center">
+  <img src="assets/previews/v2_editorial_showcase_121_130.png" width="100%" alt="Version 2 Editorial Focus Studio — Giao Diện Thực Tế #121, #122, #125, #126"/>
+</p>
+
+<br/>
 
 ### 4 điểm nâng cấp nổi bật của Version 2
-- **Nền giấy pastel 2 lớp chống chói mắt:** Bỏ hoàn toàn trắng gắt `#FFFFFF`, chuyển sang giấy sổ tay sáng dịu (`Canvas 91–93%` + `Ruột thẻ 97%`) phối 4 lớp màu hài hòa giúp nhìn lâu nhiều giờ vẫn êm mắt.
-- **Đồng hồ đếm ngược Focus &amp; Nhạc chill tích hợp (Bản Excel Đầy Đủ):** Hẹn giờ nhanh `15p / 25p / 50p` không chặn nhập liệu, bấm **Phát** là nghe ngay nhạc nền êm dịu `cozy_focus_loop.wav` (hoặc chọn file `.mp3`/`.wav` riêng), hết giờ tự ngân chuông nhẹ `soft_chime.wav`.
+- **Hệ chữ Editorial mảnh thanh lịch & nền giấy 2 lớp chống chói:** Chuyển sang cặp chữ dịu mắt (`Palatino Linotype` + `Segoe UI Regular` trên Excel; `Lora` + `Be Vietnam Pro` trên Google Sheets), dải tiêu đề pastel nhẹ nhàng không lạm dụng Bold gắt, kết hợp giấy sổ tay 2 lớp (`Canvas 91–93%` + `Ruột thẻ 97%`) êm mắt suốt nhiều giờ.
+- **Đồng hồ đếm ngược Focus &amp; Nhạc chill tích hợp (Bản Excel Pro `.xlsm`):** Hẹn giờ nhanh `15p / 25p / 50p` không chặn nhập liệu, bấm **Phát** nghe ngay nhạc nền `cozy_focus_loop.wav` (hoặc chọn file `.mp3`/`.wav` riêng), hết giờ tự ngân chuông dịu `soft_chime.wav`.
 - **Bản đồ nhiệt 365 ngày (`Yearly Heatmap`):** Nhìn trọn bức tranh kỷ luật cả năm 12 tháng × 31 ngày theo 5 sắc độ pastel, tự động cập nhật khi đổi năm `2024–2040`.
-- **Vi-hiệu ứng linh vật tinh tế &amp; Zen Mode:** Hàng 31 icon linh vật ngày to rõ (`40pt`), khi hoàn thành 100% hoặc hết phiên Focus chỉ nhún nhẹ `5pt` mượt mà (không gây rối mắt), kèm nút **Zen Mode** thu gọn thanh công cụ Excel trong 1 chạm.
+- **Vi-hiệu ứng linh vật tinh tế &amp; Zen Mode:** Hàng 31 icon linh vật ngày to rõ (`40pt`), khi hoàn thành 100% hoặc hết phiên Focus chỉ nhún nhẹ `5pt` mượt mà, kèm nút **Zen Mode** thu gọn thanh công cụ Excel trong 1 chạm.
 
-| Mã | Tên bé &amp; Chủ đề | Tông màu giấy (Nền / Ruột) | Excel Đầy Đủ (`.xlsm`) | Excel Bản Nhẹ (`.xlsx`) | Google Sheets | Mobile dọc |
+| Mã | Tên bé &amp; Chủ đề | Tông màu giấy sổ tay | Excel Đầy Đủ (`.xlsm`) | Excel Bản Nhẹ (`.xlsx`) | Google Sheets | Mobile dọc |
 |:-:|---|---|:-:|:-:|:-:|:-:|
-| **121** | **Bé Gấu Trúc Đỏ — Trà Thu** *(Red Panda)* | Cam đất kem sữa (`#F2EAE2` / `#FCF9F6`) | [`_Pro.xlsm`](templates_v2/pro_macro/121_RedPanda_Autumn_Tea_Pro.xlsm) | [`.xlsx`](templates_v2/excel_universal_offline/121_RedPanda_Autumn_Tea.xlsx) | [Desktop](templates_v2/google_sheets_edition/121_RedPanda_Autumn_Tea.xlsx) | [Mobile](templates_v2/mobile_portrait_sheets/121_RedPanda_Autumn_Tea_Mobile.xlsx) |
-| **122** | **Bé Rái Cá Biển — Vịnh Sương** *(Sea Otter)* | Xanh dương khói &amp; tím nhạt (`#E9F0F6` / `#F8FAFC`) | [`_Pro.xlsm`](templates_v2/pro_macro/122_SeaOtter_Misty_Cove_Pro.xlsm) | [`.xlsx`](templates_v2/excel_universal_offline/122_SeaOtter_Misty_Cove.xlsx) | [Desktop](templates_v2/google_sheets_edition/122_SeaOtter_Misty_Cove.xlsx) | [Mobile](templates_v2/mobile_portrait_sheets/122_SeaOtter_Misty_Cove_Mobile.xlsx) |
-| **123** | **Bé Quokka — Tiệm Bánh Bơ** *(Quokka)* | Vàng bơ kem ấm (`#F3ECE0` / `#FCF9F2`) | [`_Pro.xlsm`](templates_v2/pro_macro/123_Quokka_Butter_Bakery_Pro.xlsm) | [`.xlsx`](templates_v2/excel_universal_offline/123_Quokka_Butter_Bakery.xlsx) | [Desktop](templates_v2/google_sheets_edition/123_Quokka_Butter_Bakery.xlsx) | [Mobile](templates_v2/mobile_portrait_sheets/123_Quokka_Butter_Bakery_Mobile.xlsx) |
-| **124** | **Bé Chim Tuyết Shima — Sương Đông** *(Shima Enaga)* | Xanh tuyết &amp; hồng phấn (`#E9EFF4` / `#F8FAFC`) | [`_Pro.xlsm`](templates_v2/pro_macro/124_ShimaEnaga_Winter_Frost_Pro.xlsm) | [`.xlsx`](templates_v2/excel_universal_offline/124_ShimaEnaga_Winter_Frost.xlsx) | [Desktop](templates_v2/google_sheets_edition/124_ShimaEnaga_Winter_Frost.xlsx) | [Mobile](templates_v2/mobile_portrait_sheets/124_ShimaEnaga_Winter_Frost_Mobile.xlsx) |
-| **125** | **Bé Kỳ Nhông Axolotl — Hoa Anh Đào** *(Axolotl)* | Hồng phấn sữa &amp; lilac (`#F4E9EE` / `#FCF8FA`) | [`_Pro.xlsm`](templates_v2/pro_macro/125_Axolotl_Sakura_Mist_Pro.xlsm) | [`.xlsx`](templates_v2/excel_universal_offline/125_Axolotl_Sakura_Mist.xlsx) | [Desktop](templates_v2/google_sheets_edition/125_Axolotl_Sakura_Mist.xlsx) | [Mobile](templates_v2/mobile_portrait_sheets/125_Axolotl_Sakura_Mist_Mobile.xlsx) |
-| **126** | **Bé Cún Shiba — Phòng Trà Matcha** *(Shiba Inu)* | Xanh trà sữa dịu (`#EAEFE7` / `#F9FBF8`) | [`_Pro.xlsm`](templates_v2/pro_macro/126_ShibaInu_Matcha_Studio_Pro.xlsm) | [`.xlsx`](templates_v2/excel_universal_offline/126_ShibaInu_Matcha_Studio.xlsx) | [Desktop](templates_v2/google_sheets_edition/126_ShibaInu_Matcha_Studio.xlsx) | [Mobile](templates_v2/mobile_portrait_sheets/126_ShibaInu_Matcha_Studio_Mobile.xlsx) |
-| **127** | **Bé Cáo Fennec — Đêm Sao Tím** *(Fennec Fox)* | Tím oải hương sáng dịu (`#ECECF6` / `#F9F9FC`) | [`_Pro.xlsm`](templates_v2/pro_macro/127_FennecFox_Starry_Indigo_Pro.xlsm) | [`.xlsx`](templates_v2/excel_universal_offline/127_FennecFox_Starry_Indigo.xlsx) | [Desktop](templates_v2/google_sheets_edition/127_FennecFox_Starry_Indigo.xlsx) | [Mobile](templates_v2/mobile_portrait_sheets/127_FennecFox_Starry_Indigo_Mobile.xlsx) |
-| **128** | **Bé Hải Cẩu Bông — Băng Bạc Hà** *(Harp Seal)* | Xanh bạc hà mát lành (`#E7F1EF` / `#F7FBFA`) | [`_Pro.xlsm`](templates_v2/pro_macro/128_HarpSeal_Glacial_Mint_Pro.xlsm) | [`.xlsx`](templates_v2/excel_universal_offline/128_HarpSeal_Glacial_Mint.xlsx) | [Desktop](templates_v2/google_sheets_edition/128_HarpSeal_Glacial_Mint.xlsx) | [Mobile](templates_v2/mobile_portrait_sheets/128_HarpSeal_Glacial_Mint_Mobile.xlsx) |
-| **129** | **Bé Thỏ Tai Cụp — Kem Dâu** *(Lop Bunny)* | Hồng dâu &amp; xanh lá dịu (`#F4E9EB` / `#FCF8F9`) | [`_Pro.xlsm`](templates_v2/pro_macro/129_LopBunny_Berry_Cream_Pro.xlsm) | [`.xlsx`](templates_v2/excel_universal_offline/129_LopBunny_Berry_Cream.xlsx) | [Desktop](templates_v2/google_sheets_edition/129_LopBunny_Berry_Cream.xlsx) | [Mobile](templates_v2/mobile_portrait_sheets/129_LopBunny_Berry_Cream_Mobile.xlsx) |
-| **130** | **Bé Gấu Koala — Mây Bạch Đàn** *(Koala)* | Xanh xám bạch đàn (`#E9EEEC` / `#F8FAF9`) | [`_Pro.xlsm`](templates_v2/pro_macro/130_Koala_Eucalyptus_Cloud_Pro.xlsm) | [`.xlsx`](templates_v2/excel_universal_offline/130_Koala_Eucalyptus_Cloud.xlsx) | [Desktop](templates_v2/google_sheets_edition/130_Koala_Eucalyptus_Cloud.xlsx) | [Mobile](templates_v2/mobile_portrait_sheets/130_Koala_Eucalyptus_Cloud_Mobile.xlsx) |
+| **121** | **Bé Gấu Trúc Đỏ — Trà Thu** *(Red Panda)* | Cam đất kem sữa | [`_Pro.xlsm`](templates_v2/pro_macro/121_RedPanda_Autumn_Tea_Pro.xlsm) | [`.xlsx`](templates_v2/excel_universal_offline/121_RedPanda_Autumn_Tea.xlsx) | [Desktop](templates_v2/google_sheets_edition/121_RedPanda_Autumn_Tea.xlsx) | [Mobile](templates_v2/mobile_portrait_sheets/121_RedPanda_Autumn_Tea_Mobile.xlsx) |
+| **122** | **Bé Rái Cá Biển — Vịnh Sương** *(Sea Otter)* | Xanh dương khói &amp; tím nhạt | [`_Pro.xlsm`](templates_v2/pro_macro/122_SeaOtter_Misty_Cove_Pro.xlsm) | [`.xlsx`](templates_v2/excel_universal_offline/122_SeaOtter_Misty_Cove.xlsx) | [Desktop](templates_v2/google_sheets_edition/122_SeaOtter_Misty_Cove.xlsx) | [Mobile](templates_v2/mobile_portrait_sheets/122_SeaOtter_Misty_Cove_Mobile.xlsx) |
+| **123** | **Bé Quokka — Tiệm Bánh Bơ** *(Quokka)* | Vàng bơ kem ấm | [`_Pro.xlsm`](templates_v2/pro_macro/123_Quokka_Butter_Bakery_Pro.xlsm) | [`.xlsx`](templates_v2/excel_universal_offline/123_Quokka_Butter_Bakery.xlsx) | [Desktop](templates_v2/google_sheets_edition/123_Quokka_Butter_Bakery.xlsx) | [Mobile](templates_v2/mobile_portrait_sheets/123_Quokka_Butter_Bakery_Mobile.xlsx) |
+| **124** | **Bé Chim Tuyết Shima — Sương Đông** *(Shima Enaga)* | Xanh tuyết &amp; hồng phấn | [`_Pro.xlsm`](templates_v2/pro_macro/124_ShimaEnaga_Winter_Frost_Pro.xlsm) | [`.xlsx`](templates_v2/excel_universal_offline/124_ShimaEnaga_Winter_Frost.xlsx) | [Desktop](templates_v2/google_sheets_edition/124_ShimaEnaga_Winter_Frost.xlsx) | [Mobile](templates_v2/mobile_portrait_sheets/124_ShimaEnaga_Winter_Frost_Mobile.xlsx) |
+| **125** | **Bé Kỳ Nhông Axolotl — Hoa Anh Đào** *(Axolotl)* | Hồng phấn sữa &amp; lilac | [`_Pro.xlsm`](templates_v2/pro_macro/125_Axolotl_Sakura_Mist_Pro.xlsm) | [`.xlsx`](templates_v2/excel_universal_offline/125_Axolotl_Sakura_Mist.xlsx) | [Desktop](templates_v2/google_sheets_edition/125_Axolotl_Sakura_Mist.xlsx) | [Mobile](templates_v2/mobile_portrait_sheets/125_Axolotl_Sakura_Mist_Mobile.xlsx) |
+| **126** | **Bé Cún Shiba — Phòng Trà Matcha** *(Shiba Inu)* | Xanh trà sữa dịu | [`_Pro.xlsm`](templates_v2/pro_macro/126_ShibaInu_Matcha_Studio_Pro.xlsm) | [`.xlsx`](templates_v2/excel_universal_offline/126_ShibaInu_Matcha_Studio.xlsx) | [Desktop](templates_v2/google_sheets_edition/126_ShibaInu_Matcha_Studio.xlsx) | [Mobile](templates_v2/mobile_portrait_sheets/126_ShibaInu_Matcha_Studio_Mobile.xlsx) |
+| **127** | **Bé Cáo Fennec — Đêm Sao Tím** *(Fennec Fox)* | Tím oải hương sáng dịu | [`_Pro.xlsm`](templates_v2/pro_macro/127_FennecFox_Starry_Indigo_Pro.xlsm) | [`.xlsx`](templates_v2/excel_universal_offline/127_FennecFox_Starry_Indigo.xlsx) | [Desktop](templates_v2/google_sheets_edition/127_FennecFox_Starry_Indigo.xlsx) | [Mobile](templates_v2/mobile_portrait_sheets/127_FennecFox_Starry_Indigo_Mobile.xlsx) |
+| **128** | **Bé Hải Cẩu Bông — Băng Bạc Hà** *(Harp Seal)* | Xanh bạc hà mát lành | [`_Pro.xlsm`](templates_v2/pro_macro/128_HarpSeal_Glacial_Mint_Pro.xlsm) | [`.xlsx`](templates_v2/excel_universal_offline/128_HarpSeal_Glacial_Mint.xlsx) | [Desktop](templates_v2/google_sheets_edition/128_HarpSeal_Glacial_Mint.xlsx) | [Mobile](templates_v2/mobile_portrait_sheets/128_HarpSeal_Glacial_Mint_Mobile.xlsx) |
+| **129** | **Bé Thỏ Tai Cụp — Kem Dâu** *(Lop Bunny)* | Hồng dâu &amp; xanh lá dịu | [`_Pro.xlsm`](templates_v2/pro_macro/129_LopBunny_Berry_Cream_Pro.xlsm) | [`.xlsx`](templates_v2/excel_universal_offline/129_LopBunny_Berry_Cream.xlsx) | [Desktop](templates_v2/google_sheets_edition/129_LopBunny_Berry_Cream.xlsx) | [Mobile](templates_v2/mobile_portrait_sheets/129_LopBunny_Berry_Cream_Mobile.xlsx) |
+| **130** | **Bé Gấu Koala — Mây Bạch Đàn** *(Koala)* | Xanh xám bạch đàn | [`_Pro.xlsm`](templates_v2/pro_macro/130_Koala_Eucalyptus_Cloud_Pro.xlsm) | [`.xlsx`](templates_v2/excel_universal_offline/130_Koala_Eucalyptus_Cloud.xlsx) | [Desktop](templates_v2/google_sheets_edition/130_Koala_Eucalyptus_Cloud.xlsx) | [Mobile](templates_v2/mobile_portrait_sheets/130_Koala_Eucalyptus_Cloud_Mobile.xlsx) |
 
-> **Lưu ý nhanh cho bản Excel Có Đồng Hồ (`.xlsm`):** Khi tải thủ công trên web, nhớ tải thêm 2 tệp âm thanh [`cozy_focus_loop.wav`](templates_v2/audio/cozy_focus_loop.wav) và [`soft_chime.wav`](templates_v2/audio/soft_chime.wav) đặt chung thư mục với file Excel (hoặc dùng **Cách 2 bên dưới**, trình tải sẽ tự lo hết giúp bạn!). Dùng trên Google Sheets có thể dán thêm [`scripts/gs_v2_pomodoro_sidebar.gs`](scripts/gs_v2_pomodoro_sidebar.gs) vào Apps Script để mở Đồng hồ Pomodoro.
-
----
-
-## Cách Tải Siêu Dễ Trong 10 Giây (Không Cần Rành IT)
-
-> Bạn **KHÔNG cần cài phần mềm lập trình**, **KHÔNG cần đăng nhập GitHub**. Chọn 1 trong 2 cách dưới đây:
-
-### Cách 1 — Tải trực tiếp trên trình duyệt hoặc dùng Google Drive (Không gõ lệnh)
-1. Bấm vào tên phiên bản bạn muốn trong bảng **Version 2 (`#121`–`#130`)** ở trên hoặc bảng **Version 1 (`#01`–`#120`)** bên dưới.
-2. Ở trang tệp vừa mở ra, bấm nút **Download raw file** *(biểu tượng mũi tên tải xuống ở góc trên bên phải)*.
-3. **Dùng Excel:** Mở file vừa tải (nếu Excel hiện thanh vàng thì bấm **Enable Content** 1 lần là xong).
-   **Dùng Google Sheets:** Kéo thả file `.xlsx` lên **Google Drive** → mở bằng **Google Trang tính** → chọn **Tệp → Lưu dưới dạng Google Trang tính**.
-
-### Cách 2 — Tải nhanh tự động về máy tính trong 3 bước (Khuyên dùng!)
-Trình tải thân thiện của Dyu sẽ hỏi bạn bằng tiếng Việt cực dễ hiểu (chọn bộ Version 2 hay Version 1 → chọn máy đang dùng → gõ số bé bạn thích), **tự động tải kèm 2 file nhạc chill**, **tự bỏ chặn bảo mật Windows** và **tự mở sẵn thư mục `Downloads\Habit-Tracker-Dyu\`** trên màn hình:
-
-- **Windows (3 bước):**
-  1. Bấm tổ hợp phím **`Win + X`** → chọn **Terminal** (hoặc **Windows PowerShell**).
-  2. Dán đúng 1 dòng lệnh dưới đây vào cửa sổ vừa mở:
-  ```powershell
-  irm https://raw.githubusercontent.com/Thitrongdan202/Habit-tracker-for-everyone-by-Dyu/version2/download.ps1 | iex
-  ```
-  3. Bấm phím **Enter** và gõ số chọn bé bạn thích!
-- **macOS / Linux:** Mở ứng dụng **Terminal** → dán dòng lệnh dưới → bấm **Enter**:
-  ```bash
-  curl -fsSL https://raw.githubusercontent.com/Thitrongdan202/Habit-tracker-for-everyone-by-Dyu/version2/download.sh | bash
-  ```
+> **Lưu ý nhanh cho bản Excel Pro (`.xlsm`):** Khi tải thủ công từng tệp trên web, nhớ tải thêm 2 tệp âm thanh [`cozy_focus_loop.wav`](templates_v2/audio/cozy_focus_loop.wav) và [`soft_chime.wav`](templates_v2/audio/soft_chime.wav) đặt chung thư mục với file Excel (hoặc dùng **lệnh tải tự động 1 dòng ở trên**, trình tải sẽ tự lo hết). Trên Google Sheets có thể dán thêm [`scripts/gs_v2_pomodoro_sidebar.gs`](scripts/gs_v2_pomodoro_sidebar.gs) vào Apps Script để mở Đồng hồ Pomodoro.
 
 ---
 
