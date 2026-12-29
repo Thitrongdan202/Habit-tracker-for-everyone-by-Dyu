@@ -286,10 +286,11 @@ function htSetupV2Desktop_(ss) {
 
   htInitV2DesktopSnapshot_(ss, wsSt, wsTk, wsGl, false);
   var baked = htBakeAssetsAsCellImages_(ss);
+  var decorBaked = htBakeV2DecorImages_(ss);
   htCleanDuplicateOnEditTriggers_();
   SpreadsheetApp.flush();
   ss.toast(
-    "Đã bật Checkbox pastel (" + converted + " bảng), nướng " + baked + " ảnh CellImage & bật lưu tự động cho Version 2!",
+    "Đã bật Checkbox pastel (" + converted + " bảng), nướng " + (baked + decorBaked) + " ảnh CellImage (gồm Góc Cảm Hứng) & bật lưu tự động!",
     "Habit Studio V2 — Sẵn sàng",
     6
   );
@@ -1490,4 +1491,124 @@ function htBakeAssetsAsCellImages_(ss) {
     }
   }
   return baked;
+}
+
+/**
+ * Nướng ảnh trang trí `CellImage` cho Version 2 Desktop (`Góc Cảm Hứng` AB4:AJ10, `Ghi chú` AB37:AJ40,
+ * `Focus & Tasks` H13:H18, `Yearly Goals` H12:H17, ô bìa B3:B7 bản cũ và Banner `Hướng Dẫn` B6:G6).
+ * CHỈ được gọi từ hàm chạy tay `setupHabitTracker()`, TUYỆT ĐỐI KHÔNG gọi trong `onEdit(e)`!
+ */
+function htBakeV2DecorImages_(ss) {
+  var slug = htDetectV2Slug_(ss);
+  if (!slug) return 0;
+
+  var base = "https://raw.githubusercontent.com/Thitrongdan202/Habit-tracker-for-everyone-by-Dyu/" +
+             HT_GITHUB_BRANCH + "/assets/editorial_animals_121_130/" + slug + "/";
+  var urlVig1 = base + "mood_vignette_1.png";
+  var urlVig2 = base + "mood_vignette_2.png";
+  var urlBanner = base + "hero_card_banner.png";
+  var cache = {};
+  var count = 0;
+
+  function fetchCellImg_(url, title) {
+    if (cache[url] !== undefined) return cache[url];
+    var built = null;
+    for (var attempt = 0; attempt < 3; attempt++) {
+      try {
+        var resp = UrlFetchApp.fetch(url, { muteHttpExceptions: true, followRedirects: true });
+        if (resp.getResponseCode() === 200) {
+          var blob = resp.getBlob();
+          var bytes = blob.getBytes();
+          if (bytes && bytes.length > 100) {
+            var src = (bytes.length <= 1500000)
+              ? ("data:" + (blob.getContentType() || "image/png") + ";base64," + Utilities.base64Encode(bytes))
+              : url;
+            try {
+              built = SpreadsheetApp.newCellImage().setSourceUrl(src).setAltTextTitle(title).build();
+            } catch (eData) {
+              built = SpreadsheetApp.newCellImage().setSourceUrl(url).setAltTextTitle(title).build();
+            }
+            break;
+          }
+        }
+      } catch (eFetch) {}
+      if (attempt < 2) Utilities.sleep(350);
+    }
+    cache[url] = built;
+    return built;
+  }
+
+  function isCellImg_(v) {
+    return !!v && typeof v === "object" && !(v instanceof Date);
+  }
+
+  function needsCell_(rng) {
+    if (String(rng.getFormula() || "").trim()) return false;
+    var v = rng.getValue();
+    if (isCellImg_(v)) return false;
+    if (v === null || v === undefined || v === "") return true;
+    return typeof v === "string" && (v.trim() === "" || v.trim().charAt(0) === "#");
+  }
+
+  function putIfEmpty_(sh, a1, url, title) {
+    if (!sh) return;
+    var cell = sh.getRange(a1);
+    if (!needsCell_(cell)) return;
+    var img = fetchCellImg_(url, title);
+    if (!img) return;
+    cell.setValue(img).setHorizontalAlignment("center").setVerticalAlignment("middle");
+    count++;
+  }
+
+  var wsSt = ss.getSheetByName("Monthly Studio");
+  if (wsSt) {
+    putIfEmpty_(wsSt, "AB4", urlVig2, "Góc Cảm Hứng");
+    putIfEmpty_(wsSt, "AB37", urlVig1, "Ghi Chú & Suy Ngẫm");
+    var b3 = wsSt.getRange("B3");
+    if (needsCell_(b3)) {
+      var mrs = b3.getMergedRanges();
+      for (var mi = 0; mi < mrs.length; mi++) {
+        if (mrs[mi].getColumn() === 2 && mrs[mi].getLastColumn() === 2 && mrs[mi].getNumRows() >= 3) {
+          putIfEmpty_(wsSt, "B3", urlVig1, "Ảnh Bìa Nhạc Tập Trung");
+          break;
+        }
+      }
+    }
+  }
+  putIfEmpty_(ss.getSheetByName("Focus & Tasks"), "H13", urlVig2, "Minh Họa Focus & Tasks");
+  putIfEmpty_(ss.getSheetByName("Yearly Goals"), "H12", urlVig1, "Minh Họa Yearly Goals");
+
+  var wsGd = ss.getSheetByName("Hướng Dẫn");
+  if (wsGd) {
+    var b6 = wsGd.getRange("B6");
+    if (!isCellImg_(b6.getValue()) && needsCell_(b6)) {
+      putIfEmpty_(wsGd, "B6", urlBanner, "Banner Hướng Dẫn");
+    }
+  }
+  return count;
+}
+
+function htDetectV2Slug_(ss) {
+  var slugs = {
+    "121": "121_red_panda",
+    "122": "122_sea_otter",
+    "123": "123_quokka",
+    "124": "124_shima_enaga",
+    "125": "125_axolotl",
+    "126": "126_shiba_inu",
+    "127": "127_fennec_fox",
+    "128": "128_harp_seal",
+    "129": "129_lop_bunny",
+    "130": "130_koala"
+  };
+  var m = String(ss.getName() || "").match(/^(12[1-9]|130)_/);
+  if (m && slugs[m[1]]) return slugs[m[1]];
+
+  var wsAssets = ss.getSheetByName(HT_ASSETS_SHEET);
+  if (wsAssets) {
+    var src = String(wsAssets.getRange("C2").getValue() || "") + " " + String(wsAssets.getRange("B2").getFormula() || "");
+    var sm = src.match(/editorial_animals_121_130\/(12[1-9]_[a-z_]+|130_[a-z_]+)\//i);
+    if (sm) return sm[1].toLowerCase();
+  }
+  return "";
 }

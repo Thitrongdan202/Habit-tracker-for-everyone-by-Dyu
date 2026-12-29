@@ -10,7 +10,8 @@ var RATE_SLEEP_MS    = 300;                                    // Giãn nhịp 3
 //  HƯỚNG DẪN CHẠY (https://script.google.com — Dự án độc lập):
 //    1. Dán file này vào script.google.com -> bấm '+' cạnh Dịch vụ (Services) -> thêm 'Drive API' (v3 hoặc v2 đều tự nhận diện!).
 //    2. Điền TARGET_FOLDER_ID ở dòng 2 -> Lưu (Ctrl+S).
-//    3. Chọn hàm `batchConvertToCopyLinks` (convert mới) hoặc `upgradeExistingSheetsToCellImages` (nướng ảnh tại chỗ) -> bấm Run.
+//    3. Chọn hàm `batchConvertToCopyLinks` (convert mới), `patchV2DecorImagesInFolder` (điền bù ảnh Góc Cảm Hứng & trang trí V2)
+//       hoặc `upgradeExistingSheetsToCellImages` (nướng ảnh _Assets tại chỗ) -> bấm Run.
 // ==========================================================================
 
 var DRV_OUTPUT_SUBFOLDER = "Habit_Tracker_Native_Google_Sheets";
@@ -175,7 +176,133 @@ function upgradeExistingSheetsToCellImages() {
 }
 
 /**
- * Hàm phụ 3: Xuất lại bảng `COPY_LINKS_TABLE.md` từ các Google Sheets đã có sẵn trên Drive.
+ * Hàm phụ 3: Điền bù nhanh ảnh trang trí `CellImage` cho các file Google Sheets Native V2 (`#121-#130`)
+ * đã có sẵn trong `TARGET_FOLDER_ID` (tự nhận diện cả Desktop lẫn Mobile).
+ * - CHỈ điền bù các ô trang trí đang trống: `Monthly Studio!AB4:AJ10` (Góc Cảm Hứng),
+ *   `Monthly Studio!AB37:AJ40` (Ghi chú tháng), `Monthly Studio!B3:B7` (nếu là bản cũ có ô bìa trống),
+ *   `Focus & Tasks!H13:H18`, `Yearly Goals!H12:H17`, và Banner `Hướng Dẫn!B6:G6` (nếu trống/lỗi).
+ * - TUYỆT ĐỐI KHÔNG xóa file, KHÔNG tạo file trùng, KHÔNG đụng tới Checkbox hay `_Assets!B2:B7` đã chạy xong.
+ */
+function patchV2DecorImagesInFolder() {
+  if (!OUTPUT_FOLDER_ID) {
+    drvAssertConfig_();
+  }
+  var tStart = Date.now();
+  var foldersToScan = [];
+  var seenFolderIds = {};
+
+  function addFolderUnique_(fld) {
+    if (!fld) return;
+    var fid = fld.getId();
+    if (!seenFolderIds[fid]) {
+      seenFolderIds[fid] = true;
+      foldersToScan.push(fld);
+    }
+  }
+
+  if (TARGET_FOLDER_ID && TARGET_FOLDER_ID !== "PASTE_YOUR_XLSX_DRIVE_FOLDER_ID_HERE") {
+    var rootFld = DriveApp.getFolderById(TARGET_FOLDER_ID);
+    addFolderUnique_(rootFld);
+    var subIt = rootFld.getFoldersByName(DRV_OUTPUT_SUBFOLDER);
+    if (subIt.hasNext()) addFolderUnique_(subIt.next());
+  }
+  if (OUTPUT_FOLDER_ID) {
+    addFolderUnique_(DriveApp.getFolderById(OUTPUT_FOLDER_ID));
+  }
+
+  var sheetFiles = [];
+  var seenFileIds = {};
+  for (var fi = 0; fi < foldersToScan.length; fi++) {
+    var iter = foldersToScan[fi].getFilesByType(MimeType.GOOGLE_SHEETS);
+    while (iter.hasNext()) {
+      var f = iter.next();
+      var id = f.getId();
+      if (!seenFileIds[id]) {
+        seenFileIds[id] = true;
+        sheetFiles.push(f);
+      }
+    }
+  }
+  sheetFiles.sort(function (a, b) {
+    return a.getName().localeCompare(b.getName(), "en", { numeric: true });
+  });
+
+  Logger.log("Đang quét " + sheetFiles.length + " Google Sheets Native để điền bù ảnh trang trí V2 (#121-#130, branch=" + GITHUB_BRANCH + ")...");
+  var imageCache = {};
+  var patchedFiles = 0;
+  var totalCellsPatched = 0;
+  var skippedV2 = 0;
+  var skippedNonV2 = 0;
+  var pausedForTime = false;
+
+  for (var i = 0; i < sheetFiles.length; i++) {
+    if (Date.now() - tStart > SOFT_LIMIT_MS) {
+      pausedForTime = true;
+      Logger.log("Đã chạm mốc an toàn 4.5 phút (" + i + "/" + sheetFiles.length + "). Bấm Run `patchV2DecorImagesInFolder` lại để chạy nốt!");
+      break;
+    }
+
+    var file = sheetFiles[i];
+    var name = file.getName();
+    var slug = drvResolveV2Slug_(null, name);
+    var isNameV2 = !!slug;
+
+    try {
+      // Bỏ qua nhanh file V1 (#01-#120) rõ tên để không lãng phí quota mở Spreadsheet
+      if (!isNameV2 && /^(?:0?\d{1,2}|1[01]\d|120)_/.test(name)) {
+        skippedNonV2++;
+        continue;
+      }
+
+      var ss = SpreadsheetApp.openById(file.getId());
+      if (!slug) slug = drvResolveV2Slug_(ss, name);
+      if (!slug) {
+        skippedNonV2++;
+        continue;
+      }
+
+      var isDeskV2 = !!ss.getSheetByName("Monthly Studio");
+      var isMobV2 = !isDeskV2 && drvHasSheetContaining_(ss, "Tuần Này");
+
+      if (isMobV2) {
+        skippedV2++;
+        Logger.log("[" + (i + 1) + "/" + sheetFiles.length + "] Mobile V2 (không có khung trang trí trống, giữ nguyên Checkbox & _Assets): " + name);
+        continue;
+      }
+      if (!isDeskV2) {
+        skippedNonV2++;
+        continue;
+      }
+
+      var res = drvBakeV2DecorImages_(ss, slug, imageCache, true);
+      if (res.baked > 0) {
+        SpreadsheetApp.flush();
+        patchedFiles++;
+        totalCellsPatched += res.baked;
+        Logger.log("[" + (i + 1) + "/" + sheetFiles.length + "] ĐÃ ĐIỀN BÙ " + res.baked + " ảnh (" + res.slots.join(", ") + "): " + name);
+      } else {
+        skippedV2++;
+        Logger.log("[" + (i + 1) + "/" + sheetFiles.length + "] BỎ QUA (đã đủ ảnh trang trí): " + name);
+      }
+    } catch (err) {
+      Logger.log("[" + (i + 1) + "/" + sheetFiles.length + "] LỖI trên " + name + ": " + err);
+    }
+
+    Utilities.sleep(RATE_SLEEP_MS);
+  }
+
+  Logger.log("============================================================");
+  Logger.log("Hoàn tất patchV2DecorImagesInFolder: patchedFiles=" + patchedFiles +
+             ", totalCellsPatched=" + totalCellsPatched +
+             ", alreadyOkOrMobile=" + skippedV2 +
+             ", nonV2Skipped=" + skippedNonV2);
+  if (pausedForTime) {
+    Logger.log("LƯU Ý: Hãy bấm Run `patchV2DecorImagesInFolder` thêm 1 lần nữa để hoàn tất các tệp còn lại.");
+  }
+}
+
+/**
+ * Hàm phụ 4: Xuất lại bảng `COPY_LINKS_TABLE.md` từ các Google Sheets đã có sẵn trên Drive.
  */
 function exportCopyLinksMarkdown() {
   if (!OUTPUT_FOLDER_ID) {
@@ -287,6 +414,147 @@ function drvNormalizeGithubUrl_(url) {
     }
   }
   return url;
+}
+
+function drvResolveV2Slug_(ss, fileName) {
+  var m = String(fileName || "").match(/^(12[1-9]|130)_/);
+  if (m && DRV_V2_SLUGS[m[1]]) return DRV_V2_SLUGS[m[1]];
+
+  if (ss) {
+    var wsAssets = ss.getSheetByName("_Assets");
+    if (wsAssets) {
+      var c2 = String(wsAssets.getRange("C2").getValue() || "");
+      var f2 = String(wsAssets.getRange("B2").getFormula() || "");
+      var src = c2 + " " + f2;
+      var sm = src.match(/editorial_animals_121_130\/(12[1-9]_[a-z_]+|130_[a-z_]+)\//i);
+      if (sm) return sm[1].toLowerCase();
+    }
+  }
+  return "";
+}
+
+function drvHasSheetContaining_(ss, substr) {
+  var sheets = ss.getSheets();
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].getName().indexOf(substr) !== -1) return true;
+  }
+  return false;
+}
+
+function drvIsCellImageValue_(val) {
+  return !!val && typeof val === "object" && !(val instanceof Date);
+}
+
+function drvNeedsDecorCell_(rng) {
+  var f = String(rng.getFormula() || "").trim();
+  if (f) return false;
+  var v = rng.getValue();
+  if (drvIsCellImageValue_(v)) return false;
+  if (v === null || v === undefined || v === "") return true;
+  if (typeof v === "string") {
+    var t = v.trim();
+    return t === "" || t.charAt(0) === "#";
+  }
+  return false;
+}
+
+/**
+ * Nướng ảnh trang trí `CellImage` cho các khung minh họa Version 2 Desktop (`#121-#130`):
+ *   - `Monthly Studio!AB4:AJ10`  (Góc Cảm Hứng)            -> `mood_vignette_2.png`
+ *   - `Monthly Studio!AB37:AJ40` (Ghi chú & Suy ngẫm)      -> `mood_vignette_1.png`
+ *   - `Monthly Studio!B3:B7`     (chỉ nếu là bản cũ có khung bìa trống dừng ở cột B) -> `mood_vignette_1.png`
+ *   - `Focus & Tasks!H13:H18`    (minh họa sidebar phải)   -> `mood_vignette_2.png`
+ *   - `Yearly Goals!H12:H17`     (minh họa sidebar phải)   -> `mood_vignette_1.png`
+ *   - `Hướng Dẫn!B6:G6`          (Banner đầu trang, bảo toàn công thức `_Assets!$B$9` nếu có) -> `hero_card_banner.png`
+ */
+function drvBakeV2DecorImages_(ss, slug, imageCache, onlyEmpty) {
+  var result = { baked: 0, slots: [] };
+  if (!slug) return result;
+  imageCache = imageCache || {};
+
+  var base = "https://raw.githubusercontent.com/" + DRV_REPO_SLUG + "/" + GITHUB_BRANCH +
+             "/assets/editorial_animals_121_130/" + slug + "/";
+  var urlVig1 = base + "mood_vignette_1.png";
+  var urlVig2 = base + "mood_vignette_2.png";
+  var urlBanner = base + "hero_card_banner.png";
+
+  function applySlot_(sheet, a1, url, title, tag) {
+    if (!sheet) return;
+    var cell = sheet.getRange(a1);
+    if (onlyEmpty && !drvNeedsDecorCell_(cell)) return;
+    var img = drvBuildSafeCellImage_(url, title, imageCache);
+    if (!img) return;
+    cell.setValue(img)
+      .setHorizontalAlignment("center")
+      .setVerticalAlignment("middle");
+    result.baked++;
+    result.slots.push(tag);
+  }
+
+  // 1) `Monthly Studio`: Góc Cảm Hứng (AB4:AJ10), Ghi chú tháng (AB37:AJ40), và ô bìa cũ (B3:B7 nếu trống & dừng ở cột B)
+  var wsStudio = ss.getSheetByName("Monthly Studio");
+  if (wsStudio) {
+    applySlot_(wsStudio, "AB4", urlVig2, "Góc Cảm Hứng", "Studio!AB4");
+    applySlot_(wsStudio, "AB37", urlVig1, "Ghi Chú & Suy Ngẫm", "Studio!AB37");
+
+    // Kiểm tra an toàn ô B3: chỉ điền khi B3 trống VÀ chỉ gộp trong cột B (`B3:B7`), tuyệt đối không đè chữ `AMBIENT FOCUS AUDIO` (`B3:L3`)
+    var b3 = wsStudio.getRange("B3");
+    if (drvNeedsDecorCell_(b3)) {
+      var mergedB3 = b3.getMergedRanges();
+      var isLeftCoverBox = false;
+      for (var mi = 0; mi < mergedB3.length; mi++) {
+        if (mergedB3[mi].getColumn() === 2 && mergedB3[mi].getLastColumn() === 2 && mergedB3[mi].getNumRows() >= 3) {
+          isLeftCoverBox = true;
+          break;
+        }
+      }
+      if (isLeftCoverBox) {
+        applySlot_(wsStudio, "B3", urlVig1, "Ảnh Bìa Nhạc Tập Trung", "Studio!B3");
+      }
+    }
+  }
+
+  // 2) `Focus & Tasks`: khung ảnh minh họa bên phải (`H13:H18`)
+  var wsTasks = ss.getSheetByName("Focus & Tasks");
+  if (wsTasks) {
+    applySlot_(wsTasks, "H13", urlVig2, "Minh Họa Focus & Tasks", "Tasks!H13");
+  }
+
+  // 3) `Yearly Goals`: khung ảnh minh họa bên phải (`H12:H17`)
+  var wsGoals = ss.getSheetByName("Yearly Goals");
+  if (wsGoals) {
+    applySlot_(wsGoals, "H12", urlVig1, "Minh Họa Yearly Goals", "Goals!H12");
+  }
+
+  // 4) `Hướng Dẫn`: kiểm tra Banner đầu trang (`B6:G6`) — không đụng `_Assets!B2:B7`!
+  var wsGuide = ss.getSheetByName("Hướng Dẫn");
+  if (wsGuide) {
+    var b6 = wsGuide.getRange("B6");
+    var b6Form = String(b6.getFormula() || "");
+    var b6Val = b6.getValue();
+    var b6HasImg = drvIsCellImageValue_(b6Val);
+
+    if (!b6HasImg) {
+      if (b6Form && b6Form.indexOf("_Assets") !== -1 && b6Form.indexOf("$B$9") !== -1) {
+        var wsAssets = ss.getSheetByName("_Assets");
+        if (wsAssets) {
+          var aB9 = wsAssets.getRange("B9");
+          if (!drvIsCellImageValue_(aB9.getValue())) {
+            var banImg = drvBuildSafeCellImage_(urlBanner, "Banner Hướng Dẫn", imageCache);
+            if (banImg) {
+              aB9.setValue(banImg);
+              result.baked++;
+              result.slots.push("_Assets!B9(Banner)");
+            }
+          }
+        }
+      } else if (drvNeedsDecorCell_(b6)) {
+        applySlot_(wsGuide, "B6", urlBanner, "Banner Hướng Dẫn", "Guide!B6");
+      }
+    }
+  }
+
+  return result;
 }
 
 function drvResolveV2FallbackUrl_(fileName, rowNum) {
@@ -541,6 +809,10 @@ function drvPolishConvertedSheet_(spreadsheetId, fileName, imageCache) {
       drvApplyCheckboxes_(wsV2Goals.getRange("B7:B21"), wsV2Goals.getRange("B7").getFontColor() || "#5B7B94", 11);
     }
     drvBakeAssetsAsCellImages_(ss, fileName, imageCache);
+    var v2Slug = drvResolveV2Slug_(ss, fileName);
+    if (v2Slug) {
+      drvBakeV2DecorImages_(ss, v2Slug, imageCache, true);
+    }
     SpreadsheetApp.flush();
     return;
   }
