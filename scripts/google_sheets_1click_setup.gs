@@ -1,545 +1,533 @@
-/**
- * ============================================================================
- *  HABIT & VOCABULARY TRACKER v4.3 TURBO — 1-CLICK GOOGLE SHEETS SETUP & STORAGE
- *  AUTO-DETECTS ALL 100 TEMPLATES ACROSS 4 CLOUD LAYOUTS:
- *    - Desktop 5-Tab Habit Tracker (`#01`–`#95`, `templates/google_sheets_edition/`)
- *    - Mobile Portrait Habit Tracker (`#01`–`#95`, `templates/mobile_portrait_sheets/`)
- *    - Desktop 4-Tab Chiikawa Vocabulary Tracker (`#96`–`#100`)
- *    - Mobile Portrait Chiikawa Vocabulary Tracker (`#96`–`#100`, strictly <= Col G)
- *  Repo: https://github.com/Thitrongdan202/Habit-tracker-for-everyone-by-Dyu
- * ============================================================================
- *
- *  KEY PERFORMANCE & UX UPGRADES:
- *    1. 0ms Fast-Exit `onEdit(e)`: normal checkbox ticks exit IMMEDIATELY with
- *       ZERO Spreadsheet API calls and ZERO `_Database` writes (Google Sheets
- *       already auto-saves the active sheet to the cloud).
- *    2. Document-Locked Bulk Sync (`LockService.getDocumentLock()`): ONLY runs
- *       when switching Month / Year / Date dropdowns — flushes & loads in ONE
- *       bulk `getValues()` / `setValues()` call and displays an instant toast.
- *    3. 1-Click `setupHabitTracker()`: inserts themed pastel native Checkboxes
- *       on ALL 3 interactive tabs, enforces crisp `Be Vietnam Pro` Vietnamese
- *       typography, hides default gridlines on all 5 visible tabs, hides
- *       `_Calc` / `_Database` / `_Assets`, and initializes `_Database`.
- *
- *  HƯỚNG DẪN CÀI ĐẶT 1 LẦN (10 GIÂY):
- *    1. Tải file `.xlsx` lên Google Drive -> Mở bằng Google Trang tính
- *       -> Tệp (File) -> Lưu dưới dạng Google Trang tính (Save as Google Sheets).
- *    2. Mở menu: Tiện ích mở rộng (Extensions) -> Apps Script.
- *    3. Xóa mã mặc định, dán toàn bộ đoạn code này vào và nhấn Lưu (Ctrl+S).
- *    4. Chọn hàm `setupHabitTracker` trên thanh công cụ -> nhấn Run (Chạy) -> cấp quyền 1 lần.
- */
+// ===================== CẤU HÌNH NHANH (CHỈ SỬA Ở ĐÂY) =====================
+var HT_GITHUB_BRANCH = "version2";       // Nhánh GitHub nguồn ảnh (đổi thành "main" sau khi merge)
+var HT_LOCK_WAIT_MS  = 3000;             // Chờ khóa tài liệu tối đa 3000ms khi tick nhiều ô liên tiếp
+var HT_FONT_FAMILY   = "Be Vietnam Pro"; // Font tiếng Việt cho các mẫu Version 1
+// ==========================================================================
+//  HABIT & FOCUS TRACKER — 1-CLICK SETUP & SAFE MULTI-PERIOD AUTO-SAVE (V1 & V2)
+//  Tự động nhận diện 100% cả 5 bố cục Google Sheets (130 templates):
+//    - Version 2 Desktop (`Monthly Studio`, `Focus & Tasks`, `Yearly Goals`, `Yearly Heatmap`, #121-#130)
+//    - Version 2 & 1 Mobile (`📱 Tuần Này`, `📝 Việc Hôm Nay`, `🎯 Mục Tiêu & Thành Tựu`, #01-#130)
+//    - Version 1 Desktop Habit Tracker (`#01-#120`) & Chiikawa Vocabulary (`#96-#100`)
+//  HƯỚNG DẪN CÀI ĐẶT:
+//    1. Mở Google Sheets -> Tiện ích mở rộng (Extensions) -> Apps Script.
+//    2. Dán toàn bộ code này -> Lưu (Ctrl+S) -> chọn hàm `setupHabitTracker` -> bấm Run (Chạy).
+//    3. (Tùy chọn cho V2) Thêm tệp `gs_v2_pomodoro_sidebar.gs` vào cùng dự án để có menu `Habit Studio` & Đồng hồ Focus.
+// ==========================================================================
 
-var HT_CALC_SHEET = "_Calc";
-var HT_DB_SHEET = "_Database";
+var HT_CALC_SHEET   = "_Calc";
+var HT_DB_SHEET     = "_Database";
 var HT_ASSETS_SHEET = "_Assets";
-var HT_FONT_FAMILY = "Be Vietnam Pro";
 
-// Hidden `_Calc` cells storing currently loaded keys (Desktop 5-tab edition)
-var HT_KEY_MONTH_CELL = "AN2";   // LAST_MONTH_KEY ("YYYY-MM")
-var HT_KEY_YEAR_CELL = "AN3";    // LAST_YEAR_KEY  (YYYY)
-var HT_KEY_DAILY_CELL = "AN12";  // LAST_DAILY_KEY ("YYYY-MM-DD")
+// Tọa độ khóa lưu trạng thái trong `_Calc`
+var HT_V1_KEY_MONTH_CELL = "AN2";  // V1 Desktop: YYYY-MM
+var HT_V1_KEY_YEAR_CELL  = "AN3";  // V1 Desktop: YYYY
+var HT_V1_KEY_DAILY_CELL = "AN12"; // V1 Desktop: YYYY-MM-DD
 
-var HT_N_HABITS_DESK = 20;
-var HT_N_GOALS_DESK = 20;
-var HT_N_TASKS_DESK = 20;
+var HT_V2_KEY_MONTH_CELL = "C16";  // V2 Desktop: YYYY-MM (ô giá trị sạch, không đụng công thức C15)
+var HT_V2_KEY_DAILY_CELL = "BA17"; // V2 Desktop: YYYY-MM-DD (ô trống an toàn ngoài vùng công thức B18:AF33)
+var HT_V2_KEY_YEAR_CELL  = "BA18"; // V2 Desktop: YYYY (ô trống an toàn)
+
+var HT_N_HABITS_V2_DESK = 16;
+var HT_N_TASKS_V2_DESK  = 16;
+var HT_N_GOALS_V2_DESK  = 15;
+
+var HT_N_HABITS_V1_DESK = 20;
+var HT_N_GOALS_V1_DESK  = 20;
+var HT_N_TASKS_V1_DESK  = 20;
+
 var HT_N_HABITS_MOB = 15;
-var HT_N_GOALS_MOB = 12;
-var HT_N_TASKS_MOB = 15;
+var HT_N_GOALS_MOB  = 12;
+var HT_N_TASKS_MOB  = 15;
 
 var HT_MONTHS = {
   january: 1, february: 2, march: 3, april: 4, may: 5, june: 6,
   july: 7, august: 8, september: 9, october: 10, november: 11, december: 12
 };
 
-// Week column spans on Monthly Tracker (C..AG = Days 1..31)
-var HT_WEEK_RANGES = ["C17:I36", "J17:P36", "Q17:W36", "X17:AD36", "AE17:AG36"];
-var HT_WEEK_SAMPLE_CELLS = ["C17", "J17", "Q17", "X17", "AE17"];
+var HT_V1_WEEK_RANGES  = ["C17:I36", "J17:P36", "Q17:W36", "X17:AD36", "AE17:AG36"];
+var HT_V1_WEEK_SAMPLES = ["C17", "J17", "Q17", "X17", "AE17"];
+var HT_V2_WEEK_RANGES  = ["C18:I33", "J18:P33", "Q18:W33", "X18:AD33", "AE18:AG33"];
+var HT_V2_WEEK_SAMPLES = ["C18", "J18", "Q18", "X18", "AE18"];
 
-function isMobilePortraitWorkbook_(ss) {
-  var sheets = ss.getSheets();
-  for (var i = 0; i < sheets.length; i++) {
-    if (sheets[i].getName().indexOf("Tuần Này") !== -1) return true;
-  }
-  return false;
+function htIsV2DesktopWorkbook_(ss) {
+  return !!ss.getSheetByName("Monthly Studio");
 }
 
-function isVocabDesktopWorkbook_(ss) {
-  var sheets = ss.getSheets();
-  for (var i = 0; i < sheets.length; i++) {
-    if (sheets[i].getName().indexOf("Kho Từ Vựng") !== -1) return true;
-  }
-  return false;
+function htIsMobilePortraitWorkbook_(ss) {
+  return !!htFindSheetContaining_(ss, "Tuần Này");
 }
 
-function isVocabMobileWorkbook_(ss) {
-  var sheets = ss.getSheets();
-  for (var i = 0; i < sheets.length; i++) {
-    if (sheets[i].getName().indexOf("Học Từ Hôm Nay") !== -1) return true;
-  }
-  return false;
+function htIsVocabDesktopWorkbook_(ss) {
+  return !!htFindSheetContaining_(ss, "Kho Từ Vựng");
+}
+
+function htIsVocabMobileWorkbook_(ss) {
+  return !!htFindSheetContaining_(ss, "Học Từ Hôm Nay");
 }
 
 /**
- * 1-Click Master Setup (v4.3 — supports ALL 100 templates: Habit #01-#95 & Chiikawa Vocab #96-#100):
- *  - Enforces `Be Vietnam Pro` font & hides default gridlines on all visible tabs
- *  - Inserts native themed pastel Checkboxes on ONLY verified boolean ranges
- *  - Hides `_Calc`, `_Database`, `_Assets`
- *  - Initializes `_Database` snapshot for Habit Tracker workbooks (#01-#95)
- *  - Cleans any duplicate installable `onEdit` triggers (simple trigger handles everything!)
+ * Hàm chính 1-Click Setup (tự nhận diện V2 Desktop, V2/V1 Mobile, V1 Desktop, Vocab).
  */
 function setupHabitTracker() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  if (isVocabMobileWorkbook_(ss)) {
-    setupVocabMobile_(ss);
-  } else if (isVocabDesktopWorkbook_(ss)) {
-    setupVocabDesktop_(ss);
-  } else if (isMobilePortraitWorkbook_(ss)) {
-    setupMobilePortrait_(ss);
-  } else {
-    setupDesktopEdition_(ss);
+  if (!ss) return;
+
+  htWithDocLock_(function () {
+    if (htIsV2DesktopWorkbook_(ss)) {
+      htSetupV2Desktop_(ss);
+    } else if (htIsVocabMobileWorkbook_(ss)) {
+      htSetupVocabMobile_(ss);
+    } else if (htIsVocabDesktopWorkbook_(ss)) {
+      htSetupVocabDesktop_(ss);
+    } else if (htIsMobilePortraitWorkbook_(ss)) {
+      htSetupMobilePortrait_(ss);
+    } else {
+      htSetupV1Desktop_(ss);
+    }
+  });
+}
+
+/**
+ * Lưu thủ công toàn bộ dữ liệu Tháng / Tuần / Ngày / Năm hiện đang mở vào `_Database`
+ * (có thể gọi trực tiếp hoặc từ menu `Habit Studio` trong `gs_v2_pomodoro_sidebar.gs`).
+ */
+function saveHabitSnapshotNow() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (!ss) return false;
+
+  var savedLabel = "";
+  htWithDocLock_(function () {
+    var wsCalc = ss.getSheetByName(HT_CALC_SHEET);
+    var wsDb = ss.getSheetByName(HT_DB_SHEET);
+    if (!wsCalc || !wsDb) return;
+
+    if (htIsV2DesktopWorkbook_(ss)) {
+      var wsSt = ss.getSheetByName("Monthly Studio");
+      var wsTk = ss.getSheetByName("Focus & Tasks");
+      var wsGl = ss.getSheetByName("Yearly Goals");
+      htInitV2DesktopSnapshot_(ss, wsSt, wsTk, wsGl, true);
+      savedLabel = "Version 2 Studio (Tháng, Ngày & Năm)";
+    } else if (htIsMobilePortraitWorkbook_(ss)) {
+      var wsWk = htFindSheetContaining_(ss, "Tuần Này");
+      var wsDt = htFindSheetContaining_(ss, "Việc Hôm Nay");
+      var wsGo = htFindSheetContaining_(ss, "Mục Tiêu");
+      if (wsWk) {
+        var wkSel = wsWk.getRange("B5:F5").getValues()[0];
+        var mo = HT_MONTHS[String(wkSel[0] || "").trim().toLowerCase()] || 0;
+        var yr = parseInt(wkSel[1], 10) || 0;
+        var wk = htParseWeekNum_(wkSel[4]);
+        if (mo >= 1 && yr >= 2000 && wk >= 1) {
+          var wkKey = htPad4_(yr) + "-" + htPad2_(mo) + "-W" + wk;
+          var wkIdx = htBuildColIndex_(wsDb, 1, HT_N_HABITS_MOB);
+          htSaveMobileWeekToDb_(ss, wsDb, wkIdx, wkKey, wsWk.getRange("B21:I35").getValues());
+          htSafeSetValue_(wsCalc.getRange("E14"), wkKey, true);
+        }
+      }
+      if (wsDt) {
+        var dSel = wsDt.getRange("B5:G5").getValues()[0];
+        var dd = parseInt(dSel[0], 10) || 0;
+        var dm = HT_MONTHS[String(dSel[1] || "").trim().toLowerCase()] || 0;
+        var dy = parseInt(dSel[5], 10) || 0;
+        if (dd >= 1 && dm >= 1 && dy >= 2000) {
+          var dKey = htPad4_(dy) + "-" + htPad2_(dm) + "-" + htPad2_(dd);
+          var dtIdx = htBuildColIndex_(wsDb, 32, HT_N_TASKS_MOB);
+          htSaveMobileDailyToDb_(wsDb, dtIdx, dKey, wsDt.getRange("B16:G30").getValues(), wsDt.getRange("B33").getValue());
+          htSafeSetValue_(wsCalc.getRange("E29"), dKey, true);
+        }
+      }
+      if (wsGo) {
+        var gy = parseInt(wsGo.getRange("E3").getValue(), 10) || 0;
+        if (gy >= 2000) {
+          var gIdx = htBuildColIndex_(wsDb, 23, HT_N_GOALS_MOB);
+          htSaveMobileGoalsToDb_(wsDb, gIdx, gy, wsGo.getRange("B11:C22").getValues());
+          htSafeSetValue_(wsCalc.getRange("E15"), gy, false);
+        }
+      }
+      savedLabel = "Mobile Portrait (Tuần, Ngày & Năm)";
+    } else if (!htIsVocabDesktopWorkbook_(ss) && !htIsVocabMobileWorkbook_(ss)) {
+      var v1Tr = htFindV1DesktopTrackerSheet_(ss);
+      var v1Dt = htFindSheetContaining_(ss, "Nhiệm Vụ Ngày");
+      var v1Yg = htFindSheetContaining_(ss, "Yearly Goals");
+      htInitV1DesktopSnapshot_(ss, v1Tr, v1Dt, v1Yg, true);
+      savedLabel = "Version 1 Desktop (Tháng, Ngày & Năm)";
+    }
+    SpreadsheetApp.flush();
+  });
+
+  if (savedLabel) {
+    ss.toast("Đã lưu an toàn dữ liệu hiện tại vào _Database (" + savedLabel + ").", "Habit Studio", 4);
+    return true;
+  }
+  return false;
+}
+
+// ============================================================================
+//  SIMPLE TRIGGER `onEdit(e)` — AN TOÀN TUYỆT ĐỐI (V1 & V2, 0 UrlFetchApp/DriveApp/Sidebar)
+// ============================================================================
+function onEdit(e) {
+  if (!e || !e.range || !e.source) return;
+
+  try {
+    var row = e.range.getRow();
+    var col = e.range.getColumn();
+
+    // Thoát nhanh 0ms: mọi dropdown đổi Tháng / Năm / Ngày / Tuần đều chỉ nằm ở hàng 2..5!
+    // Mọi thao tác tick Checkbox thông thường (hàng >= 6) không gọi thêm bất kỳ API nào.
+    if (row < 2 || row > 5) return;
+
+    var isCandidate =
+      (row === 4 && (col === 19 || col === 22)) ||          // V2 Desktop Monthly Studio: S4 (Tháng), V4 (Năm)
+      (row === 4 && col >= 4 && col <= 6) ||                // V2 Desktop Focus & Tasks: D4:F4 (Ngày/Tháng/Năm)
+      (row === 3 && col === 8) ||                           // V2 Desktop Yearly Goals: H3 (Năm)
+      (col === 2 && (row === 3 || row === 5)) ||            // V1 Desktop Monthly (B3, B5) / Mobile (B5)
+      (row === 5 && col >= 3 && col <= 7) ||                // V1 Desktop Daily (D5:F5) / Mobile (C5, F5, G5)
+      (row === 2 && col === 9) ||                           // V1 Desktop Yearly Goals (I2)
+      (row === 3 && col === 5);                             // Mobile Yearly Goals (E3)
+    if (!isCandidate) return;
+
+    var sh = e.range.getSheet();
+    var name = sh.getName();
+    if (name === HT_CALC_SHEET || name === HT_DB_SHEET || name === HT_ASSETS_SHEET ||
+        name.indexOf("Hướng Dẫn") !== -1 || name.indexOf("Tổng Kết") !== -1 ||
+        name.indexOf("Yearly Heatmap") !== -1 || name.indexOf("Kho Từ Vựng") !== -1 ||
+        name.indexOf("Học Từ Hôm Nay") !== -1 || name.indexOf("Luyện Tập") !== -1 ||
+        name.indexOf("Thống Kê") !== -1) {
+      return;
+    }
+
+    var ss = e.source;
+
+    // --- 1. Version 2 Desktop (`Monthly Studio`, `Focus & Tasks`, `Yearly Goals`) ---
+    if (name === "Monthly Studio") {
+      if (row === 4 && (col === 19 || col === 22)) {
+        htWithDocLock_(function () { htHandleV2MonthlySwitch_(ss, sh); });
+      }
+      return;
+    }
+    if (name === "Focus & Tasks") {
+      if (row === 4 && col >= 4 && col <= 6) {
+        htWithDocLock_(function () { htHandleV2DailyTasksSwitch_(ss, sh); });
+      }
+      return;
+    }
+    if (name === "Yearly Goals" && htIsV2DesktopWorkbook_(ss)) {
+      if (row === 3 && col === 8) {
+        htWithDocLock_(function () { htHandleV2YearlyGoalsSwitch_(ss, sh); });
+      }
+      return;
+    }
+
+    // --- 2. Mobile Portrait (cả Version 2 lẫn Version 1) ---
+    if (name.indexOf("Tuần Này") !== -1) {
+      if (row === 5 && (col === 2 || col === 3 || col === 6)) {
+        htWithDocLock_(function () { htHandleMobileWeekSwitch_(ss, sh); });
+      }
+      return;
+    }
+    if (name.indexOf("Việc Hôm Nay") !== -1) {
+      if (row === 5 && (col === 2 || col === 3 || col === 7)) {
+        htWithDocLock_(function () { htHandleMobileDailyTasksSwitch_(ss, sh); });
+      }
+      return;
+    }
+    if (name.indexOf("Mục Tiêu") !== -1) {
+      if (row === 3 && col === 5) {
+        htWithDocLock_(function () { htHandleMobileGoalsSwitch_(ss, sh); });
+      }
+      return;
+    }
+
+    // --- 3. Version 1 Desktop (`#01-#120`) ---
+    if (name.indexOf("Nhiệm Vụ Ngày") !== -1) {
+      if (row === 5 && col >= 4 && col <= 6) {
+        htWithDocLock_(function () { htHandleV1DailyTasksSwitch_(ss, sh); });
+      }
+      return;
+    }
+    if (name.indexOf("Yearly Goals") !== -1) {
+      if (row === 2 && col === 9) {
+        htWithDocLock_(function () { htHandleV1YearlyGoalsSwitch_(ss, sh); });
+      }
+      return;
+    }
+    if (col === 2 && (row === 3 || row === 5)) {
+      htWithDocLock_(function () { htHandleV1MonthlySwitch_(ss, sh); });
+    }
+  } catch (err) {
+    // Simple trigger không bao giờ được để crash làm gián đoạn trải nghiệm người dùng
+    try {
+      Logger.log("onEdit safe catch: " + err);
+    } catch (eLog) {}
   }
 }
 
-function setupVocabDesktop_(ss) {
-  polishVisibleSheets_(ss);
-  var wsVocab = findSheetContaining_(ss, "Kho Từ Vựng");
-  var wsPrac = findSheetContaining_(ss, "Luyện Tập");
+// ============================================================================
+//  SETUP HANDLERS CHO TỪNG PHIÊN BẢN
+// ============================================================================
+function htSetupV2Desktop_(ss) {
+  htPolishVisibleSheets_(ss, true);
+  var wsSt = ss.getSheetByName("Monthly Studio");
+  var wsTk = ss.getSheetByName("Focus & Tasks");
+  var wsGl = ss.getSheetByName("Yearly Goals");
   var converted = 0;
 
-  if (wsVocab) {
-    var accent = wsVocab.getRange("B2").getBackground() || "#E27192";
-    // Quiz Mode toggles (B11 for all #96-#100, plus E11 on #98 Usagi 2-way Quiz) — boolean-safe!
-    convertBooleanCellsInRange_(wsVocab, "B11:E11", accent);
-    // Mastery / SRS review checkboxes (H15:L114 covers #96 H:L, #97 L, #98 I, #99 J, #100 J) — boolean-safe!
-    convertBooleanCellsInRange_(wsVocab, "H15:L114", accent);
+  if (wsSt) {
+    htApplyWeeklyCheckboxes_(wsSt, "C18:AG33", HT_V2_WEEK_RANGES, HT_V2_WEEK_SAMPLES, "#5B7B94", 11);
     converted++;
   }
-  if (wsPrac) {
-    var pAccent = wsPrac.getRange("B2").getBackground() || "#E27192";
-    convertBooleanCellsInRange_(wsPrac, "B10:B14", pAccent);
+  if (wsTk) {
+    htApplyPastelCheckboxes_(wsTk.getRange("B8:B23"), wsTk.getRange("B8").getFontColor() || "#5B7B94", 11);
+    converted++;
+  }
+  if (wsGl) {
+    htApplyPastelCheckboxes_(wsGl.getRange("B7:B21"), wsGl.getRange("B7").getFontColor() || "#5B7B94", 11);
     converted++;
   }
 
-  cleanDuplicateOnEditTriggers_();
+  htInitV2DesktopSnapshot_(ss, wsSt, wsTk, wsGl, false);
+  htCleanDuplicateOnEditTriggers_();
   SpreadsheetApp.flush();
   ss.toast(
-    "Đã bật Checkbox Pastel (" + converted + " bảng), font Be Vietnam Pro & ẩn lưới cho Chiikawa Vocabulary!",
-    "Chiikawa Vocab Tracker v4.3 — Sẵn sàng ⚡🎀",
-    7
-  );
-}
-
-function setupVocabMobile_(ss) {
-  polishVisibleSheets_(ss);
-  var wsMain = findSheetContaining_(ss, "Học Từ Hôm Nay");
-  var wsPrac = findSheetContaining_(ss, "Luyện Tập");
-  var converted = 0;
-
-  if (wsMain) {
-    var accent = wsMain.getRange("B2").getBackground() || "#E27192";
-    convertBooleanCellsInRange_(wsMain, "B11:E11", accent);
-    convertBooleanCellsInRange_(wsMain, "B15:B64", accent);
-    converted++;
-  }
-  if (wsPrac) {
-    var pAccent = wsPrac.getRange("B2").getBackground() || "#E27192";
-    convertBooleanCellsInRange_(wsPrac, "B6:B10", pAccent);
-    converted++;
-  }
-
-  cleanDuplicateOnEditTriggers_();
-  SpreadsheetApp.flush();
-  ss.toast(
-    "Đã bật Checkbox Pastel (" + converted + " bảng), font Be Vietnam Pro & ẩn lưới cho Mobile Vocab!",
-    "Chiikawa Vocab Mobile v4.3 — Sẵn sàng ⚡🎀",
+    "Đã bật Checkbox pastel (" + converted + " bảng), ẩn lưới & sẵn sàng lưu tự động đa tháng/ngày cho Version 2!",
+    "Habit Studio V2 — Sẵn sàng",
     6
   );
 }
 
-function polishVisibleSheets_(ss) {
-  var sheets = ss.getSheets();
-  for (var i = 0; i < sheets.length; i++) {
-    var sh = sheets[i];
-    var nm = sh.getName();
-    if (nm === HT_CALC_SHEET || nm === HT_DB_SHEET || nm === HT_ASSETS_SHEET) {
-      if (!sh.isSheetHidden()) sh.hideSheet();
-      continue;
-    }
-    sh.setHiddenGridlines(true);
-    var dr = sh.getDataRange();
-    if (dr.getNumRows() > 0 && dr.getNumColumns() > 0) {
-      dr.setFontFamily(HT_FONT_FAMILY);
-    }
-  }
-}
-
-function applyPastelCheckboxes_(rng, accent, fontSize) {
-  var vals = rng.getValues();
-  rng.insertCheckboxes()
-    .setValues(vals)
-    .setFontColor(accent)
-    .setHorizontalAlignment("center")
-    .setVerticalAlignment("middle");
-  if (fontSize) rng.setFontSize(fontSize);
-}
-
-/**
- * Inserts checkboxes week-by-week on C17:AG36 so each Week 1..5 preserves
- * its signature pastel checkbox accent color from the template!
- */
-function applyWeeklyPastelCheckboxes_(tracker, fallbackAccent) {
-  var gridRng = tracker.getRange("C17:AG36");
-  var allVals = gridRng.getValues();
-  gridRng.insertCheckboxes()
-    .setHorizontalAlignment("center")
-    .setVerticalAlignment("middle")
-    .setFontSize(10);
-
-  for (var w = 0; w < HT_WEEK_RANGES.length; w++) {
-    var wkColor = tracker.getRange(HT_WEEK_SAMPLE_CELLS[w]).getFontColor();
-    if (!wkColor || wkColor === "#000000" || wkColor.toLowerCase() === "#ffffff") {
-      wkColor = fallbackAccent;
-    }
-    tracker.getRange(HT_WEEK_RANGES[w]).setFontColor(wkColor);
-  }
-  // Restore exact boolean values in ONE bulk call
-  gridRng.setValues(allVals);
-}
-
-function cleanDuplicateOnEditTriggers_() {
-  try {
-    var triggers = ScriptApp.getProjectTriggers();
-    for (var i = 0; i < triggers.length; i++) {
-      if (triggers[i].getHandlerFunction() === "onEdit") {
-        ScriptApp.deleteTrigger(triggers[i]);
-      }
-    }
-  } catch (err) {
-    // Simple trigger works automatically even without trigger permissions
-  }
-}
-
-function setupMobilePortrait_(ss) {
-  polishVisibleSheets_(ss);
-  var wsWk = findSheetContaining_(ss, "Tuần Này");
-  var wsDt = findSheetContaining_(ss, "Việc Hôm Nay");
-  var wsGo = findSheetContaining_(ss, "Mục Tiêu");
+function htSetupMobilePortrait_(ss) {
+  htPolishVisibleSheets_(ss, true);
+  var wsWk = htFindSheetContaining_(ss, "Tuần Này");
+  var wsDt = htFindSheetContaining_(ss, "Việc Hôm Nay");
+  var wsGo = htFindSheetContaining_(ss, "Mục Tiêu");
   var converted = 0;
 
   if (wsWk) {
-    applyPastelCheckboxes_(wsWk.getRange("C21:I35"), wsWk.getRange("B2").getBackground() || "#C88E8E", 14);
+    htApplyPastelCheckboxes_(wsWk.getRange("C21:I35"), wsWk.getRange("C21").getFontColor() || "#5B7B94", 13);
     converted++;
   }
   if (wsDt) {
-    applyPastelCheckboxes_(wsDt.getRange("B16:B30"), wsDt.getRange("B2").getBackground() || "#B57A7A", 14);
+    htApplyPastelCheckboxes_(wsDt.getRange("B16:B30"), wsDt.getRange("B16").getFontColor() || "#5B7B94", 13);
     converted++;
   }
   if (wsGo) {
-    applyPastelCheckboxes_(wsGo.getRange("B11:B22"), wsGo.getRange("B2").getBackground() || "#B57A7A", 14);
+    htApplyPastelCheckboxes_(wsGo.getRange("B11:B22"), wsGo.getRange("B11").getFontColor() || "#5B7B94", 13);
     converted++;
   }
 
-  cleanDuplicateOnEditTriggers_();
+  htCleanDuplicateOnEditTriggers_();
   SpreadsheetApp.flush();
   ss.toast(
-    "Đã bật Checkbox Pastel (" + converted + " bảng), font Be Vietnam Pro & ẩn lưới cho bản Mobile!",
-    "Habit Tracker Mobile v4.3 — Sẵn sàng ⚡",
+    "Đã bật Checkbox pastel (" + converted + " bảng) & ẩn lưới cho bản Mobile Portrait!",
+    "Habit Tracker Mobile — Sẵn sàng",
     6
   );
 }
 
-function setupDesktopEdition_(ss) {
-  polishVisibleSheets_(ss);
+function htSetupVocabDesktop_(ss) {
+  htPolishVisibleSheets_(ss, false);
+  var wsVocab = htFindSheetContaining_(ss, "Kho Từ Vựng");
+  var wsPrac = htFindSheetContaining_(ss, "Luyện Tập");
+  var converted = 0;
 
-  var tracker = findDesktopTrackerSheet_(ss);
-  var dt = findSheetContaining_(ss, "Nhiệm Vụ Ngày");
-  var yg = findSheetContaining_(ss, "Yearly Goals");
+  if (wsVocab) {
+    var acc = wsVocab.getRange("B2").getBackground() || "#E27192";
+    htConvertBoolCellsInRange_(wsVocab, "B11:E11", acc);
+    htConvertBoolCellsInRange_(wsVocab, "H15:L114", acc);
+    converted++;
+  }
+  if (wsPrac) {
+    htConvertBoolCellsInRange_(wsPrac, "B10:B14", wsPrac.getRange("B2").getBackground() || "#E27192");
+    converted++;
+  }
+
+  htCleanDuplicateOnEditTriggers_();
+  SpreadsheetApp.flush();
+  ss.toast("Đã bật Checkbox (" + converted + " bảng) & ẩn lưới cho Chiikawa Vocabulary!", "Chiikawa Vocab — Sẵn sàng", 6);
+}
+
+function htSetupVocabMobile_(ss) {
+  htPolishVisibleSheets_(ss, false);
+  var wsMain = htFindSheetContaining_(ss, "Học Từ Hôm Nay");
+  var wsPrac = htFindSheetContaining_(ss, "Luyện Tập");
+  var converted = 0;
+
+  if (wsMain) {
+    var acc = wsMain.getRange("B2").getBackground() || "#E27192";
+    htConvertBoolCellsInRange_(wsMain, "B11:E11", acc);
+    htConvertBoolCellsInRange_(wsMain, "B15:B64", acc);
+    converted++;
+  }
+  if (wsPrac) {
+    htConvertBoolCellsInRange_(wsPrac, "B6:B10", wsPrac.getRange("B2").getBackground() || "#E27192");
+    converted++;
+  }
+
+  htCleanDuplicateOnEditTriggers_();
+  SpreadsheetApp.flush();
+  ss.toast("Đã bật Checkbox (" + converted + " bảng) & ẩn lưới cho Chiikawa Mobile Vocab!", "Chiikawa Mobile — Sẵn sàng", 6);
+}
+
+function htSetupV1Desktop_(ss) {
+  htPolishVisibleSheets_(ss, false);
+  var tracker = htFindV1DesktopTrackerSheet_(ss);
+  var dt = htFindSheetContaining_(ss, "Nhiệm Vụ Ngày");
+  var yg = htFindSheetContaining_(ss, "Yearly Goals");
   var converted = 0;
 
   if (tracker) {
-    var accent = tracker.getRange("B14").getBackground() || "#C88E8E";
-    applyWeeklyPastelCheckboxes_(tracker, accent);
+    var acc = tracker.getRange("B14").getBackground() || "#C88E8E";
+    htApplyWeeklyCheckboxes_(tracker, "C17:AG36", HT_V1_WEEK_RANGES, HT_V1_WEEK_SAMPLES, acc, 10);
     converted++;
-
     var maxR = tracker.getMaxRows();
-    if (maxR >= 54) {
-      var probe = String(tracker.getRange("B47").getValue() || "");
-      if (probe.toUpperCase().indexOf("WEEKLY") !== -1) {
-        convertBooleanCellsInRange_(tracker, "C48:AG54", accent);
-      }
+    if (maxR >= 54 && String(tracker.getRange("B47").getValue() || "").toUpperCase().indexOf("WEEKLY") !== -1) {
+      htConvertBoolCellsInRange_(tracker, "C48:AG54", acc);
     }
-    if (maxR >= 46) {
-      var probePlum = String(tracker.getRange("B39").getValue() || "");
-      if (probePlum.toUpperCase().indexOf("WEEKLY") !== -1) {
-        convertBooleanCellsInRange_(tracker, "G41:AC46", accent);
-      }
+    if (maxR >= 46 && String(tracker.getRange("B39").getValue() || "").toUpperCase().indexOf("WEEKLY") !== -1) {
+      htConvertBoolCellsInRange_(tracker, "G41:AC46", acc);
     }
   }
-
   if (dt) {
-    applyPastelCheckboxes_(dt.getRange("B9:B28"), dt.getRange("B2").getBackground() || "#B57A7A", 10);
+    htApplyPastelCheckboxes_(dt.getRange("B9:B28"), dt.getRange("B2").getBackground() || "#B57A7A", 10);
     converted++;
   }
-
   if (yg) {
-    applyPastelCheckboxes_(yg.getRange("B6:B25"), yg.getRange("B2").getBackground() || "#B57A7A", 10);
+    htApplyPastelCheckboxes_(yg.getRange("B6:B25"), yg.getRange("B2").getBackground() || "#B57A7A", 10);
     converted++;
   }
 
-  initDesktopDatabaseSnapshot_(ss, tracker, dt, yg);
-  cleanDuplicateOnEditTriggers_();
+  htInitV1DesktopSnapshot_(ss, tracker, dt, yg, false);
+  htCleanDuplicateOnEditTriggers_();
   SpreadsheetApp.flush();
-
-  ss.toast(
-    "Đã bật Checkbox Pastel (" + converted + " bảng), font Be Vietnam Pro, ẩn lưới & khởi tạo _Database 0ms!",
-    "Habit Tracker v4.3 Turbo — Sẵn sàng ⚡✨",
-    7
-  );
+  ss.toast("Đã bật Checkbox Pastel (" + converted + " bảng), font Be Vietnam Pro & lưu tự động _Database!", "Habit Tracker — Sẵn sàng", 6);
 }
 
-/**
- * Ensures `_Calc` keys & `_Database` contain the active Month, Date, and Year snapshot
- * right after setup so switching away & back preserves every initial entry cleanly.
- */
-function initDesktopDatabaseSnapshot_(ss, tracker, dt, yg) {
+// ============================================================================
+//  VERSION 2 DESKTOP PERSISTENCE ENGINE (`Monthly Studio`, `Focus & Tasks`, `Yearly Goals`)
+// ============================================================================
+function htInitV2DesktopSnapshot_(ss, wsSt, wsTk, wsGl, forceOverwrite) {
   var wsCalc = ss.getSheetByName(HT_CALC_SHEET);
   var wsDb = ss.getSheetByName(HT_DB_SHEET);
   if (!wsCalc || !wsDb) return;
 
-  if (tracker) {
-    var sel = tracker.getRange("B3:B5").getValues();
-    var mo = HT_MONTHS[String(sel[0][0] || "").trim().toLowerCase()] || 0;
-    var yr = parseInt(sel[2][0], 10) || 0;
+  if (wsSt) {
+    var mo = HT_MONTHS[String(wsSt.getRange("S4").getValue() || "").trim().toLowerCase()] || 0;
+    var yr = parseInt(wsSt.getRange("V4").getValue(), 10) || 0;
     if (mo >= 1 && mo <= 12 && yr >= 2000 && yr <= 2100) {
-      var mKey = pad4_(yr) + "-" + pad2_(mo);
-      wsCalc.getRange(HT_KEY_MONTH_CELL).setNumberFormat("@").setValue(mKey);
-      var mIdx = buildColIndex_(wsDb, 1, HT_N_HABITS_DESK);
-      if (!mIdx.map[mKey]) {
-        saveDesktopMonthToDb_(ss, wsDb, mIdx, mKey, tracker.getRange("B17:AI36").getValues());
+      var mKey = htPad4_(yr) + "-" + htPad2_(mo);
+      htSafeSetValue_(wsCalc.getRange(HT_V2_KEY_MONTH_CELL), mKey, true);
+      var mIdx = htBuildColIndex_(wsDb, 1, HT_N_HABITS_V2_DESK);
+      if (forceOverwrite || !mIdx.map[mKey]) {
+        htSaveV2MonthToDb_(ss, wsDb, mIdx, mKey, wsSt.getRange("B18:AH33").getValues());
       }
     }
   }
 
-  if (dt) {
-    var dSel = dt.getRange("D5:F5").getValues()[0];
-    var dDay = parseInt(dSel[0], 10) || 0;
-    var dMo = HT_MONTHS[String(dSel[1] || "").trim().toLowerCase()] || 0;
-    var dYr = parseInt(dSel[2], 10) || 0;
-    if (dDay >= 1 && dMo >= 1 && dMo <= 12 && dYr >= 2000 && dYr <= 2100) {
-      var dKey = pad4_(dYr) + "-" + pad2_(dMo) + "-" + pad2_(dDay);
-      wsCalc.getRange(HT_KEY_DAILY_CELL).setNumberFormat("@").setValue(dKey);
-      var dtIdx = buildColIndex_(wsDb, 59, HT_N_TASKS_DESK);
-      if (!dtIdx.map[dKey]) {
-        saveDesktopDailyToDb_(wsDb, dtIdx, dKey, dt.getRange("B9:F28").getValues(), dt.getRange("B31").getValue());
+  if (wsTk) {
+    var dSel = wsTk.getRange("D4:F4").getValues()[0];
+    var dd = parseInt(dSel[0], 10) || 0;
+    var dm = HT_MONTHS[String(dSel[1] || "").trim().toLowerCase()] || 0;
+    var dy = parseInt(dSel[2], 10) || 0;
+    if (dd >= 1 && dm >= 1 && dm <= 12 && dy >= 2000 && dy <= 2100) {
+      var dKey = htPad4_(dy) + "-" + htPad2_(dm) + "-" + htPad2_(dd);
+      htSafeSetValue_(wsCalc.getRange(HT_V2_KEY_DAILY_CELL), dKey, true);
+      var dtIdx = htBuildColIndex_(wsDb, 59, HT_N_TASKS_V2_DESK);
+      if (forceOverwrite || !dtIdx.map[dKey]) {
+        htSaveV2DailyToDb_(wsDb, dtIdx, dKey, wsTk.getRange("B8:F23").getValues(), wsTk.getRange("H21").getValue());
       }
     }
   }
 
-  if (yg) {
-    var yYr = parseInt(yg.getRange("I2").getValue(), 10) || 0;
-    if (yYr >= 2000 && yYr <= 2100) {
-      wsCalc.getRange(HT_KEY_YEAR_CELL).setValue(yYr);
-      var gIdx = buildColIndex_(wsDb, 47, HT_N_GOALS_DESK);
-      if (!gIdx.map[String(yYr)]) {
-        saveDesktopGoalsToDb_(wsDb, gIdx, yYr, yg.getRange("B6:F25").getValues());
+  if (wsGl) {
+    var gy = parseInt(wsGl.getRange("H3").getValue(), 10) || 0;
+    if (gy >= 2000 && gy <= 2100) {
+      htSafeSetValue_(wsCalc.getRange(HT_V2_KEY_YEAR_CELL), gy, false);
+      var gIdx = htBuildColIndex_(wsDb, 47, HT_N_GOALS_V2_DESK);
+      if (forceOverwrite || !gIdx.map[String(gy)]) {
+        htSaveV2GoalsToDb_(wsDb, gIdx, gy, wsGl.getRange("B7:F21").getValues());
       }
     }
   }
 }
 
-/**
- * STRICT 0ms FAST-EXIT SIMPLE TRIGGER:
- *   - Normal checkbox ticks (`row >= 6`), habit edits, task edits, and goal edits
- *     EXIT IMMEDIATELY in 0ms with ZERO Spreadsheet API calls & ZERO `_Database` writes!
- *   - ONLY fires document-locked bulk `_Database` sync when a Month / Year / Date
- *     selector dropdown changes!
- */
-function onEdit(e) {
-  if (!e || !e.range) return;
-  var row = e.range.getRow();
-  var col = e.range.getColumn();
-
-  // 0ms fast-exit guard: selector dropdowns ONLY live in exact coordinates in rows 2, 3, or 5!
-  if (row > 5 || row < 2) return;
-  var isCandidate =
-    (col === 2 && (row === 3 || row === 5)) ||            // Desktop Monthly (B3, B5) / Mobile (B5)
-    (row === 5 && col >= 3 && col <= 7) ||                // Desktop Daily (D5:F5) / Mobile (C5, F5, G5)
-    (row === 2 && col === 9) ||                           // Desktop Yearly Goals (I2)
-    (row === 3 && col === 5);                             // Mobile Yearly Goals (E3)
-  if (!isCandidate) return;
-
-  var sh = e.range.getSheet();
-  var name = sh.getName();
-  if (name === HT_CALC_SHEET || name === HT_DB_SHEET || name === HT_ASSETS_SHEET ||
-      name.indexOf("Hướng Dẫn") !== -1 || name.indexOf("Tổng Kết") !== -1 ||
-      name.indexOf("Kho Từ Vựng") !== -1 || name.indexOf("Học Từ Hôm Nay") !== -1 ||
-      name.indexOf("Luyện Tập") !== -1 || name.indexOf("Thống Kê") !== -1) {
-    return;
-  }
-
-  var ss = e.source;
-  if (name.indexOf("Tuần Này") !== -1) {
-    if (row === 5 && (col === 2 || col === 3 || col === 6)) {
-      withDocLock_(function () { handleMobileWeekSwitch_(ss, sh); });
-    }
-    return;
-  }
-  if (name.indexOf("Việc Hôm Nay") !== -1) {
-    if (row === 5 && (col === 2 || col === 3 || col === 7)) {
-      withDocLock_(function () { handleMobileDailyTasksSwitch_(ss, sh); });
-    }
-    return;
-  }
-  if (name.indexOf("Mục Tiêu") !== -1) {
-    if (row === 3 && col === 5) {
-      withDocLock_(function () { handleMobileGoalsSwitch_(ss, sh); });
-    }
-    return;
-  }
-  if (name.indexOf("Nhiệm Vụ Ngày") !== -1) {
-    if (row === 5 && col >= 4 && col <= 6) {
-      withDocLock_(function () { handleDesktopDailyTasksSwitch_(ss, sh); });
-    }
-    return;
-  }
-  if (name.indexOf("Yearly Goals") !== -1) {
-    if (row === 2 && col === 9) {
-      withDocLock_(function () { handleDesktopYearlyGoalsSwitch_(ss, sh); });
-    }
-    return;
-  }
-  // Monthly Tracker dropdowns: B3 (Month) or B5 (Year)
-  if (col === 2 && (row === 3 || row === 5)) {
-    withDocLock_(function () { handleDesktopMonthlySwitch_(ss, sh); });
-  }
-}
-
-function withDocLock_(fn) {
-  var lock = LockService.getDocumentLock();
-  if (!lock.tryLock(8000)) return;
-  try {
-    fn();
-  } finally {
-    lock.releaseLock();
-  }
-}
-
-// ============================================================================
-//  O(1) SINGLE-PASS `_Database` COLUMN INDEXER (1 RPC PER TABLE!)
-// ============================================================================
-function buildColIndex_(wsDb, keyCol, blockSize) {
-  var maxR = wsDb.getLastRow();
-  var map = Object.create(null);
-  if (maxR < 2) return { map: map, nextRow: 2 };
-
-  var vals = wsDb.getRange(2, keyCol, maxR - 1, 1).getValues();
-  var lastNonEmpty = 1;
-  for (var i = 0; i < vals.length; i++) {
-    var k = keyStr_(vals[i][0]);
-    if (k !== "") {
-      lastNonEmpty = i + 2;
-      if (i % blockSize === 0 && map[k] === undefined) {
-        map[k] = i + 2;
-      }
-    }
-  }
-  return { map: map, nextRow: lastNonEmpty + 1 };
-}
-
-// ============================================================================
-//  DESKTOP 5-TAB ZERO-LAG BULK PERSISTENCE ENGINE (YYYY-MM, YYYY, YYYY-MM-DD)
-// ============================================================================
-function handleDesktopMonthlySwitch_(ss, ws) {
+function htHandleV2MonthlySwitch_(ss, ws) {
   var wsCalc = ss.getSheetByName(HT_CALC_SHEET);
   var wsDb = ss.getSheetByName(HT_DB_SHEET);
   if (!wsCalc || !wsDb) return;
 
-  // 1 batched read for Month (B3) + Year (B5)
-  var sel = ws.getRange("B3:B5").getValues();
-  var oldKey = keyStr_(wsCalc.getRange(HT_KEY_MONTH_CELL).getValue());
-  var newMo = HT_MONTHS[String(sel[0][0] || "").trim().toLowerCase()] || 0;
-  var newYr = parseInt(sel[2][0], 10) || 0;
+  var oldKey = htKeyStr_(wsCalc.getRange(HT_V2_KEY_MONTH_CELL).getValue());
+  var newMo = HT_MONTHS[String(ws.getRange("S4").getValue() || "").trim().toLowerCase()] || 0;
+  var newYr = parseInt(ws.getRange("V4").getValue(), 10) || 0;
   if (newMo < 1 || newMo > 12 || newYr < 2000 || newYr > 2100) return;
 
-  var newKey = pad4_(newYr) + "-" + pad2_(newMo);
+  var newKey = htPad4_(newYr) + "-" + htPad2_(newMo);
   if (oldKey === newKey) return;
 
-  // 1 bulk read for B17:AI36 (B=0 Name, C..AG=1..31 Grid, AH=32 Gap, AI=33 Goal)
-  var curAll = ws.getRange("B17:AI36").getValues();
-  var mIdx = buildColIndex_(wsDb, 1, HT_N_HABITS_DESK);
+  // Đọc trọn khối B18:AH33 (B=0 Tên, C..AG=1..31 Checkboxes, AH=32 Mục tiêu — không đụng cột công thức AI:AJ)
+  var curAll = ws.getRange("B18:AH33").getValues();
+  var mIdx = htBuildColIndex_(wsDb, 1, HT_N_HABITS_V2_DESK);
 
   if (oldKey.length === 7 && oldKey.charAt(4) === "-") {
-    saveDesktopMonthToDb_(ss, wsDb, mIdx, oldKey, curAll);
+    htSaveV2MonthToDb_(ss, wsDb, mIdx, oldKey, curAll);
   }
 
   var srcRow = mIdx.map[newKey] || 0;
   var loadGrid = [];
-  var gridChanged = false;
   var loadedFromDb = false;
 
   if (srcRow > 0) {
     loadedFromDb = true;
-    var srcBlock = wsDb.getRange(srcRow, 1, HT_N_HABITS_DESK, 35).getValues();
+    var srcBlock = wsDb.getRange(srcRow, 1, HT_N_HABITS_V2_DESK, 35).getValues();
     var loadNames = [];
     var loadGoals = [];
     var hasAnyName = false;
-    var namesChanged = false;
-    var goalsChanged = false;
-    for (var r = 0; r < HT_N_HABITS_DESK; r++) {
+    for (var r = 0; r < HT_N_HABITS_V2_DESK; r++) {
       var nm = srcBlock[r][2];
       var gl = srcBlock[r][3];
       if (String(nm || "").trim() !== "") hasAnyName = true;
-      if (String(curAll[r][0] || "") !== String(nm || "")) namesChanged = true;
-      if (String(curAll[r][33] || "") !== String(gl || "")) goalsChanged = true;
       loadNames.push([nm]);
       loadGoals.push([gl]);
       var rowOut = [];
-      for (var d = 0; d < 31; d++) {
-        var bVal = isChecked_(srcBlock[r][4 + d]);
-        if (isChecked_(curAll[r][1 + d]) !== bVal) gridChanged = true;
-        rowOut.push(bVal);
-      }
+      for (var d = 0; d < 31; d++) rowOut.push(htIsChecked_(srcBlock[r][4 + d]));
       loadGrid.push(rowOut);
     }
-    if (hasAnyName && namesChanged) ws.getRange("B17:B36").setValues(loadNames);
-    if (hasAnyName && goalsChanged) ws.getRange("AI17:AI36").setValues(loadGoals);
-    if (gridChanged) ws.getRange("C17:AG36").setValues(loadGrid);
+    if (hasAnyName) {
+      htSafeSetValues_(ws.getRange("B18:B33"), loadNames);
+      htSafeSetValues_(ws.getRange("AH18:AH33"), loadGoals);
+    }
+    htSafeSetValues_(ws.getRange("C18:AG33"), loadGrid);
   } else {
-    for (var r2 = 0; r2 < HT_N_HABITS_DESK; r2++) {
+    for (var r2 = 0; r2 < HT_N_HABITS_V2_DESK; r2++) {
       var blankRow = [];
-      for (var d2 = 0; d2 < 31; d2++) {
-        if (isChecked_(curAll[r2][1 + d2])) gridChanged = true;
-        blankRow.push(false);
-      }
+      for (var d2 = 0; d2 < 31; d2++) blankRow.push(false);
       loadGrid.push(blankRow);
     }
-    if (gridChanged) ws.getRange("C17:AG36").setValues(loadGrid);
+    htSafeSetValues_(ws.getRange("C18:AG33"), loadGrid);
   }
 
-  wsCalc.getRange(HT_KEY_MONTH_CELL).setNumberFormat("@").setValue(newKey);
+  htSafeSetValue_(wsCalc.getRange(HT_V2_KEY_MONTH_CELL), newKey, true);
   ss.toast(
-    "Đã lưu " + (oldKey || "tháng cũ") + " → " +
-    (loadedFromDb ? "mở dữ liệu tháng " + newKey : "tạo tháng mới trống " + newKey) + "!",
-    "📅 Đồng bộ Tháng",
+    "Đã lưu " + (oldKey || "tháng cũ") + " -> " +
+    (loadedFromDb ? "mở dữ liệu tháng " + newKey : "tạo tháng mới " + newKey),
+    "Monthly Studio",
     3
   );
 }
 
-function saveDesktopMonthToDb_(ss, wsDb, mIdx, saveKey, curAll) {
+function htSaveV2MonthToDb_(ss, wsDb, mIdx, saveKey, curAll) {
   var rawBlock = [];
-  for (var r = 0; r < HT_N_HABITS_DESK; r++) {
-    var row = [saveKey, r + 1, curAll[r][0], curAll[r][33]];
-    for (var d = 0; d < 31; d++) row.push(isChecked_(curAll[r][1 + d]));
+  for (var r = 0; r < HT_N_HABITS_V2_DESK; r++) {
+    var row = [saveKey, r + 1, curAll[r][0], curAll[r][32]];
+    for (var d = 0; d < 31; d++) row.push(htIsChecked_(curAll[r][1 + d]));
     rawBlock.push(row);
   }
   var dstRow = mIdx.map[saveKey] || 0;
   if (dstRow === 0) {
     dstRow = mIdx.nextRow;
     mIdx.map[saveKey] = dstRow;
-    mIdx.nextRow += HT_N_HABITS_DESK;
+    mIdx.nextRow += HT_N_HABITS_V2_DESK;
   }
-  wsDb.getRange(dstRow, 1, HT_N_HABITS_DESK, 1).setNumberFormat("@");
-  wsDb.getRange(dstRow, 1, HT_N_HABITS_DESK, 35).setValues(rawBlock);
+  wsDb.getRange(dstRow, 1, HT_N_HABITS_V2_DESK, 1).setNumberFormat("@");
+  wsDb.getRange(dstRow, 1, HT_N_HABITS_V2_DESK, 35).setValues(rawBlock);
 
   var yr = parseInt(saveKey.substring(0, 4), 10);
   var mo = parseInt(saveKey.substring(5, 7), 10);
@@ -549,14 +537,14 @@ function saveDesktopMonthToDb_(ss, wsDb, mIdx, saveKey, curAll) {
   var totalDone = 0;
   var totalGoal = 0;
   var bestStreak = 0;
-  for (var i = 0; i < HT_N_HABITS_DESK; i++) {
+  for (var i = 0; i < HT_N_HABITS_V2_DESK; i++) {
     if (String(curAll[i][0] || "").trim() !== "") {
       activeRows.push(i);
-      var gVal = Number(curAll[i][33]);
+      var gVal = Number(curAll[i][32]);
       totalGoal += (gVal > 0) ? Math.min(gVal, dimDays) : dimDays;
       var run = 0;
       for (var k = 0; k < dimDays; k++) {
-        if (isChecked_(curAll[i][1 + k])) {
+        if (htIsChecked_(curAll[i][1 + k])) {
           totalDone++;
           run++;
           if (run > bestStreak) bestStreak = run;
@@ -569,12 +557,12 @@ function saveDesktopMonthToDb_(ss, wsDb, mIdx, saveKey, curAll) {
 
   var grownDays = 0;
   var perfectDays = 0;
-  var thr3 = getGrownThreshold_(ss);
+  var thr3 = htGetGrownThreshold_(ss);
   if (activeRows.length > 0) {
     for (var dayIdx = 0; dayIdx < dimDays; dayIdx++) {
       var doneDay = 0;
       for (var a = 0; a < activeRows.length; a++) {
-        if (isChecked_(curAll[activeRows[a]][1 + dayIdx])) doneDay++;
+        if (htIsChecked_(curAll[activeRows[a]][1 + dayIdx])) doneDay++;
       }
       var pct = doneDay / activeRows.length;
       if (pct >= thr3 - 1e-6) grownDays++;
@@ -583,18 +571,83 @@ function saveDesktopMonthToDb_(ss, wsDb, mIdx, saveKey, curAll) {
   }
 
   var overall = totalGoal > 0 ? Math.min(1, totalDone / totalGoal) : 0;
-  var sumIdx = buildColIndex_(wsDb, 37, 1);
+  var sumIdx = htBuildColIndex_(wsDb, 37, 1);
   var sRow = sumIdx.map[saveKey] || sumIdx.nextRow;
   wsDb.getRange(sRow, 37).setNumberFormat("@");
   wsDb.getRange(sRow, 37, 1, 9).setValues([[saveKey, yr, mo, totalDone, totalGoal, overall, grownDays, perfectDays, bestStreak]]);
 }
 
-function saveDesktopGoalsToDb_(wsDb, gIdx, saveYr, curYG) {
+function htSaveV2DailyToDb_(wsDb, dtIdx, saveKey, curTasks, curNote) {
+  var block = [];
+  for (var r = 0; r < HT_N_TASKS_V2_DESK; r++) {
+    block.push([
+      saveKey, r + 1, htIsChecked_(curTasks[r][0]), curTasks[r][1], curTasks[r][2],
+      curTasks[r][3], curTasks[r][4], (r === 0 ? curNote : "")
+    ]);
+  }
+  var dstR = dtIdx.map[saveKey] || dtIdx.nextRow;
+  if (!dtIdx.map[saveKey]) {
+    dtIdx.map[saveKey] = dstR;
+    dtIdx.nextRow += HT_N_TASKS_V2_DESK;
+  }
+  wsDb.getRange(dstR, 59, HT_N_TASKS_V2_DESK, 1).setNumberFormat("@");
+  wsDb.getRange(dstR, 59, HT_N_TASKS_V2_DESK, 8).setValues(block);
+}
+
+function htHandleV2DailyTasksSwitch_(ss, ws) {
+  var wsCalc = ss.getSheetByName(HT_CALC_SHEET);
+  var wsDb = ss.getSheetByName(HT_DB_SHEET);
+  if (!wsCalc || !wsDb) return;
+
+  var sel = ws.getRange("D4:F4").getValues()[0];
+  var oldKey = htKeyStr_(wsCalc.getRange(HT_V2_KEY_DAILY_CELL).getValue());
+  var newDay = parseInt(sel[0], 10) || 0;
+  var newMo = HT_MONTHS[String(sel[1] || "").trim().toLowerCase()] || 0;
+  var newYr = parseInt(sel[2], 10) || 0;
+  if (newDay < 1 || newMo < 1 || newMo > 12 || newYr < 2000 || newYr > 2100) return;
+
+  var maxDay = new Date(newYr, newMo, 0).getDate();
+  if (newDay > maxDay) {
+    newDay = maxDay;
+    htSafeSetValue_(ws.getRange("D4"), newDay, false);
+  }
+  var newKey = htPad4_(newYr) + "-" + htPad2_(newMo) + "-" + htPad2_(newDay);
+  if (oldKey === newKey) return;
+
+  var dtIdx = htBuildColIndex_(wsDb, 59, HT_N_TASKS_V2_DESK);
+  if (oldKey.length === 10) {
+    htSaveV2DailyToDb_(wsDb, dtIdx, oldKey, ws.getRange("B8:F23").getValues(), ws.getRange("H21").getValue());
+  }
+
+  var srcR = dtIdx.map[newKey] || 0;
+  var loadTasks = [];
+  var loadNote = "";
+  if (srcR > 0) {
+    var srcArr = wsDb.getRange(srcR, 59, HT_N_TASKS_V2_DESK, 8).getValues();
+    for (var i = 0; i < HT_N_TASKS_V2_DESK; i++) {
+      loadTasks.push([htIsChecked_(srcArr[i][2]), srcArr[i][3], srcArr[i][4], srcArr[i][5], srcArr[i][6]]);
+    }
+    loadNote = srcArr[0][7];
+  } else {
+    for (var j = 0; j < HT_N_TASKS_V2_DESK; j++) loadTasks.push([false, "", "", "", ""]);
+  }
+
+  htSafeSetValues_(ws.getRange("B8:F23"), loadTasks);
+  htSafeSetValue_(ws.getRange("H21"), loadNote, false);
+  htSafeSetValue_(wsCalc.getRange(HT_V2_KEY_DAILY_CELL), newKey, true);
+  ss.toast(
+    "Đã lưu ngày " + (oldKey || "cũ") + " -> " + (srcR > 0 ? "mở ngày " + newKey : "tạo ngày mới " + newKey),
+    "Focus & Tasks",
+    3
+  );
+}
+
+function htSaveV2GoalsToDb_(wsDb, gIdx, saveYr, curYG) {
   var ygBlock = [];
   var gDone = 0;
   var gTot = 0;
-  for (var r = 0; r < HT_N_GOALS_DESK; r++) {
-    var chk = isChecked_(curYG[r][0]);
+  for (var r = 0; r < HT_N_GOALS_V2_DESK; r++) {
+    var chk = htIsChecked_(curYG[r][0]);
     var gTxt = curYG[r][1];
     if (String(gTxt || "").trim() !== "") {
       gTot++;
@@ -606,74 +659,291 @@ function saveDesktopGoalsToDb_(wsDb, gIdx, saveYr, curYG) {
   var dstR = gIdx.map[key] || gIdx.nextRow;
   if (!gIdx.map[key]) {
     gIdx.map[key] = dstR;
-    gIdx.nextRow += HT_N_GOALS_DESK;
+    gIdx.nextRow += HT_N_GOALS_V2_DESK;
   }
-  wsDb.getRange(dstR, 47, HT_N_GOALS_DESK, 7).setValues(ygBlock);
+  wsDb.getRange(dstR, 47, HT_N_GOALS_V2_DESK, 7).setValues(ygBlock);
 
-  var sIdx = buildColIndex_(wsDb, 55, 1);
+  var sIdx = htBuildColIndex_(wsDb, 55, 1);
   var sR = sIdx.map[key] || sIdx.nextRow;
   wsDb.getRange(sR, 55, 1, 3).setValues([[saveYr, gDone, gTot]]);
 }
 
-function handleDesktopYearlyGoalsSwitch_(ss, ws) {
+function htHandleV2YearlyGoalsSwitch_(ss, ws) {
   var wsCalc = ss.getSheetByName(HT_CALC_SHEET);
   var wsDb = ss.getSheetByName(HT_DB_SHEET);
   if (!wsCalc || !wsDb) return;
 
-  var oldYr = parseInt(wsCalc.getRange(HT_KEY_YEAR_CELL).getValue(), 10) || 0;
-  var newYr = parseInt(ws.getRange("I2").getValue(), 10) || 0;
+  var oldYr = parseInt(wsCalc.getRange(HT_V2_KEY_YEAR_CELL).getValue(), 10) || 0;
+  var newYr = parseInt(ws.getRange("H3").getValue(), 10) || 0;
   if (newYr < 2000 || newYr > 2100 || oldYr === newYr) return;
 
-  var gIdx = buildColIndex_(wsDb, 47, HT_N_GOALS_DESK);
+  var gIdx = htBuildColIndex_(wsDb, 47, HT_N_GOALS_V2_DESK);
   if (oldYr >= 2000) {
-    saveDesktopGoalsToDb_(wsDb, gIdx, oldYr, ws.getRange("B6:F25").getValues());
+    htSaveV2GoalsToDb_(wsDb, gIdx, oldYr, ws.getRange("B7:F21").getValues());
   }
 
   var srcR = gIdx.map[String(newYr)] || 0;
   var loadYG = [];
   if (srcR > 0) {
-    var srcBlock = wsDb.getRange(srcR, 47, HT_N_GOALS_DESK, 7).getValues();
-    for (var i = 0; i < HT_N_GOALS_DESK; i++) {
-      loadYG.push([isChecked_(srcBlock[i][2]), srcBlock[i][3], srcBlock[i][4], srcBlock[i][5], srcBlock[i][6]]);
+    var srcBlock = wsDb.getRange(srcR, 47, HT_N_GOALS_V2_DESK, 7).getValues();
+    for (var i = 0; i < HT_N_GOALS_V2_DESK; i++) {
+      loadYG.push([htIsChecked_(srcBlock[i][2]), srcBlock[i][3], srcBlock[i][4], srcBlock[i][5], srcBlock[i][6]]);
     }
   } else {
-    for (var j = 0; j < HT_N_GOALS_DESK; j++) loadYG.push([false, "", "", "", ""]);
+    for (var j = 0; j < HT_N_GOALS_V2_DESK; j++) loadYG.push([false, "", "", "", ""]);
   }
-  ws.getRange("B6:F25").setValues(loadYG);
-  wsCalc.getRange(HT_KEY_YEAR_CELL).setValue(newYr);
 
+  htSafeSetValues_(ws.getRange("B7:F21"), loadYG);
+  htSafeSetValue_(wsCalc.getRange(HT_V2_KEY_YEAR_CELL), newYr, false);
   ss.toast(
-    "Đã lưu Mục tiêu năm " + oldYr + " → " + (srcR > 0 ? "mở năm " + newYr : "tạo năm mới " + newYr) + "!",
-    "🎯 Đồng bộ Năm",
+    "Đã lưu Mục tiêu năm " + (oldYr || "cũ") + " -> " + (srcR > 0 ? "mở năm " + newYr : "tạo năm mới " + newYr),
+    "Yearly Goals",
     3
   );
 }
 
-function saveDesktopDailyToDb_(wsDb, dtIdx, saveKey, curTasks, curNote) {
-  var block = [];
-  for (var r = 0; r < HT_N_TASKS_DESK; r++) {
-    block.push([
-      saveKey, r + 1, isChecked_(curTasks[r][0]), curTasks[r][1], curTasks[r][2],
-      curTasks[r][3], curTasks[r][4], (r === 0 ? curNote : "")
-    ]);
-  }
-  var dstR = dtIdx.map[saveKey] || dtIdx.nextRow;
-  if (!dtIdx.map[saveKey]) {
-    dtIdx.map[saveKey] = dstR;
-    dtIdx.nextRow += HT_N_TASKS_DESK;
-  }
-  wsDb.getRange(dstR, 59, HT_N_TASKS_DESK, 1).setNumberFormat("@");
-  wsDb.getRange(dstR, 59, HT_N_TASKS_DESK, 8).setValues(block);
-}
-
-function handleDesktopDailyTasksSwitch_(ss, ws) {
+// ============================================================================
+//  VERSION 1 DESKTOP PERSISTENCE ENGINE (`#01-#120`, TƯƠNG THÍCH NGƯỢC 100%)
+// ============================================================================
+function htInitV1DesktopSnapshot_(ss, tracker, dt, yg, forceOverwrite) {
   var wsCalc = ss.getSheetByName(HT_CALC_SHEET);
   var wsDb = ss.getSheetByName(HT_DB_SHEET);
   if (!wsCalc || !wsDb) return;
 
-  // 1 batched read for Day (D5), Month (E5), Year (F5)
+  if (tracker) {
+    var sel = tracker.getRange("B3:B5").getValues();
+    var mo = HT_MONTHS[String(sel[0][0] || "").trim().toLowerCase()] || 0;
+    var yr = parseInt(sel[2][0], 10) || 0;
+    if (mo >= 1 && mo <= 12 && yr >= 2000 && yr <= 2100) {
+      var mKey = htPad4_(yr) + "-" + htPad2_(mo);
+      htSafeSetValue_(wsCalc.getRange(HT_V1_KEY_MONTH_CELL), mKey, true);
+      var mIdx = htBuildColIndex_(wsDb, 1, HT_N_HABITS_V1_DESK);
+      if (forceOverwrite || !mIdx.map[mKey]) {
+        htSaveV1MonthToDb_(ss, wsDb, mIdx, mKey, tracker.getRange("B17:AI36").getValues());
+      }
+    }
+  }
+
+  if (dt) {
+    var dSel = dt.getRange("D5:F5").getValues()[0];
+    var dd = parseInt(dSel[0], 10) || 0;
+    var dm = HT_MONTHS[String(dSel[1] || "").trim().toLowerCase()] || 0;
+    var dy = parseInt(dSel[2], 10) || 0;
+    if (dd >= 1 && dm >= 1 && dm <= 12 && dy >= 2000 && dy <= 2100) {
+      var dKey = htPad4_(dy) + "-" + htPad2_(dm) + "-" + htPad2_(dd);
+      htSafeSetValue_(wsCalc.getRange(HT_V1_KEY_DAILY_CELL), dKey, true);
+      var dtIdx = htBuildColIndex_(wsDb, 59, HT_N_TASKS_V1_DESK);
+      if (forceOverwrite || !dtIdx.map[dKey]) {
+        htSaveV1DailyToDb_(wsDb, dtIdx, dKey, dt.getRange("B9:F28").getValues(), dt.getRange("B31").getValue());
+      }
+    }
+  }
+
+  if (yg) {
+    var yYr = parseInt(yg.getRange("I2").getValue(), 10) || 0;
+    if (yYr >= 2000 && yYr <= 2100) {
+      htSafeSetValue_(wsCalc.getRange(HT_V1_KEY_YEAR_CELL), yYr, false);
+      var gIdx = htBuildColIndex_(wsDb, 47, HT_N_GOALS_V1_DESK);
+      if (forceOverwrite || !gIdx.map[String(yYr)]) {
+        htSaveV1GoalsToDb_(wsDb, gIdx, yYr, yg.getRange("B6:F25").getValues());
+      }
+    }
+  }
+}
+
+function htHandleV1MonthlySwitch_(ss, ws) {
+  var wsCalc = ss.getSheetByName(HT_CALC_SHEET);
+  var wsDb = ss.getSheetByName(HT_DB_SHEET);
+  if (!wsCalc || !wsDb) return;
+
+  var sel = ws.getRange("B3:B5").getValues();
+  var oldKey = htKeyStr_(wsCalc.getRange(HT_V1_KEY_MONTH_CELL).getValue());
+  var newMo = HT_MONTHS[String(sel[0][0] || "").trim().toLowerCase()] || 0;
+  var newYr = parseInt(sel[2][0], 10) || 0;
+  if (newMo < 1 || newMo > 12 || newYr < 2000 || newYr > 2100) return;
+
+  var newKey = htPad4_(newYr) + "-" + htPad2_(newMo);
+  if (oldKey === newKey) return;
+
+  var curAll = ws.getRange("B17:AI36").getValues();
+  var mIdx = htBuildColIndex_(wsDb, 1, HT_N_HABITS_V1_DESK);
+  if (oldKey.length === 7 && oldKey.charAt(4) === "-") {
+    htSaveV1MonthToDb_(ss, wsDb, mIdx, oldKey, curAll);
+  }
+
+  var srcRow = mIdx.map[newKey] || 0;
+  var loadGrid = [];
+  var loadedFromDb = false;
+
+  if (srcRow > 0) {
+    loadedFromDb = true;
+    var srcBlock = wsDb.getRange(srcRow, 1, HT_N_HABITS_V1_DESK, 35).getValues();
+    var loadNames = [];
+    var loadGoals = [];
+    var hasAnyName = false;
+    for (var r = 0; r < HT_N_HABITS_V1_DESK; r++) {
+      var nm = srcBlock[r][2];
+      var gl = srcBlock[r][3];
+      if (String(nm || "").trim() !== "") hasAnyName = true;
+      loadNames.push([nm]);
+      loadGoals.push([gl]);
+      var rowOut = [];
+      for (var d = 0; d < 31; d++) rowOut.push(htIsChecked_(srcBlock[r][4 + d]));
+      loadGrid.push(rowOut);
+    }
+    if (hasAnyName) {
+      htSafeSetValues_(ws.getRange("B17:B36"), loadNames);
+      htSafeSetValues_(ws.getRange("AI17:AI36"), loadGoals);
+    }
+    htSafeSetValues_(ws.getRange("C17:AG36"), loadGrid);
+  } else {
+    for (var r2 = 0; r2 < HT_N_HABITS_V1_DESK; r2++) {
+      var blankRow = [];
+      for (var d2 = 0; d2 < 31; d2++) blankRow.push(false);
+      loadGrid.push(blankRow);
+    }
+    htSafeSetValues_(ws.getRange("C17:AG36"), loadGrid);
+  }
+
+  htSafeSetValue_(wsCalc.getRange(HT_V1_KEY_MONTH_CELL), newKey, true);
+  ss.toast("Đã lưu " + (oldKey || "tháng cũ") + " -> " + (loadedFromDb ? "mở tháng " + newKey : "tạo tháng mới " + newKey), "Đồng bộ Tháng", 3);
+}
+
+function htSaveV1MonthToDb_(ss, wsDb, mIdx, saveKey, curAll) {
+  var rawBlock = [];
+  for (var r = 0; r < HT_N_HABITS_V1_DESK; r++) {
+    var row = [saveKey, r + 1, curAll[r][0], curAll[r][33]];
+    for (var d = 0; d < 31; d++) row.push(htIsChecked_(curAll[r][1 + d]));
+    rawBlock.push(row);
+  }
+  var dstRow = mIdx.map[saveKey] || 0;
+  if (dstRow === 0) {
+    dstRow = mIdx.nextRow;
+    mIdx.map[saveKey] = dstRow;
+    mIdx.nextRow += HT_N_HABITS_V1_DESK;
+  }
+  wsDb.getRange(dstRow, 1, HT_N_HABITS_V1_DESK, 1).setNumberFormat("@");
+  wsDb.getRange(dstRow, 1, HT_N_HABITS_V1_DESK, 35).setValues(rawBlock);
+
+  var yr = parseInt(saveKey.substring(0, 4), 10);
+  var mo = parseInt(saveKey.substring(5, 7), 10);
+  var dimDays = new Date(yr, mo, 0).getDate();
+  var activeRows = [];
+  var totalDone = 0;
+  var totalGoal = 0;
+  var bestStreak = 0;
+  for (var i = 0; i < HT_N_HABITS_V1_DESK; i++) {
+    if (String(curAll[i][0] || "").trim() !== "") {
+      activeRows.push(i);
+      var gVal = Number(curAll[i][33]);
+      totalGoal += (gVal > 0) ? Math.min(gVal, dimDays) : dimDays;
+      var run = 0;
+      for (var k = 0; k < dimDays; k++) {
+        if (htIsChecked_(curAll[i][1 + k])) {
+          totalDone++;
+          run++;
+          if (run > bestStreak) bestStreak = run;
+        } else {
+          run = 0;
+        }
+      }
+    }
+  }
+  var grownDays = 0;
+  var perfectDays = 0;
+  var thr3 = htGetGrownThreshold_(ss);
+  if (activeRows.length > 0) {
+    for (var dayIdx = 0; dayIdx < dimDays; dayIdx++) {
+      var doneDay = 0;
+      for (var a = 0; a < activeRows.length; a++) {
+        if (htIsChecked_(curAll[activeRows[a]][1 + dayIdx])) doneDay++;
+      }
+      var pct = doneDay / activeRows.length;
+      if (pct >= thr3 - 1e-6) grownDays++;
+      if (pct >= 0.999) perfectDays++;
+    }
+  }
+  var overall = totalGoal > 0 ? Math.min(1, totalDone / totalGoal) : 0;
+  var sumIdx = htBuildColIndex_(wsDb, 37, 1);
+  var sRow = sumIdx.map[saveKey] || sumIdx.nextRow;
+  wsDb.getRange(sRow, 37).setNumberFormat("@");
+  wsDb.getRange(sRow, 37, 1, 9).setValues([[saveKey, yr, mo, totalDone, totalGoal, overall, grownDays, perfectDays, bestStreak]]);
+}
+
+function htSaveV1GoalsToDb_(wsDb, gIdx, saveYr, curYG) {
+  var ygBlock = [];
+  var gDone = 0;
+  var gTot = 0;
+  for (var r = 0; r < HT_N_GOALS_V1_DESK; r++) {
+    var chk = htIsChecked_(curYG[r][0]);
+    var gTxt = curYG[r][1];
+    if (String(gTxt || "").trim() !== "") {
+      gTot++;
+      if (chk) gDone++;
+    }
+    ygBlock.push([saveYr, r + 1, chk, gTxt, curYG[r][2], curYG[r][3], curYG[r][4]]);
+  }
+  var key = String(saveYr);
+  var dstR = gIdx.map[key] || gIdx.nextRow;
+  if (!gIdx.map[key]) {
+    gIdx.map[key] = dstR;
+    gIdx.nextRow += HT_N_GOALS_V1_DESK;
+  }
+  wsDb.getRange(dstR, 47, HT_N_GOALS_V1_DESK, 7).setValues(ygBlock);
+  var sIdx = htBuildColIndex_(wsDb, 55, 1);
+  var sR = sIdx.map[key] || sIdx.nextRow;
+  wsDb.getRange(sR, 55, 1, 3).setValues([[saveYr, gDone, gTot]]);
+}
+
+function htHandleV1YearlyGoalsSwitch_(ss, ws) {
+  var wsCalc = ss.getSheetByName(HT_CALC_SHEET);
+  var wsDb = ss.getSheetByName(HT_DB_SHEET);
+  if (!wsCalc || !wsDb) return;
+
+  var oldYr = parseInt(wsCalc.getRange(HT_V1_KEY_YEAR_CELL).getValue(), 10) || 0;
+  var newYr = parseInt(ws.getRange("I2").getValue(), 10) || 0;
+  if (newYr < 2000 || newYr > 2100 || oldYr === newYr) return;
+
+  var gIdx = htBuildColIndex_(wsDb, 47, HT_N_GOALS_V1_DESK);
+  if (oldYr >= 2000) {
+    htSaveV1GoalsToDb_(wsDb, gIdx, oldYr, ws.getRange("B6:F25").getValues());
+  }
+  var srcR = gIdx.map[String(newYr)] || 0;
+  var loadYG = [];
+  if (srcR > 0) {
+    var srcBlock = wsDb.getRange(srcR, 47, HT_N_GOALS_V1_DESK, 7).getValues();
+    for (var i = 0; i < HT_N_GOALS_V1_DESK; i++) {
+      loadYG.push([htIsChecked_(srcBlock[i][2]), srcBlock[i][3], srcBlock[i][4], srcBlock[i][5], srcBlock[i][6]]);
+    }
+  } else {
+    for (var j = 0; j < HT_N_GOALS_V1_DESK; j++) loadYG.push([false, "", "", "", ""]);
+  }
+  htSafeSetValues_(ws.getRange("B6:F25"), loadYG);
+  htSafeSetValue_(wsCalc.getRange(HT_V1_KEY_YEAR_CELL), newYr, false);
+  ss.toast("Đã lưu Mục tiêu năm " + oldYr + " -> " + (srcR > 0 ? "mở năm " + newYr : "tạo năm mới " + newYr), "Đồng bộ Năm", 3);
+}
+
+function htSaveV1DailyToDb_(wsDb, dtIdx, saveKey, curTasks, curNote) {
+  var block = [];
+  for (var r = 0; r < HT_N_TASKS_V1_DESK; r++) {
+    block.push([saveKey, r + 1, htIsChecked_(curTasks[r][0]), curTasks[r][1], curTasks[r][2], curTasks[r][3], curTasks[r][4], (r === 0 ? curNote : "")]);
+  }
+  var dstR = dtIdx.map[saveKey] || dtIdx.nextRow;
+  if (!dtIdx.map[saveKey]) {
+    dtIdx.map[saveKey] = dstR;
+    dtIdx.nextRow += HT_N_TASKS_V1_DESK;
+  }
+  wsDb.getRange(dstR, 59, HT_N_TASKS_V1_DESK, 1).setNumberFormat("@");
+  wsDb.getRange(dstR, 59, HT_N_TASKS_V1_DESK, 8).setValues(block);
+}
+
+function htHandleV1DailyTasksSwitch_(ss, ws) {
+  var wsCalc = ss.getSheetByName(HT_CALC_SHEET);
+  var wsDb = ss.getSheetByName(HT_DB_SHEET);
+  if (!wsCalc || !wsDb) return;
+
   var sel = ws.getRange("D5:F5").getValues()[0];
-  var oldKey = keyStr_(wsCalc.getRange(HT_KEY_DAILY_CELL).getValue());
+  var oldKey = htKeyStr_(wsCalc.getRange(HT_V1_KEY_DAILY_CELL).getValue());
   var newDay = parseInt(sel[0], 10) || 0;
   var newMo = HT_MONTHS[String(sel[1] || "").trim().toLowerCase()] || 0;
   var newYr = parseInt(sel[2], 10) || 0;
@@ -682,68 +952,60 @@ function handleDesktopDailyTasksSwitch_(ss, ws) {
   var maxDay = new Date(newYr, newMo, 0).getDate();
   if (newDay > maxDay) {
     newDay = maxDay;
-    ws.getRange("D5").setValue(newDay);
+    htSafeSetValue_(ws.getRange("D5"), newDay, false);
   }
-  var newKey = pad4_(newYr) + "-" + pad2_(newMo) + "-" + pad2_(newDay);
+  var newKey = htPad4_(newYr) + "-" + htPad2_(newMo) + "-" + htPad2_(newDay);
   if (oldKey === newKey) return;
 
-  var dtIdx = buildColIndex_(wsDb, 59, HT_N_TASKS_DESK);
+  var dtIdx = htBuildColIndex_(wsDb, 59, HT_N_TASKS_V1_DESK);
   if (oldKey.length === 10) {
-    saveDesktopDailyToDb_(wsDb, dtIdx, oldKey, ws.getRange("B9:F28").getValues(), ws.getRange("B31").getValue());
+    htSaveV1DailyToDb_(wsDb, dtIdx, oldKey, ws.getRange("B9:F28").getValues(), ws.getRange("B31").getValue());
   }
-
   var srcR = dtIdx.map[newKey] || 0;
   var loadTasks = [];
   var loadNote = "";
   if (srcR > 0) {
-    var srcArr = wsDb.getRange(srcR, 59, HT_N_TASKS_DESK, 8).getValues();
-    for (var i = 0; i < HT_N_TASKS_DESK; i++) {
-      loadTasks.push([isChecked_(srcArr[i][2]), srcArr[i][3], srcArr[i][4], srcArr[i][5], srcArr[i][6]]);
+    var srcArr = wsDb.getRange(srcR, 59, HT_N_TASKS_V1_DESK, 8).getValues();
+    for (var i = 0; i < HT_N_TASKS_V1_DESK; i++) {
+      loadTasks.push([htIsChecked_(srcArr[i][2]), srcArr[i][3], srcArr[i][4], srcArr[i][5], srcArr[i][6]]);
     }
     loadNote = srcArr[0][7];
   } else {
-    for (var j = 0; j < HT_N_TASKS_DESK; j++) {
-      loadTasks.push([false, "", "", "", ""]);
-    }
+    for (var j = 0; j < HT_N_TASKS_V1_DESK; j++) loadTasks.push([false, "", "", "", ""]);
   }
-  ws.getRange("B9:F28").setValues(loadTasks);
-  ws.getRange("B31").setValue(loadNote);
-  wsCalc.getRange(HT_KEY_DAILY_CELL).setNumberFormat("@").setValue(newKey);
-
-  ss.toast(
-    "Đã lưu ngày " + (oldKey || "cũ") + " → " + (srcR > 0 ? "mở ngày " + newKey : "ngày mới trống " + newKey) + "!",
-    "📝 Nhiệm Vụ Ngày",
-    3
-  );
+  htSafeSetValues_(ws.getRange("B9:F28"), loadTasks);
+  htSafeSetValue_(ws.getRange("B31"), loadNote, false);
+  htSafeSetValue_(wsCalc.getRange(HT_V1_KEY_DAILY_CELL), newKey, true);
+  ss.toast("Đã lưu ngày " + (oldKey || "cũ") + " -> " + (srcR > 0 ? "mở ngày " + newKey : "tạo ngày mới " + newKey), "Nhiệm Vụ Ngày", 3);
 }
 
 // ============================================================================
-//  MOBILE PORTRAIT PERSISTENCE ENGINE (YYYY-MM-W# & YYYY — BATCHED O(1))
+//  MOBILE PORTRAIT PERSISTENCE ENGINE (CẢ V2 #121-#130 & V1 #01-#120)
 // ============================================================================
-function parseWeekNum_(raw) {
+function htParseWeekNum_(raw) {
   var m = String(raw || "").match(/(\d+)/);
   return m ? parseInt(m[1], 10) : 0;
 }
 
-function handleMobileWeekSwitch_(ss, ws) {
+function htHandleMobileWeekSwitch_(ss, ws) {
   var wsCalc = ss.getSheetByName(HT_CALC_SHEET);
   var wsDb = ss.getSheetByName(HT_DB_SHEET);
   if (!wsCalc || !wsDb) return;
 
   var sel = ws.getRange("B5:F5").getValues()[0];
-  var oldKey = keyStr_(wsCalc.getRange("E14").getValue());
+  var oldKey = htKeyStr_(wsCalc.getRange("E14").getValue());
   var newMo = HT_MONTHS[String(sel[0] || "").trim().toLowerCase()] || 0;
   var newYr = parseInt(sel[1], 10) || 0;
-  var newWk = parseWeekNum_(sel[4]);
+  var newWk = htParseWeekNum_(sel[4]);
   if (newMo < 1 || newMo > 12 || newYr < 2000 || newYr > 2100 || newWk < 1 || newWk > 5) return;
 
-  var newKey = pad4_(newYr) + "-" + pad2_(newMo) + "-W" + newWk;
+  var newKey = htPad4_(newYr) + "-" + htPad2_(newMo) + "-W" + newWk;
   if (oldKey === newKey) return;
 
-  var wkIdx = buildColIndex_(wsDb, 1, HT_N_HABITS_MOB);
+  var wkIdx = htBuildColIndex_(wsDb, 1, HT_N_HABITS_MOB);
   var curAll = ws.getRange("B21:I35").getValues();
   if (oldKey.indexOf("-W") !== -1) {
-    saveMobileWeekToDb_(ss, wsDb, wkIdx, oldKey, curAll);
+    htSaveMobileWeekToDb_(ss, wsDb, wkIdx, oldKey, curAll);
   }
 
   var srcRow = wkIdx.map[newKey] || 0;
@@ -752,34 +1014,30 @@ function handleMobileWeekSwitch_(ss, ws) {
     var srcBlock = wsDb.getRange(srcRow, 1, HT_N_HABITS_MOB, 10).getValues();
     var loadNames = [];
     var hasAny = false;
-    var namesChanged = false;
     for (var r = 0; r < HT_N_HABITS_MOB; r++) {
       var nm = srcBlock[r][2];
       if (String(nm || "").trim() !== "") hasAny = true;
-      if (String(curAll[r][0] || "") !== String(nm || "")) namesChanged = true;
       loadNames.push([nm]);
       var rowOut = [];
-      for (var d = 0; d < 7; d++) rowOut.push(isChecked_(srcBlock[r][3 + d]));
+      for (var d = 0; d < 7; d++) rowOut.push(htIsChecked_(srcBlock[r][3 + d]));
       loadGrid.push(rowOut);
     }
-    if (hasAny && namesChanged) ws.getRange("B21:B35").setValues(loadNames);
-    ws.getRange("C21:I35").setValues(loadGrid);
+    if (hasAny) htSafeSetValues_(ws.getRange("B21:B35"), loadNames);
+    htSafeSetValues_(ws.getRange("C21:I35"), loadGrid);
   } else {
-    for (var r2 = 0; r2 < HT_N_HABITS_MOB; r2++) {
-      loadGrid.push([false, false, false, false, false, false, false]);
-    }
-    ws.getRange("C21:I35").setValues(loadGrid);
+    for (var r2 = 0; r2 < HT_N_HABITS_MOB; r2++) loadGrid.push([false, false, false, false, false, false, false]);
+    htSafeSetValues_(ws.getRange("C21:I35"), loadGrid);
   }
 
-  wsCalc.getRange("E14").setValue(newKey);
-  ss.toast("Đã lưu " + oldKey + " → mở " + newKey + "!", "📱 Tuần Này", 3);
+  htSafeSetValue_(wsCalc.getRange("E14"), newKey, true);
+  ss.toast("Đã lưu " + oldKey + " -> mở " + newKey, "Tuần Này", 3);
 }
 
-function saveMobileWeekToDb_(ss, wsDb, wkIdx, saveKey, curAll) {
+function htSaveMobileWeekToDb_(ss, wsDb, wkIdx, saveKey, curAll) {
   var rawBlock = [];
   for (var r = 0; r < HT_N_HABITS_MOB; r++) {
     var row = [saveKey, r + 1, curAll[r][0]];
-    for (var d = 0; d < 7; d++) row.push(isChecked_(curAll[r][1 + d]));
+    for (var d = 0; d < 7; d++) row.push(htIsChecked_(curAll[r][1 + d]));
     rawBlock.push(row);
   }
   var dstRow = wkIdx.map[saveKey] || 0;
@@ -811,7 +1069,7 @@ function saveMobileWeekToDb_(ss, wsDb, wkIdx, saveKey, curAll) {
       activeRows.push(i);
       var run = 0;
       for (var k = 0; k < activeCols.length; k++) {
-        if (isChecked_(curAll[i][1 + activeCols[k]])) {
+        if (htIsChecked_(curAll[i][1 + activeCols[k]])) {
           completed++;
           run++;
           if (run > bestStreak) bestStreak = run;
@@ -825,13 +1083,13 @@ function saveMobileWeekToDb_(ss, wsDb, wkIdx, saveKey, curAll) {
   var target = activeRows.length * activeCols.length;
   var grown = 0;
   var perfect = 0;
-  var thr3 = getGrownThreshold_(ss);
+  var thr3 = htGetGrownThreshold_(ss);
   if (activeRows.length > 0) {
     for (var cIdx = 0; cIdx < activeCols.length; cIdx++) {
       var colD = activeCols[cIdx];
       var dCnt = 0;
       for (var a = 0; a < activeRows.length; a++) {
-        if (isChecked_(curAll[activeRows[a]][1 + colD])) dCnt++;
+        if (htIsChecked_(curAll[activeRows[a]][1 + colD])) dCnt++;
       }
       var pct = dCnt / activeRows.length;
       if (pct >= thr3 - 1e-6) grown++;
@@ -839,12 +1097,37 @@ function saveMobileWeekToDb_(ss, wsDb, wkIdx, saveKey, curAll) {
     }
   }
 
-  var sumIdx = buildColIndex_(wsDb, 13, 1);
+  var sumIdx = htBuildColIndex_(wsDb, 13, 1);
   var sRow = sumIdx.map[saveKey] || sumIdx.nextRow;
   wsDb.getRange(sRow, 13, 1, 9).setValues([[saveKey, yr, mo, wk, completed, target, grown, perfect, bestStreak]]);
 }
 
-function handleMobileGoalsSwitch_(ss, ws) {
+function htSaveMobileGoalsToDb_(wsDb, gIdx, saveYr, curBC) {
+  var block = [];
+  var gDone = 0;
+  var gTot = 0;
+  for (var r = 0; r < HT_N_GOALS_MOB; r++) {
+    var cVal = htIsChecked_(curBC[r][0]);
+    var tVal = curBC[r][1];
+    if (String(tVal || "").trim() !== "") {
+      gTot++;
+      if (cVal) gDone++;
+    }
+    block.push([saveYr, r + 1, cVal, tVal]);
+  }
+  var key = String(saveYr);
+  var dstR = gIdx.map[key] || gIdx.nextRow;
+  if (!gIdx.map[key]) {
+    gIdx.map[key] = dstR;
+    gIdx.nextRow += HT_N_GOALS_MOB;
+  }
+  wsDb.getRange(dstR, 23, HT_N_GOALS_MOB, 4).setValues(block);
+  var sIdx = htBuildColIndex_(wsDb, 28, 1);
+  var sR = sIdx.map[key] || sIdx.nextRow;
+  wsDb.getRange(sR, 28, 1, 3).setValues([[saveYr, gDone, gTot]]);
+}
+
+function htHandleMobileGoalsSwitch_(ss, ws) {
   var wsCalc = ss.getSheetByName(HT_CALC_SHEET);
   var wsDb = ss.getSheetByName(HT_DB_SHEET);
   if (!wsCalc || !wsDb) return;
@@ -853,52 +1136,45 @@ function handleMobileGoalsSwitch_(ss, ws) {
   var newYr = parseInt(ws.getRange("E3").getValue(), 10) || 0;
   if (newYr < 2000 || newYr > 2100 || oldYr === newYr) return;
 
-  var gIdx = buildColIndex_(wsDb, 23, HT_N_GOALS_MOB);
+  var gIdx = htBuildColIndex_(wsDb, 23, HT_N_GOALS_MOB);
   if (oldYr >= 2000) {
-    var curBC = ws.getRange("B11:C22").getValues();
-    var block = [];
-    var gDone = 0;
-    var gTot = 0;
-    for (var r = 0; r < HT_N_GOALS_MOB; r++) {
-      var cVal = isChecked_(curBC[r][0]);
-      var tVal = curBC[r][1];
-      if (String(tVal || "").trim() !== "") {
-        gTot++;
-        if (cVal) gDone++;
-      }
-      block.push([oldYr, r + 1, cVal, tVal]);
-    }
-    var oldKey = String(oldYr);
-    var dstR = gIdx.map[oldKey] || gIdx.nextRow;
-    wsDb.getRange(dstR, 23, HT_N_GOALS_MOB, 4).setValues(block);
-
-    var sIdx = buildColIndex_(wsDb, 28, 1);
-    var sR = sIdx.map[oldKey] || sIdx.nextRow;
-    wsDb.getRange(sR, 28, 1, 3).setValues([[oldYr, gDone, gTot]]);
+    htSaveMobileGoalsToDb_(wsDb, gIdx, oldYr, ws.getRange("B11:C22").getValues());
   }
 
   var srcR = gIdx.map[String(newYr)] || 0;
   var loadBC = [];
   if (srcR > 0) {
     var srcBlock = wsDb.getRange(srcR, 23, HT_N_GOALS_MOB, 4).getValues();
-    for (var i = 0; i < HT_N_GOALS_MOB; i++) {
-      loadBC.push([isChecked_(srcBlock[i][2]), srcBlock[i][3]]);
-    }
+    for (var i = 0; i < HT_N_GOALS_MOB; i++) loadBC.push([htIsChecked_(srcBlock[i][2]), srcBlock[i][3]]);
   } else {
     for (var j = 0; j < HT_N_GOALS_MOB; j++) loadBC.push([false, ""]);
   }
-  ws.getRange("B11:C22").setValues(loadBC);
-  wsCalc.getRange("E15").setValue(newYr);
-  ss.toast("Đã lưu Mục tiêu " + oldYr + " → mở " + newYr + "!", "🎯 Mục Tiêu", 3);
+  htSafeSetValues_(ws.getRange("B11:C22"), loadBC);
+  htSafeSetValue_(wsCalc.getRange("E15"), newYr, false);
+  ss.toast("Đã lưu Mục tiêu " + oldYr + " -> mở " + newYr, "Mục Tiêu Năm", 3);
 }
 
-function handleMobileDailyTasksSwitch_(ss, ws) {
+function htSaveMobileDailyToDb_(wsDb, dtIdx, saveKey, curAll, curNote) {
+  var block = [];
+  for (var r = 0; r < HT_N_TASKS_MOB; r++) {
+    block.push([saveKey, r + 1, htIsChecked_(curAll[r][0]), curAll[r][1], curAll[r][5], (r === 0 ? curNote : "")]);
+  }
+  var dstR = dtIdx.map[saveKey] || dtIdx.nextRow;
+  if (!dtIdx.map[saveKey]) {
+    dtIdx.map[saveKey] = dstR;
+    dtIdx.nextRow += HT_N_TASKS_MOB;
+  }
+  wsDb.getRange(dstR, 32, HT_N_TASKS_MOB, 1).setNumberFormat("@");
+  wsDb.getRange(dstR, 32, HT_N_TASKS_MOB, 6).setValues(block);
+}
+
+function htHandleMobileDailyTasksSwitch_(ss, ws) {
   var wsCalc = ss.getSheetByName(HT_CALC_SHEET);
   var wsDb = ss.getSheetByName(HT_DB_SHEET);
   if (!wsCalc || !wsDb) return;
 
   var sel = ws.getRange("B5:G5").getValues()[0];
-  var oldKey = keyStr_(wsCalc.getRange("E29").getValue());
+  var oldKey = htKeyStr_(wsCalc.getRange("E29").getValue());
   var newDay = parseInt(sel[0], 10) || 0;
   var newMo = HT_MONTHS[String(sel[1] || "").trim().toLowerCase()] || 0;
   var newYr = parseInt(sel[5], 10) || 0;
@@ -907,26 +1183,14 @@ function handleMobileDailyTasksSwitch_(ss, ws) {
   var maxDay = new Date(newYr, newMo, 0).getDate();
   if (newDay > maxDay) {
     newDay = maxDay;
-    ws.getRange("B5").setValue(newDay);
+    htSafeSetValue_(ws.getRange("B5"), newDay, false);
   }
-  var newKey = pad4_(newYr) + "-" + pad2_(newMo) + "-" + pad2_(newDay);
+  var newKey = htPad4_(newYr) + "-" + htPad2_(newMo) + "-" + htPad2_(newDay);
   if (oldKey === newKey) return;
 
-  var dtIdx = buildColIndex_(wsDb, 32, HT_N_TASKS_MOB);
+  var dtIdx = htBuildColIndex_(wsDb, 32, HT_N_TASKS_MOB);
   if (oldKey.length === 10) {
-    var curAll = ws.getRange("B16:G30").getValues();
-    var curNote = ws.getRange("B33").getValue();
-    var block = [];
-    for (var r = 0; r < HT_N_TASKS_MOB; r++) {
-      block.push([oldKey, r + 1, isChecked_(curAll[r][0]), curAll[r][1], curAll[r][5], (r === 0 ? curNote : "")]);
-    }
-    var dstR = dtIdx.map[oldKey] || dtIdx.nextRow;
-    if (!dtIdx.map[oldKey]) {
-      dtIdx.map[oldKey] = dstR;
-      dtIdx.nextRow += HT_N_TASKS_MOB;
-    }
-    wsDb.getRange(dstR, 32, HT_N_TASKS_MOB, 1).setNumberFormat("@");
-    wsDb.getRange(dstR, 32, HT_N_TASKS_MOB, 6).setValues(block);
+    htSaveMobileDailyToDb_(wsDb, dtIdx, oldKey, ws.getRange("B16:G30").getValues(), ws.getRange("B33").getValue());
   }
 
   var srcR = dtIdx.map[newKey] || 0;
@@ -936,7 +1200,7 @@ function handleMobileDailyTasksSwitch_(ss, ws) {
   if (srcR > 0) {
     var srcArr = wsDb.getRange(srcR, 32, HT_N_TASKS_MOB, 6).getValues();
     for (var i = 0; i < HT_N_TASKS_MOB; i++) {
-      loadBC.push([isChecked_(srcArr[i][2]), srcArr[i][3]]);
+      loadBC.push([htIsChecked_(srcArr[i][2]), srcArr[i][3]]);
       loadPr.push([srcArr[i][4]]);
     }
     loadNote = srcArr[0][5];
@@ -946,17 +1210,128 @@ function handleMobileDailyTasksSwitch_(ss, ws) {
       loadPr.push([""]);
     }
   }
-  ws.getRange("B16:C30").setValues(loadBC);
-  ws.getRange("G16:G30").setValues(loadPr);
-  ws.getRange("B33").setValue(loadNote);
-  wsCalc.getRange("E29").setNumberFormat("@").setValue(newKey);
-  ss.toast("Đã lưu ngày " + oldKey + " → mở " + newKey + "!", "📝 Việc Hôm Nay", 3);
+  htSafeSetValues_(ws.getRange("B16:C30"), loadBC);
+  htSafeSetValues_(ws.getRange("G16:G30"), loadPr);
+  htSafeSetValue_(ws.getRange("B33"), loadNote, false);
+  htSafeSetValue_(wsCalc.getRange("E29"), newKey, true);
+  ss.toast("Đã lưu ngày " + oldKey + " -> mở " + newKey, "Việc Hôm Nay", 3);
 }
 
 // ============================================================================
-//  SHARED HELPERS
+//  TIỆN ÍCH AN TOÀN (CHỐNG ĐỤNG CÔNG THỨC, LOCKSERVICE 3000ms, INDEX O(1))
 // ============================================================================
-function findSheetContaining_(ss, substr) {
+function htWithDocLock_(fn) {
+  var lock = LockService.getDocumentLock();
+  if (!lock.tryLock(HT_LOCK_WAIT_MS)) return;
+  try {
+    fn();
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/**
+ * Chỉ ghi vào ô KHÔNG có công thức — bảo vệ 100% ô công thức không bao giờ bị ghi đè!
+ */
+function htSafeSetValue_(cellRange, val, asText) {
+  var f = cellRange.getFormula();
+  if (f && f.charAt(0) === "=") return;
+  if (asText) cellRange.setNumberFormat("@");
+  cellRange.setValue(val);
+}
+
+function htSafeSetValues_(range, values2d) {
+  var formulas = range.getFormulas();
+  var out = [];
+  for (var r = 0; r < values2d.length; r++) {
+    var row = [];
+    for (var c = 0; c < values2d[r].length; c++) {
+      var f = (formulas[r] && formulas[r][c]) ? formulas[r][c] : "";
+      row.push((f && f.charAt(0) === "=") ? f : values2d[r][c]);
+    }
+    out.push(row);
+  }
+  range.setValues(out);
+}
+
+function htPolishVisibleSheets_(ss, preserveEditorialFonts) {
+  var sheets = ss.getSheets();
+  for (var i = 0; i < sheets.length; i++) {
+    var sh = sheets[i];
+    var nm = sh.getName();
+    if (nm === HT_CALC_SHEET || nm === HT_DB_SHEET || nm === HT_ASSETS_SHEET) {
+      if (!sh.isSheetHidden()) sh.hideSheet();
+      continue;
+    }
+    sh.setHiddenGridlines(true);
+    if (!preserveEditorialFonts) {
+      var dr = sh.getDataRange();
+      if (dr.getNumRows() > 0 && dr.getNumColumns() > 0) {
+        dr.setFontFamily(HT_FONT_FAMILY);
+      }
+    }
+  }
+}
+
+function htApplyPastelCheckboxes_(rng, accent, fontSize) {
+  var vals = rng.getValues();
+  rng.insertCheckboxes()
+    .setValues(vals)
+    .setFontColor(accent)
+    .setHorizontalAlignment("center")
+    .setVerticalAlignment("middle");
+  if (fontSize) rng.setFontSize(fontSize);
+}
+
+function htApplyWeeklyCheckboxes_(sheet, fullA1, weekRanges, sampleCells, fallbackAccent, fontSize) {
+  var gridRng = sheet.getRange(fullA1);
+  var allVals = gridRng.getValues();
+  gridRng.insertCheckboxes()
+    .setHorizontalAlignment("center")
+    .setVerticalAlignment("middle")
+    .setFontSize(fontSize || 10);
+
+  for (var w = 0; w < weekRanges.length; w++) {
+    var wkColor = sheet.getRange(sampleCells[w]).getFontColor();
+    if (!wkColor || wkColor === "#000000" || wkColor.toLowerCase() === "#ffffff") {
+      wkColor = fallbackAccent;
+    }
+    sheet.getRange(weekRanges[w]).setFontColor(wkColor);
+  }
+  gridRng.setValues(allVals);
+}
+
+function htCleanDuplicateOnEditTriggers_() {
+  try {
+    var triggers = ScriptApp.getProjectTriggers();
+    for (var i = 0; i < triggers.length; i++) {
+      if (triggers[i].getHandlerFunction() === "onEdit") {
+        ScriptApp.deleteTrigger(triggers[i]);
+      }
+    }
+  } catch (err) {}
+}
+
+function htBuildColIndex_(wsDb, keyCol, blockSize) {
+  var maxR = wsDb.getLastRow();
+  var map = Object.create(null);
+  if (maxR < 2) return { map: map, nextRow: 2 };
+
+  var vals = wsDb.getRange(2, keyCol, maxR - 1, 1).getValues();
+  var lastNonEmpty = 1;
+  for (var i = 0; i < vals.length; i++) {
+    var k = htKeyStr_(vals[i][0]);
+    if (k !== "") {
+      lastNonEmpty = i + 2;
+      if (i % blockSize === 0 && map[k] === undefined) {
+        map[k] = i + 2;
+      }
+    }
+  }
+  return { map: map, nextRow: lastNonEmpty + 1 };
+}
+
+function htFindSheetContaining_(ss, substr) {
   var sheets = ss.getSheets();
   for (var i = 0; i < sheets.length; i++) {
     if (sheets[i].getName().indexOf(substr) !== -1) return sheets[i];
@@ -964,7 +1339,7 @@ function findSheetContaining_(ss, substr) {
   return null;
 }
 
-function findDesktopTrackerSheet_(ss) {
+function htFindV1DesktopTrackerSheet_(ss) {
   var sheets = ss.getSheets();
   for (var i = 0; i < sheets.length; i++) {
     var n = sheets[i].getName();
@@ -972,6 +1347,7 @@ function findDesktopTrackerSheet_(ss) {
         n.indexOf("Hướng Dẫn") === -1 &&
         n.indexOf("Nhiệm Vụ Ngày") === -1 &&
         n.indexOf("Yearly Goals") === -1 &&
+        n.indexOf("Yearly Heatmap") === -1 &&
         n.indexOf("Tổng Kết") === -1) {
       return sheets[i];
     }
@@ -979,7 +1355,7 @@ function findDesktopTrackerSheet_(ss) {
   return null;
 }
 
-function getGrownThreshold_(ss) {
+function htGetGrownThreshold_(ss) {
   try {
     var nr = ss.getRangeByName("CFG_THR_3");
     if (nr) {
@@ -990,21 +1366,21 @@ function getGrownThreshold_(ss) {
   return 0.75;
 }
 
-function isChecked_(v) {
+function htIsChecked_(v) {
   return v === true || String(v).toUpperCase() === "TRUE" || String(v).trim() === "✓";
 }
 
-function keyStr_(v) {
+function htKeyStr_(v) {
   if (v instanceof Date) {
-    return pad4_(v.getFullYear()) + "-" + pad2_(v.getMonth() + 1) + "-" + pad2_(v.getDate());
+    return htPad4_(v.getFullYear()) + "-" + htPad2_(v.getMonth() + 1) + "-" + htPad2_(v.getDate());
   }
   return String(v || "").trim();
 }
 
-function pad2_(n) { return (n < 10 ? "0" : "") + n; }
-function pad4_(n) { return String(n); }
+function htPad2_(n) { return (n < 10 ? "0" : "") + n; }
+function htPad4_(n) { return String(n); }
 
-function colToLetter_(col) {
+function htColToLetter_(col) {
   var s = "";
   while (col > 0) {
     var rem = (col - 1) % 26;
@@ -1014,7 +1390,7 @@ function colToLetter_(col) {
   return s;
 }
 
-function convertBooleanCellsInRange_(sheet, a1Range, accent) {
+function htConvertBoolCellsInRange_(sheet, a1Range, accent) {
   var rng = sheet.getRange(a1Range);
   var vals = rng.getValues();
   var r0 = rng.getRow();
@@ -1023,23 +1399,16 @@ function convertBooleanCellsInRange_(sheet, a1Range, accent) {
   for (var r = 0; r < vals.length; r++) {
     for (var c = 0; c < vals[r].length; c++) {
       if (typeof vals[r][c] === "boolean") {
-        a1List.push(colToLetter_(c0 + c) + (r0 + r));
+        a1List.push(htColToLetter_(c0 + c) + (r0 + r));
       }
     }
   }
   if (a1List.length === 0) return;
-  var rl = sheet.getRangeList(a1List);
-  rl.insertCheckboxes()
+  sheet.getRangeList(a1List)
+    .insertCheckboxes()
     .setFontColor(accent)
     .setFontSize(10)
     .setHorizontalAlignment("center")
     .setVerticalAlignment("middle");
   rng.setValues(vals);
-}
-
-function onOpen() {
-  SpreadsheetApp.getUi()
-    .createMenu("⚡ Habit & Vocab Tracker v4.3 Turbo")
-    .addItem("☑️ Bật Checkbox, Font Đẹp & Lưu 0ms (1-Click)", "setupHabitTracker")
-    .addToUi();
 }
