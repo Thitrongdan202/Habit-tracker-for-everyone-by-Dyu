@@ -157,25 +157,77 @@ def _scan_formula_errors(wb, allow_gs_image_name: bool = False) -> list[str]:
 
 
 def audit_xml_20(targets: list[EditorialAnimal]) -> int:
-    print("=== 1. STATIC OOXML CHECK (Cloud + Mobile: 0 _xludf.IMAGE, Editorial Sprite URLs) ===", flush=True)
+    import xml.etree.ElementTree as ET
+    ns = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
+    print("=== 1. STATIC OOXML CHECK (40/40: 0 Georgia, 0 _xludf.IMAGE, 0 Bold on 30 non-Pro, Quoted '_Assets' + IFERROR) ===", flush=True)
     bad = 0
     for a in targets:
-        for tag, p in (("gsheets", GS_DIR / f"{a.stem}.xlsx"), ("mobile", MOB_DIR / f"{a.stem}_Mobile.xlsx")):
+        files_4 = (
+            ("pro",     PRO_DIR / f"{a.stem}_Pro.xlsm"),
+            ("offline", OFF_DIR / f"{a.stem}.xlsx"),
+            ("gsheets", GS_DIR / f"{a.stem}.xlsx"),
+            ("mobile",  MOB_DIR / f"{a.stem}_Mobile.xlsx"),
+        )
+        for tag, p in files_4:
             if not p.exists():
                 print(f"  ✗ MISSING: {p}", flush=True); bad += 1; continue
             with zipfile.ZipFile(p, "r") as z:
-                bad_img, found_url = 0, False
+                georgia_hits = 0
+                bad_img = 0
+                found_url = False
+                has_iferr_idx = False
+                unquoted_assets = 0
+                bold_non_pro = 0
+                chart_bold = 0
                 for nm in z.namelist():
-                    if nm.startswith("xl/worksheets/") and nm.endswith(".xml"):
-                        txt = z.read(nm).decode("utf-8", errors="ignore")
+                    if not nm.endswith(".xml"):
+                        continue
+                    txt = z.read(nm).decode("utf-8", errors="ignore")
+                    if "Georgia" in txt:
+                        georgia_hits += 1
+                    if tag in ("gsheets", "mobile") and nm.startswith("xl/worksheets/"):
                         if "_xludf.IMAGE(" in txt or "_xlfn.IMAGE(" in txt:
                             bad_img += 1
                         if f"editorial_animals_121_130/{a.folder}/sprites/stage_0.png" in txt:
                             found_url = True
-                if bad_img or not found_url:
-                    print(f"  ✗ [{tag}] {p.name}: bad_img={bad_img}, url={found_url}", flush=True); bad += 1
+                        if "IFERROR(INDEX('_Assets'!" in txt:
+                            has_iferr_idx = True
+                        import re
+                        if re.search(r"(?<!')_Assets!", txt):
+                            unquoted_assets += 1
+                    if tag != "pro" and nm == "xl/styles.xml":
+                        sxml = ET.fromstring(txt)
+                        for f_el in sxml.findall(".//m:fonts/m:font", ns):
+                            if f_el.find("m:b", ns) is not None:
+                                bold_non_pro += 1
+                    if tag != "pro" and nm.startswith("xl/charts/"):
+                        if 'b="1"' in txt:
+                            chart_bold += 1
+
+                errs_xml = []
+                if georgia_hits:
+                    errs_xml.append(f"Georgia={georgia_hits}")
+                if tag in ("gsheets", "mobile"):
+                    if bad_img:
+                        errs_xml.append(f"xludf={bad_img}")
+                    if not found_url:
+                        errs_xml.append("missing_url")
+                    if not has_iferr_idx:
+                        errs_xml.append("missing_IFERROR_INDEX")
+                    if unquoted_assets:
+                        errs_xml.append(f"unquoted_Assets={unquoted_assets}")
+                if tag != "pro":
+                    if bold_non_pro:
+                        errs_xml.append(f"bold_fonts={bold_non_pro}")
+                    if chart_bold:
+                        errs_xml.append(f"chart_bold={chart_bold}")
+
+                if errs_xml:
+                    print(f"  ✗ [{tag:7s}] {p.name}: {', '.join(errs_xml)}", flush=True); bad += 1
+                elif tag in ("gsheets", "mobile"):
+                    print(f"  ✓ [{tag:7s}] {p.name}: 0 Georgia, 0 Bold, 0 _xludf.IMAGE, IFERROR(INDEX('_Assets'!)) OK", flush=True)
                 else:
-                    print(f"  ✓ [{tag:7s}] {p.name}: 0 _xludf.IMAGE, sprites URL OK", flush=True)
+                    print(f"  ✓ [{tag:7s}] {p.name}: 0 Georgia{', 0 Bold' if tag == 'offline' else ''} OK", flush=True)
     return bad
 
 
@@ -341,23 +393,30 @@ def audit_com_40(targets: list[EditorialAnimal], tmp_dir: Path) -> tuple[int, li
                         errs = _scan_formula_errors(wb, allow_gs_image_name=(ed in ("GSHEETS", "MOBILE")))
                         ok = (len(errs) == 0)
                         extra = ""
-                        if ed == "OFFLINE":
-                            cbs = (
-                                wb.Worksheets(SH_STUDIO).CheckBoxes().Count,
-                                wb.Worksheets(SH_TASKS).CheckBoxes().Count,
-                                wb.Worksheets(SH_GOALS).CheckBoxes().Count,
-                            )
+                        if ed in ("OFFLINE", "GSHEETS"):
+                            ws_st = wb.Worksheets(SH_STUDIO)
+                            col_b_w = float(ws_st.Columns(2).ColumnWidth)
+                            col_b_wrap = bool(ws_st.Range("B18").WrapText)
+                            cd_wrap = bool(ws_st.Range("C9").WrapText)
+                            r_aud_right = float(ws_st.Range("B3:L7").Left) + float(ws_st.Range("B3:L7").Width)
+                            r_cd_right = float(ws_st.Range("B9:L10").Left) + float(ws_st.Range("B9:L10").Width)
+                            flush_ok = (abs(r_aud_right - r_cd_right) < 0.15) and (ws_st.Range("M9").Value in (None, "")) and cd_wrap
                             hm = int(round(float(xl.WorksheetFunction.CountIf(wb.Worksheets(SH_HEATMAP).Range("C13:AG24"), ">0"))))
-                            with zipfile.ZipFile(src, "r") as z:
-                                has_vba = any("vbaProject.bin" in n for n in z.namelist())
-                            extra = f" cbs={cbs} HM={hm} vba={has_vba}"
-                            if cbs != (496, 16, 15) or hm < 60 or has_vba:
-                                ok = False
-                        elif ed == "GSHEETS":
-                            hm = int(round(float(xl.WorksheetFunction.CountIf(wb.Worksheets(SH_HEATMAP).Range("C13:AG24"), ">0"))))
-                            extra = f" HM={hm}"
-                            if hm < 60:
-                                ok = False
+                            if ed == "OFFLINE":
+                                cbs = (
+                                    ws_st.CheckBoxes().Count,
+                                    wb.Worksheets(SH_TASKS).CheckBoxes().Count,
+                                    wb.Worksheets(SH_GOALS).CheckBoxes().Count,
+                                )
+                                with zipfile.ZipFile(src, "r") as z:
+                                    has_vba = any("vbaProject.bin" in n for n in z.namelist())
+                                extra = f" cbs={cbs} HM={hm} colB={col_b_w:.1f}/wrap={col_b_wrap} cdFlush={flush_ok} vba={has_vba}"
+                                if cbs != (496, 16, 15) or hm < 60 or has_vba or col_b_w < 50.0 or not col_b_wrap or not flush_ok:
+                                    ok = False
+                            else:
+                                extra = f" HM={hm} colB={col_b_w:.1f}/wrap={col_b_wrap} cdFlush={flush_ok}"
+                                if hm < 60 or col_b_w < 50.0 or not col_b_wrap or not flush_ok:
+                                    ok = False
                         print(f"  {'✓ PASS' if ok else '✗ FAIL'} [{ed:7s}] {src.name} | errs={len(errs)}{extra}", flush=True)
                         if not ok:
                             failures.append(f"{ed} {src.name} errs={errs[:3]}{extra}")

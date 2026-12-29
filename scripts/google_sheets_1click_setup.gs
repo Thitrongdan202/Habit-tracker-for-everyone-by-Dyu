@@ -285,10 +285,11 @@ function htSetupV2Desktop_(ss) {
   }
 
   htInitV2DesktopSnapshot_(ss, wsSt, wsTk, wsGl, false);
+  var baked = htBakeAssetsAsCellImages_(ss);
   htCleanDuplicateOnEditTriggers_();
   SpreadsheetApp.flush();
   ss.toast(
-    "Đã bật Checkbox pastel (" + converted + " bảng), ẩn lưới & sẵn sàng lưu tự động đa tháng/ngày cho Version 2!",
+    "Đã bật Checkbox pastel (" + converted + " bảng), nướng " + baked + " ảnh CellImage & bật lưu tự động cho Version 2!",
     "Habit Studio V2 — Sẵn sàng",
     6
   );
@@ -314,10 +315,11 @@ function htSetupMobilePortrait_(ss) {
     converted++;
   }
 
+  var baked = htBakeAssetsAsCellImages_(ss);
   htCleanDuplicateOnEditTriggers_();
   SpreadsheetApp.flush();
   ss.toast(
-    "Đã bật Checkbox pastel (" + converted + " bảng) & ẩn lưới cho bản Mobile Portrait!",
+    "Đã bật Checkbox pastel (" + converted + " bảng), nướng " + baked + " ảnh CellImage & ẩn lưới cho bản Mobile!",
     "Habit Tracker Mobile — Sẵn sàng",
     6
   );
@@ -396,9 +398,10 @@ function htSetupV1Desktop_(ss) {
   }
 
   htInitV1DesktopSnapshot_(ss, tracker, dt, yg, false);
+  var bakedV1 = htBakeAssetsAsCellImages_(ss);
   htCleanDuplicateOnEditTriggers_();
   SpreadsheetApp.flush();
-  ss.toast("Đã bật Checkbox Pastel (" + converted + " bảng), font Be Vietnam Pro & lưu tự động _Database!", "Habit Tracker — Sẵn sàng", 6);
+  ss.toast("Đã bật Checkbox Pastel (" + converted + " bảng), nướng " + bakedV1 + " ảnh CellImage & lưu tự động _Database!", "Habit Tracker — Sẵn sàng", 6);
 }
 
 // ============================================================================
@@ -1411,4 +1414,80 @@ function htConvertBoolCellsInRange_(sheet, a1Range, accent) {
     .setHorizontalAlignment("center")
     .setVerticalAlignment("middle");
   rng.setValues(vals);
+}
+
+/**
+ * Nướng ảnh `_Assets!B2:B9` từ `=IMAGE("https://...", 1)` thành `CellImage` gốc của Google Sheets
+ * (CHỈ được gọi từ hàm chạy tay `setupHabitTracker()`, TUYỆT ĐỐI KHÔNG gọi trong `onEdit(e)`!).
+ * Khử hoàn toàn cảnh báo quyền truy cập URL ngoài / `#REF!` của Google Sheets.
+ */
+function htBakeAssetsAsCellImages_(ss) {
+  var wsAssets = ss.getSheetByName(HT_ASSETS_SHEET);
+  if (!wsAssets) return 0;
+
+  var imgRe = /^=\s*(?:_xlfn\.|_xludf\.)?IMAGE\(\s*"([^"]+)"/i;
+  var repoPrefix = "https://raw.githubusercontent.com/Thitrongdan202/Habit-tracker-for-everyone-by-Dyu/";
+  var maxRow = Math.min(20, Math.max(9, wsAssets.getLastRow()));
+  var labels = wsAssets.getRange(2, 1, maxRow - 1, 1).getValues();
+  var formulas = wsAssets.getRange(2, 2, maxRow - 1, 1).getFormulas();
+  var urlNotes = wsAssets.getRange(2, 3, maxRow - 1, 1).getValues();
+  var baked = 0;
+
+  for (var i = 0; i < formulas.length; i++) {
+    var rowNum = 2 + i;
+    var lbl = String(labels[i][0] || "").trim();
+    if (lbl.toLowerCase().indexOf("blank") !== -1) continue;
+
+    var f = formulas[i][0];
+    var rawUrl = "";
+    if (f) {
+      var m = f.match(imgRe);
+      if (m) rawUrl = m[1];
+    }
+    if (!rawUrl) {
+      var cTxt = String(urlNotes[i][0] || "").trim();
+      var valNow = wsAssets.getRange(rowNum, 2).getValue();
+      if (cTxt.indexOf("https://") === 0 && typeof valNow === "string" && valNow.charAt(0) === "#") {
+        rawUrl = cTxt;
+      }
+    }
+    if (!rawUrl) continue;
+
+    // Chuẩn hóa nhánh GitHub theo `HT_GITHUB_BRANCH`
+    var url = rawUrl;
+    if (url.indexOf(repoPrefix) === 0) {
+      var rest = url.substring(repoPrefix.length);
+      var sl = rest.indexOf("/");
+      if (sl > 0) url = repoPrefix + HT_GITHUB_BRANCH + rest.substring(sl);
+    }
+
+    var built = null;
+    for (var attempt = 0; attempt < 3; attempt++) {
+      try {
+        var resp = UrlFetchApp.fetch(url, { muteHttpExceptions: true, followRedirects: true });
+        if (resp.getResponseCode() === 200) {
+          var blob = resp.getBlob();
+          var bytes = blob.getBytes();
+          if (bytes && bytes.length > 100) {
+            var src = (bytes.length <= 1500000)
+              ? ("data:" + (blob.getContentType() || "image/png") + ";base64," + Utilities.base64Encode(bytes))
+              : url;
+            try {
+              built = SpreadsheetApp.newCellImage().setSourceUrl(src).setAltTextTitle(lbl || ("Sprite " + i)).build();
+            } catch (eData) {
+              built = SpreadsheetApp.newCellImage().setSourceUrl(url).setAltTextTitle(lbl || ("Sprite " + i)).build();
+            }
+            break;
+          }
+        }
+      } catch (eFetch) {}
+      if (attempt < 2) Utilities.sleep(350);
+    }
+
+    if (built) {
+      wsAssets.getRange(rowNum, 2).setValue(built);
+      baked++;
+    }
+  }
+  return baked;
 }

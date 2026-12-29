@@ -494,8 +494,9 @@ function drvPolishConvertedSheet_(spreadsheetId, fileName, imageCache) {
     }
 
     sh.setHiddenGridlines(true);
-    // Giữ nguyên cặp font `Lora` + `Be Vietnam Pro` trên Version 2; ép `Be Vietnam Pro` cho Version 1
-    if (!isV2Desk && nm.indexOf("Tuần Này") === -1) {
+    // Giữ nguyên cặp font `Lora` + `Be Vietnam Pro` trên toàn bộ Version 2 (cả Desktop lẫn Mobile #121-#130)
+    var isV2File = isV2Desk || /^(12[1-9]|130)_/.test(fileName || "");
+    if (!isV2File && nm.indexOf("Tuần Này") === -1) {
       var dr = sh.getDataRange();
       if (dr.getNumRows() > 0 && dr.getNumColumns() > 0) {
         dr.setFontFamily(DRV_FONT_FALLBACK);
