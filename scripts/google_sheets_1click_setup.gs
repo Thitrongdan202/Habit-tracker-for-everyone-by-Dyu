@@ -1,5 +1,5 @@
 // ===================== CẤU HÌNH NHANH (CHỈ SỬA Ở ĐÂY) =====================
-var HT_GITHUB_BRANCH = "version2";       // Nhánh GitHub nguồn ảnh (đổi thành "main" sau khi merge)
+var HT_GITHUB_BRANCH = "main";           // Nhánh GitHub nguồn ảnh chính thức
 var HT_LOCK_WAIT_MS  = 3000;             // Chờ khóa tài liệu tối đa 3000ms khi tick nhiều ô liên tiếp
 var HT_FONT_FAMILY   = "Be Vietnam Pro"; // Font tiếng Việt cho các mẫu Version 1
 // ==========================================================================

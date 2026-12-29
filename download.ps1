@@ -1,13 +1,13 @@
 # Habit and Focus Tracker Downloader - by Dyu (Windows PowerShell 5.1 / 7)
 # Run directly with one command:
-#   irm https://raw.githubusercontent.com/Thitrongdan202/Habit-tracker-for-everyone-by-Dyu/version2/download.ps1 | iex
+#   irm https://raw.githubusercontent.com/Thitrongdan202/Habit-tracker-for-everyone-by-Dyu/main/download.ps1 | iex
 
 $ErrorActionPreference = "Stop"
 
 function U([string]$s) { return [regex]::Unescape($s) }
 
-# Change to "main" after merging version2 into main
-$DEFAULT_BRANCH = "version2"
+# Official release branch
+$DEFAULT_BRANCH = "main"
 $REPO_SLUG      = "Thitrongdan202/Habit-tracker-for-everyone-by-Dyu"
 $REPO_RAW       = "https://raw.githubusercontent.com/$REPO_SLUG/$DEFAULT_BRANCH"
 

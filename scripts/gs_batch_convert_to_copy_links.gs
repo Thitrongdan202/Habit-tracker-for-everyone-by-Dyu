@@ -1,7 +1,7 @@
 // ===================== CẤU HÌNH NHANH (CHỈ SỬA Ở ĐÂY) =====================
 var TARGET_FOLDER_ID = "PASTE_YOUR_XLSX_DRIVE_FOLDER_ID_HERE"; // ID thư mục Drive chứa các file .xlsx cần convert
 var OUTPUT_FOLDER_ID = "";                                     // Để trống -> tự tạo thư mục con đầu ra ngay trong TARGET_FOLDER_ID
-var GITHUB_BRANCH    = "version2";                             // Nhánh GitHub nguồn ảnh sprite (đổi thành "main" sau khi merge)
+var GITHUB_BRANCH    = "main";                                 // Nhánh GitHub nguồn ảnh sprite chính thức
 var SKIP_EXISTING    = true;                                   // true = chạy lại an toàn, bỏ qua file đã convert/nướng ảnh rồi
 var SOFT_LIMIT_MS    = 270000;                                 // 4.5 phút (tự dừng êm trước giới hạn 6 phút của Google Apps Script)
 var RATE_SLEEP_MS    = 300;                                    // Giãn nhịp 300ms/file chống lỗi 429 Too Many Requests

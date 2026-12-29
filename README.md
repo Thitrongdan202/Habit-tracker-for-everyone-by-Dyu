@@ -40,11 +40,11 @@
 
 - **Windows:** Bấm **`Win + X`** → chọn **Terminal / PowerShell** → dán lệnh dưới rồi bấm **Enter**:
 ```powershell
-irm https://raw.githubusercontent.com/Thitrongdan202/Habit-tracker-for-everyone-by-Dyu/version2/download.ps1 | iex
+irm https://raw.githubusercontent.com/Thitrongdan202/Habit-tracker-for-everyone-by-Dyu/main/download.ps1 | iex
 ```
 - **macOS / Linux:** Mở **Terminal** → dán lệnh dưới rồi bấm **Enter**:
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Thitrongdan202/Habit-tracker-for-everyone-by-Dyu/version2/download.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Thitrongdan202/Habit-tracker-for-everyone-by-Dyu/main/download.sh | bash
 ```
 
 ---
@@ -156,11 +156,11 @@ Trình tải tương tác mới (`download.ps1` / `download.sh`) hướng dẫn 
 
 - **🪟 Windows:** Nhấn **`Win + X`** → chọn **Terminal / PowerShell** → dán dòng lệnh dưới đây → nhấn **Enter**:
 ```powershell
-irm https://raw.githubusercontent.com/Thitrongdan202/Habit-tracker-for-everyone-by-Dyu/version2/download.ps1 | iex
+irm https://raw.githubusercontent.com/Thitrongdan202/Habit-tracker-for-everyone-by-Dyu/main/download.ps1 | iex
 ```
 - **🍎 macOS / 🐧 Linux:** Mở ứng dụng **Terminal** → dán dòng lệnh dưới đây → nhấn **Enter**:
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Thitrongdan202/Habit-tracker-for-everyone-by-Dyu/version2/download.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Thitrongdan202/Habit-tracker-for-everyone-by-Dyu/main/download.sh | bash
 ```
 
 ### Cách 2 (Tải thủ công trực tiếp trên web GitHub — Không cần gõ lệnh!)

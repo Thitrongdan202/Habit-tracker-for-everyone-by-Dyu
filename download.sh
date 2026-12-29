@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Habit & Focus Tracker Downloader - by Dyu (macOS / Linux)
 # Chạy nhanh chỉ với 1 dòng lệnh:
-#   curl -fsSL https://raw.githubusercontent.com/Thitrongdan202/Habit-tracker-for-everyone-by-Dyu/version2/download.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/Thitrongdan202/Habit-tracker-for-everyone-by-Dyu/main/download.sh | bash
 
 set -euo pipefail
 
-# Đổi thành "main" sau khi merge nhánh version2 vào main
-DEFAULT_BRANCH="version2"
+# Nhánh phát hành chính thức
+DEFAULT_BRANCH="main"
 REPO_SLUG="Thitrongdan202/Habit-tracker-for-everyone-by-Dyu"
 REPO_RAW="https://raw.githubusercontent.com/${REPO_SLUG}/${DEFAULT_BRANCH}"
 

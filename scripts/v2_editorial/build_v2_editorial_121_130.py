@@ -91,11 +91,8 @@ N_HABITS = 16
 N_TASKS = 16
 N_GOALS = 15
 
-# Default branch for raw sprite URLs in Cloud/Mobile (`main` works permanently after merge;
-# let's point to `main` or keep raw URL clean? Wait: during branch preview on GitHub,
-# `main` won't have `editorial_animals_121_130/` until merged — wait: `v6-editorial-animals` vs `main`?
-# Using `main` matches repo convention, or let's define `SPRITE_URL_BRANCH = "version2"` at top!)
-SPRITE_URL_BRANCH = "version2"
+# Official release branch for raw sprite URLs in Cloud/Mobile (`main`)
+SPRITE_URL_BRANCH = "main"
 RAW_V2_ASSETS = f"https://raw.githubusercontent.com/Thitrongdan202/Habit-tracker-for-everyone-by-Dyu/{SPRITE_URL_BRANCH}/assets/editorial_animals_121_130/"
 
 THISWORKBOOK_V2_VBA = (

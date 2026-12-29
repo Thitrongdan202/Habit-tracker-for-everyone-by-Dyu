@@ -31,11 +31,11 @@
 
 - **Windows (PowerShell):**
 ```powershell
-irm https://raw.githubusercontent.com/Thitrongdan202/Habit-tracker-for-everyone-by-Dyu/version2/download.ps1 | iex
+irm https://raw.githubusercontent.com/Thitrongdan202/Habit-tracker-for-everyone-by-Dyu/main/download.ps1 | iex
 ```
 - **macOS / Linux (Terminal):**
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Thitrongdan202/Habit-tracker-for-everyone-by-Dyu/version2/download.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Thitrongdan202/Habit-tracker-for-everyone-by-Dyu/main/download.sh | bash
 ```
 
 > **Note:** In-sheet labels and sample habits are currently in Vietnamese. However, all calendars, checkboxes, focus timers, progress charts, and animations work out of the box—simply overwrite the sample habit names with your own.
@@ -126,11 +126,11 @@ Downloads your chosen collection (**Version 2 `#121`–`#130`** or **Version 1 `
 
 - **Windows (PowerShell):**
 ```powershell
-irm https://raw.githubusercontent.com/Thitrongdan202/Habit-tracker-for-everyone-by-Dyu/version2/download.ps1 | iex
+irm https://raw.githubusercontent.com/Thitrongdan202/Habit-tracker-for-everyone-by-Dyu/main/download.ps1 | iex
 ```
 - **macOS / Linux (Terminal):**
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Thitrongdan202/Habit-tracker-for-everyone-by-Dyu/version2/download.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Thitrongdan202/Habit-tracker-for-everyone-by-Dyu/main/download.sh | bash
 ```
 
 ### Option 2: Direct Browser Download

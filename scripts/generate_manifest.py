@@ -19,8 +19,8 @@ sys.path.insert(0, str(ROOT / "scripts" / "v2_editorial"))
 
 from editorial_tokens import EDITORIAL_ANIMALS
 
-# Change this ONE line to "main" after merging `version2` into `main`
-DEFAULT_BRANCH = "version2"
+# Official release branch
+DEFAULT_BRANCH = "main"
 REPO_SLUG = "Thitrongdan202/Habit-tracker-for-everyone-by-Dyu"
 
 V1_DIR = ROOT / "templates"
