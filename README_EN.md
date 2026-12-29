@@ -1,37 +1,91 @@
 [Tiếng Việt](README.md) | **English**
 
-# Habit & Vocabulary Tracker Collection for Everyone — by Dyu (v5.0 Final)
+# Habit & Focus Tracker Collection for Everyone — by Dyu (`v6.0` • Version 2 + Version 1)
 
-![Version 5.0 Final](https://img.shields.io/badge/v5.0_Final-120_Templates_(480_Files)-E56B8C?style=for-the-badge)
-![Free & Open-Source](https://img.shields.io/badge/Free_%26_Open--Source-Community_Edition-217346?style=for-the-badge)
-![Excel 365 Pro](https://img.shields.io/badge/Pro_.XLSM-Excel_365-2B579A?style=for-the-badge&logo=microsoftexcel&logoColor=white)
+![130 Templates - 520 Files - 100% Free](https://img.shields.io/badge/130_Templates_(v2_Editorial_+_v1_Classic)-520_Files_%E2%80%A2_100%25_Free-7BAFD4?style=for-the-badge)
+![Version 2 Editorial Focus Studio](https://img.shields.io/badge/NEW_Version_2-10_Editorial_Animals_+_Focus_Clock-A79ED6?style=for-the-badge)
+![Excel 365 Pro](https://img.shields.io/badge/Pro_.XLSM-Focus_Clock_%26_Lofi_Audio-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white)
 ![Excel Offline](https://img.shields.io/badge/Universal_Offline-.XLSX-4E9F76?style=for-the-badge)
-![Google Sheets](https://img.shields.io/badge/Google_Sheets-Beta-F59E0B?style=for-the-badge&logo=googlesheets&logoColor=white)
+![Google Sheets](https://img.shields.io/badge/Google_Sheets_%26_Mobile-4_Editions-D88CA3?style=for-the-badge&logo=googlesheets&logoColor=white)
 
 <table width="100%">
   <tr>
-    <td width="68%" valign="middle">
-      <p><b>v5.0 Final — 120 Free Habit &amp; Vocabulary Tracker Templates (480 files across 4 editions).</b></p>
-      <p>A spreadsheet-based digital planner and vocabulary tracker featuring <b>735 HD progression sprites</b> that evolve from <code>0% → 100%</code> as you check off daily habits: <b>10 Pokémon Evolution Finale (#111–#120)</b>, <b>9 Chiikawa Grand Finale (#102–#110)</b>, <b>#101 Shota Sassy Meme Cat</b>, <b>5 Chiikawa Vocabulary Trackers (#96–#100)</b>, <b>15 Holiday Specials (#81–#95)</b>, <b>20 Loopy &amp; Lotso Pastel Themes (#61–#80)</b>, and <b>60 Core Collection Themes (#01–#60)</b>.</p>
-      <p><b>Highlights in v5.0 (#102–#120):</b> Floating-card layout over blurred HD/Ghibli-style wallpapers, 19 custom border styles and bottom decorative strips, minimalist banners, 19 theme-specific VBA PNG particle effects (clipboard-safe), and 2 Dark Mode themes (<code>#103 Hachiware</code> and <code>#115 Gengar</code>).</p>
-      <p>Runs <b>100% offline in Microsoft Excel (Windows &amp; macOS)</b> with sub-40ms state updates, multi-month/year persistence, and real <code>Ctrl+Z</code> Undo in the Pro edition, plus macro-free <code>.xlsx</code>, Google Sheets, and Mobile Portrait editions.</p>
+    <td width="65%" valign="top">
+      <h3>Quick Start (3 Easy Steps)</h3>
+      <ol>
+        <li><b>Pick a collection:</b> Try the new <b>Version 2 Editorial Focus Studio (<code>#121–#130</code>)</b> — 10 pastel animals on 2-layer anti-glare paper with airy serif typography, Focus Clock &amp; offline cozy audio — or browse the full <b>Version 1 Classic (<code>#01–#120</code>)</b>.</li>
+        <li><b>Open or download in seconds:</b> Use via <b>Google Drive / Google Sheets</b> (upload <code>.xlsx</code> → <i>File → Save as Google Sheets / Make a copy</i>), or run the <b>one-line auto-downloader</b> below to automatically bundle audio and unblock Excel.</li>
+        <li><b>Start tracking:</b> Open the workbook in Microsoft Excel; if a yellow bar appears at the top, click <b><code>Enable Content</code></b> once to activate the Focus Clock and music (100% offline).</li>
+      </ol>
+      <p><i>All 130 templates (520 files across 4 editions: Pro Excel, Macro-Free Offline, Google Sheets &amp; Mobile) are 100% free and open-source.</i></p>
     </td>
-    <td width="32%" align="center" valign="middle">
-      <img src="assets/donate_qr.png" width="260" alt="VietQR Techcombank - Than Trong Duy - 1903 6969 0770 14" />
+    <td width="35%" valign="top" align="center">
+      <img src="assets/donate_qr.png" width="228" alt="VietQR Techcombank - Than Trong Duy - 1903 6969 0770 14" />
       <br/>
-      <sub>100% free — optional support via VietQR if you found this useful.</sub>
+      <sub>100% free — optional coffee support via VietQR.</sub>
     </td>
   </tr>
 </table>
 
-> **Note:** In-sheet labels and sample habits are currently in Vietnamese. However, all calendars, checkboxes, progress charts, and animations work out of the box—simply overwrite the sample habit names with your own.
+### One-Line Auto-Downloader (bundles audio &amp; unblocks Excel automatically)
+
+- **Windows (PowerShell):**
+```powershell
+irm https://raw.githubusercontent.com/Thitrongdan202/Habit-tracker-for-everyone-by-Dyu/version2/download.ps1 | iex
+```
+- **macOS / Linux (Terminal):**
+```bash
+curl -fsSL https://raw.githubusercontent.com/Thitrongdan202/Habit-tracker-for-everyone-by-Dyu/version2/download.sh | bash
+```
+
+> **Note:** In-sheet labels and sample habits are currently in Vietnamese. However, all calendars, checkboxes, focus timers, progress charts, and animations work out of the box—simply overwrite the sample habit names with your own.
 
 ---
 
-## Table of Contents (`v5.0 Final` — 120 Templates)
+## Version 2 (`#121`–`#130`) — Editorial Focus Studio
+
+### 10 Original Pastel Animals (`#121`–`#130`)
+
+<p align="center">
+  <img src="assets/previews/v2_animals_strip_121_130.png" width="100%" alt="Version 2 Editorial Focus Studio — 10 Pastel Animals #121-#130"/>
+</p>
+
+<br/>
+
+### Real Excel Preview — Airy Editorial Typography &amp; Anti-Glare Soft Paper
+
+<p align="center">
+  <img src="assets/previews/v2_editorial_showcase_121_130.png" width="100%" alt="Version 2 Editorial Focus Studio — Real Excel Showcase #121, #122, #125, #126"/>
+</p>
+
+<br/>
+
+- **Airy Editorial Typography &amp; 2-Layer Anti-Glare Paper:** Light regular weights (`Palatino Linotype` + `Segoe UI` on Excel; `Lora` + `Be Vietnam Pro` on Google Sheets), calm pastel header ribbons, and soft tinted stationery paper (`Canvas 91–93%` + `Card Paper 97%`).
+- **Built-in Focus Countdown &amp; Offline Cozy Music (Pro `.xlsm`):** Non-blocking `15m / 25m / 50m` timer, bundled soothing loop (`cozy_focus_loop.wav`) or custom `.mp3`/`.wav`, plus gentle completion chime (`soft_chime.wav`).
+- **365-Day Yearly Heatmap &amp; Zen Mode:** 12×31 pastel heat grid (`2024–2040`), subtle `5pt` mascot completion hop, and 1-click Zen Mode to hide Excel toolbars (automatically restored on close).
+
+| # | Theme | Stationery Palette | Pro Excel (`.xlsm`) | Universal Offline (`.xlsx`) | Google Sheets | Mobile Portrait |
+|:-:|---|---|:-:|:-:|:-:|:-:|
+| **121** | **Red Panda — Autumn Tea** | Warm Terracotta Cream | [`_Pro.xlsm`](templates_v2/pro_macro/121_RedPanda_Autumn_Tea_Pro.xlsm) | [`.xlsx`](templates_v2/excel_universal_offline/121_RedPanda_Autumn_Tea.xlsx) | [Desktop](templates_v2/google_sheets_edition/121_RedPanda_Autumn_Tea.xlsx) | [Mobile](templates_v2/mobile_portrait_sheets/121_RedPanda_Autumn_Tea_Mobile.xlsx) |
+| **122** | **Sea Otter — Misty Cove** | Ice Blue &amp; Mist Lavender | [`_Pro.xlsm`](templates_v2/pro_macro/122_SeaOtter_Misty_Cove_Pro.xlsm) | [`.xlsx`](templates_v2/excel_universal_offline/122_SeaOtter_Misty_Cove.xlsx) | [Desktop](templates_v2/google_sheets_edition/122_SeaOtter_Misty_Cove.xlsx) | [Mobile](templates_v2/mobile_portrait_sheets/122_SeaOtter_Misty_Cove_Mobile.xlsx) |
+| **123** | **Quokka — Butter Bakery** | Warm Honey Butter | [`_Pro.xlsm`](templates_v2/pro_macro/123_Quokka_Butter_Bakery_Pro.xlsm) | [`.xlsx`](templates_v2/excel_universal_offline/123_Quokka_Butter_Bakery.xlsx) | [Desktop](templates_v2/google_sheets_edition/123_Quokka_Butter_Bakery.xlsx) | [Mobile](templates_v2/mobile_portrait_sheets/123_Quokka_Butter_Bakery_Mobile.xlsx) |
+| **124** | **Shima Enaga — Winter Frost** | Frost Blue &amp; Blush Rose | [`_Pro.xlsm`](templates_v2/pro_macro/124_ShimaEnaga_Winter_Frost_Pro.xlsm) | [`.xlsx`](templates_v2/excel_universal_offline/124_ShimaEnaga_Winter_Frost.xlsx) | [Desktop](templates_v2/google_sheets_edition/124_ShimaEnaga_Winter_Frost.xlsx) | [Mobile](templates_v2/mobile_portrait_sheets/124_ShimaEnaga_Winter_Frost_Mobile.xlsx) |
+| **125** | **Axolotl — Sakura Mist** | Sakura Blush &amp; Lilac | [`_Pro.xlsm`](templates_v2/pro_macro/125_Axolotl_Sakura_Mist_Pro.xlsm) | [`.xlsx`](templates_v2/excel_universal_offline/125_Axolotl_Sakura_Mist.xlsx) | [Desktop](templates_v2/google_sheets_edition/125_Axolotl_Sakura_Mist.xlsx) | [Mobile](templates_v2/mobile_portrait_sheets/125_Axolotl_Sakura_Mist_Mobile.xlsx) |
+| **126** | **Shiba Inu — Matcha Studio** | Sage Matcha &amp; Oat | [`_Pro.xlsm`](templates_v2/pro_macro/126_ShibaInu_Matcha_Studio_Pro.xlsm) | [`.xlsx`](templates_v2/excel_universal_offline/126_ShibaInu_Matcha_Studio.xlsx) | [Desktop](templates_v2/google_sheets_edition/126_ShibaInu_Matcha_Studio.xlsx) | [Mobile](templates_v2/mobile_portrait_sheets/126_ShibaInu_Matcha_Studio_Mobile.xlsx) |
+| **127** | **Fennec Fox — Starry Lavender** | Bright Soft Lavender | [`_Pro.xlsm`](templates_v2/pro_macro/127_FennecFox_Starry_Indigo_Pro.xlsm) | [`.xlsx`](templates_v2/excel_universal_offline/127_FennecFox_Starry_Indigo.xlsx) | [Desktop](templates_v2/google_sheets_edition/127_FennecFox_Starry_Indigo.xlsx) | [Mobile](templates_v2/mobile_portrait_sheets/127_FennecFox_Starry_Indigo_Mobile.xlsx) |
+| **128** | **Harp Seal — Glacial Mint** | Cool Glacial Mint | [`_Pro.xlsm`](templates_v2/pro_macro/128_HarpSeal_Glacial_Mint_Pro.xlsm) | [`.xlsx`](templates_v2/excel_universal_offline/128_HarpSeal_Glacial_Mint.xlsx) | [Desktop](templates_v2/google_sheets_edition/128_HarpSeal_Glacial_Mint.xlsx) | [Mobile](templates_v2/mobile_portrait_sheets/128_HarpSeal_Glacial_Mint_Mobile.xlsx) |
+| **129** | **Lop Bunny — Berry Cream** | Strawberry Cream &amp; Sage | [`_Pro.xlsm`](templates_v2/pro_macro/129_LopBunny_Berry_Cream_Pro.xlsm) | [`.xlsx`](templates_v2/excel_universal_offline/129_LopBunny_Berry_Cream.xlsx) | [Desktop](templates_v2/google_sheets_edition/129_LopBunny_Berry_Cream.xlsx) | [Mobile](templates_v2/mobile_portrait_sheets/129_LopBunny_Berry_Cream_Mobile.xlsx) |
+| **130** | **Koala — Eucalyptus Cloud** | Soft Eucalyptus &amp; Lilac | [`_Pro.xlsm`](templates_v2/pro_macro/130_Koala_Eucalyptus_Cloud_Pro.xlsm) | [`.xlsx`](templates_v2/excel_universal_offline/130_Koala_Eucalyptus_Cloud.xlsx) | [Desktop](templates_v2/google_sheets_edition/130_Koala_Eucalyptus_Cloud.xlsx) | [Mobile](templates_v2/mobile_portrait_sheets/130_Koala_Eucalyptus_Cloud_Mobile.xlsx) |
+
+> **Audio Note for Pro `.xlsm`:** If downloading manually from the browser, also save [`cozy_focus_loop.wav`](templates_v2/audio/cozy_focus_loop.wav) and [`soft_chime.wav`](templates_v2/audio/soft_chime.wav) in the same folder as your workbook—or use the one-line downloader below, which downloads them automatically. For Google Sheets Pomodoro sidebar support, paste [`scripts/gs_v2_pomodoro_sidebar.gs`](scripts/gs_v2_pomodoro_sidebar.gs) into Apps Script.
+
+---
+
+## Table of Contents (`v6.0` — 130 Templates)
 
 | # | Collection | Range | Count | Highlights |
 |:-:|---|:-:|:-:|---|
+| **0** | [Version 2 — Editorial Focus Studio](#version-2-121130--editorial-focus-studio) | `#121`–`#130` | **10** | 2-layer anti-glare soft paper, Focus Countdown Clock, offline lofi music, 365-day Heatmap &amp; Zen Mode |
 | **1** | [Pokémon Evolution Finale](#pokémon-evolution-finale-111120) | `#111`–`#120` | **10** | Cozy Ghibli pastel wallpapers, PokéAPI official artwork, multi-angle Poké Balls, 10 PNG FX engines, `#115` Dark Mode |
 | **2** | [Chiikawa Grand Finale](#chiikawa-grand-finale-edition-102110) | `#102`–`#110` | **9** | 9 distinct art styles, floating cards over 4K blurred wallpapers, `#103` Dark Mode, 9 PNG FX engines, `#110` 6-frame dance |
 | **3** | [Bonus Meme — Shota Cat](#bonus-template-101--shota-sassy-meme-cat) | `#101` | **1** | 6 meme reaction stages from Deadpan to Pure Chaos + flash celebration FX |
@@ -68,15 +122,15 @@
 
 ### Option 1: One-Line Interactive Downloader (Recommended)
 
-Downloads your chosen edition (`1–4`) and template numbers (e.g., `120`, `111-120`, `102-110`, or `A` for all 120) directly into a local `template/` folder. No Python or GitHub account required.
+Downloads your chosen collection (**Version 2 `#121`–`#130`** or **Version 1 `#01`–`#120`**), edition (`1–4`), and templates directly into `Downloads/Habit-Tracker-Dyu/` (automatically bundling both `.wav` audio files for Version 2 Pro Excel and unblocking Windows macro prompts). No Python or GitHub account required.
 
 - **Windows (PowerShell):**
 ```powershell
-irm https://raw.githubusercontent.com/Thitrongdan202/Habit-tracker-for-everyone-by-Dyu/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/Thitrongdan202/Habit-tracker-for-everyone-by-Dyu/version2/download.ps1 | iex
 ```
 - **macOS / Linux (Terminal):**
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Thitrongdan202/Habit-tracker-for-everyone-by-Dyu/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Thitrongdan202/Habit-tracker-for-everyone-by-Dyu/version2/download.sh | bash
 ```
 
 ### Option 2: Direct Browser Download
@@ -853,6 +907,7 @@ python scripts/audit_v50_all19_fx.py
 - **Non-Commercial Fan Project:** This repository is a free, non-commercial fan-made project created for personal productivity and educational use. No assets or templates are sold.
 - **Pokémon Evolution Finale (`#111`–`#120`):** Official Pokémon artwork via **PokéAPI** ([pokeapi.co](https://pokeapi.co/) / [PokeAPI/sprites](https://github.com/PokeAPI/sprites)). Pokémon and all related characters/trademarks belong to **Nintendo / Creatures Inc. / GAME FREAK**.
 - **Chiikawa Vocabulary (`#96`–`#100`) &amp; Grand Finale (`#102`–`#110`):** Illustrations sourced from [chiikawawallpaper.com](https://chiikawawallpaper.com/). Chiikawa belongs to **Nagano / Chiikawa Committee**.
+- **Version 2 Editorial Focus Studio (`#121`–`#130`):** Original pastel animal illustrations (`assets/editorial_animals_121_130/`), minimalist UI icons from **Lucide Icons** ([lucide-icons/lucide](https://github.com/lucide-icons/lucide), ISC License), and procedural offline `.wav` focus music &amp; chime synthesized via Python `wave`/`math`.
 - **FX Particle Stickers (`assets/fx_sprites/`):** Open-source **Google Noto Emoji** PNGs ([googlefonts/noto-emoji](https://github.com/googlefonts/noto-emoji), Apache-2.0 License).
 - **Spreadsheet Architecture, Formulas &amp; VBA Engine:** `© 2026 Dyu (Thân Trọng Duy)` — released free for non-commercial community use.
 

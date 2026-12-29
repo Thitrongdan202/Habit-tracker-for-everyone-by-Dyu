@@ -68,15 +68,19 @@ def _stage6(pct_ref: str, num_stages: int = 6) -> str:
             f"+({pct_ref}>=CFG_THR_3)+({pct_ref}>=0.999)")
 
 
-def _img_formula(stage_ref: str, blank_guard: str | None = None, assets_range: str = "$B$2:$B$8") -> str:
+def _img_formula(stage_ref: str, blank_guard: str | None = None, assets_range: str = "$B$2:$B$8",
+                 editorial_v2: bool = False) -> str:
     """Zero-lag cached sprite lookup referencing hidden `_Assets` (only 6-8 unique =IMAGE() calls!)."""
-    core = f"INDEX(_Assets!{assets_range},{stage_ref})"
+    if editorial_v2:
+        core = f'IFERROR(INDEX(\'_Assets\'!{assets_range},MIN(7,MAX(1,{stage_ref}))),"")'
+    else:
+        core = f"INDEX(_Assets!{assets_range},{stage_ref})"
     if blank_guard:
         return f'=IF({blank_guard}="","",{core})'
     return f"={core}"
 
 
-def _add_mobile_assets_sheet(wb, styles: Styles):
+def _add_mobile_assets_sheet(wb, styles: Styles, editorial_v2: bool = False):
     """Hidden `_Assets` sprite cache for Mobile Portrait Google Sheets:
     holds ONLY the 6-8 unique `=IMAGE("https://.../stage_X.png", 1)` formulas in B2:B(1+N)
     plus an empty hide slot at B(2+N) so all mobile sprites render instantly via `=INDEX(_Assets!...)`."""
@@ -86,10 +90,10 @@ def _add_mobile_assets_sheet(wb, styles: Styles):
     ws.set_column(0, 0, 26)
     ws.set_column(1, 1, 14)
     ws.set_column(2, 2, 62)
-    hdr = wb.add_format({"font_name": t.font, "font_size": 10, "bold": True,
+    hdr = wb.add_format({"font_name": t.font, "font_size": 10, "bold": (not editorial_v2),
                          "bg_color": t.primary, "font_color": t.on_primary,
                          "align": "center", "valign": "vcenter"})
-    lab = wb.add_format({"font_name": t.font, "font_size": 10, "bold": True,
+    lab = wb.add_format({"font_name": t.font, "font_size": 10, "bold": (not editorial_v2),
                          "bg_color": t.soft, "font_color": t.ink,
                          "align": "center", "valign": "vcenter"})
     slot = wb.add_format({"font_name": t.font, "font_size": 10, "bg_color": t.card,
@@ -202,19 +206,19 @@ def _finish_mobile_sheet(ws, cv: Canvas, tab_color: str, zoom: int = 100):
     cv.flush()
 
 
-def build_mobile_workbook(tdef, out_path: Path) -> dict:
+def build_mobile_workbook(tdef, out_path: Path, editorial_v2: bool = False) -> dict:
     """
     Build one complete Mobile Portrait `.xlsx` workbook for `tdef` (TemplateDef from excel_builder.py).
     Strictly fits within columns `B:I` on all 4 visible tabs, optimized for Google Sheets Mobile:
-      - Unified `Be Vietnam Pro` typography (min 10pt body/labels/checkboxes, 11-16pt bold headers)
+      - Unified `Be Vietnam Pro` typography (or `Lora` + `Be Vietnam Pro` airy Regular when `editorial_v2=True`)
       - Hidden `_Assets` image cache (6-8 unique `=IMAGE(...,1)`) + instant `=INDEX(_Assets!...)`
       - Fast native `cellIs == TRUE` conditional formatting on checkbox grids
     """
     t: Theme = replace(
         tdef.theme,
         font="Be Vietnam Pro",
-        font_title="Be Vietnam Pro",
-        font_month="Be Vietnam Pro",
+        font_title="Lora" if editorial_v2 else "Be Vietnam Pro",
+        font_month="Lora" if editorial_v2 else "Be Vietnam Pro",
     )
     habits: list[Habit] = list(tdef.habits[:8])
     year, month_idx, week_num = 2026, 10, 1
@@ -227,6 +231,20 @@ def build_mobile_workbook(tdef, out_path: Path) -> dict:
     wb.formats[0].set_font_name("Be Vietnam Pro")
     wb.formats[0].set_font_size(10)
     styles = Styles(wb, t, gsheets=True)
+    if editorial_v2:
+        def _airy_get(props: dict):
+            p = styles.base()
+            p.update({k: v for k, v in props.items() if v is not None})
+            p["font_name"] = "Lora" if props.get("font_name") == "Lora" else "Be Vietnam Pro"
+            p["bold"] = False
+            fs = p.get("font_size", 10)
+            if isinstance(fs, (int, float)):
+                p["font_size"] = max(9, int(round(fs)))
+            key = tuple(sorted((k, str(v)) for k, v in p.items()))
+            if key not in styles._cache:
+                styles._cache[key] = styles.wb.add_format(p)
+            return styles._cache[key]
+        styles.get = _airy_get
 
     # Create tabs in MOBILE-FIRST ORDER: 1. Week -> 2. Daily Tasks -> 3. Goals & Achievements -> 4. Guide -> hidden helpers
     ws_wk = wb.add_worksheet(MOBILE_WEEK_SHEET)
@@ -420,7 +438,7 @@ def build_mobile_workbook(tdef, out_path: Path) -> dict:
     # =========================================================================
     cv1 = Canvas(wb, ws_wk, styles, MOBILE_WEEK_SHEET, universal=False, gsheets=True)
     cv1.col(0, 1.5)
-    cv1.col(1, 25.0)
+    cv1.col(1, 28.0 if editorial_v2 else 25.0)
     for c in range(2, 9):
         cv1.col(c, 6.4)
     cv1.col(9, 1.5)
@@ -472,14 +490,14 @@ def build_mobile_workbook(tdef, out_path: Path) -> dict:
 
     cv1.merge(7, 1, 7, 8, f"{t.emoji}  TIẾN ĐỘ TUẦN NÀY • WEEKLY HERO", bold=True, font_size=11,
               align="center", bg_color=t.primary, font_color=t.on_primary)
-    cv1.merge(8, 1, 9, 4, f"={E(8)}", bold=True, font_size=28, align="center",
+    cv1.merge(8, 1, 9, 4, f"={E(8)}", font_name=t.font_title, bold=True, font_size=28, align="center",
               num_format="0%", bg_color=t.card, font_color=t.primary_dark)
     cv1.merge(10, 1, 10, 4, f'="✓ Hoàn thành: "&{E(6)}&" / "&{E(7)}&" lượt"',
               bold=True, font_size=10, align="center", bg_color=t.card, font_color=t.ink)
     cv1.merge(11, 1, 11, 4, f'="🔥 Chuỗi tuần: "&{E(9)}&"d  •  ✨ "&{E(10)}&" ngày 100%"',
               bold=False, font_size=10, align="center", bg_color=t.soft, font_color=t.ink)
     # Right side: Large Dynamic Weekly Hero Sprite via cached _Assets!
-    cv1.merge(8, 5, 11, 8, _img_formula(E(12), assets_range=t.assets_range), align="center", bg_color=t.card)
+    cv1.merge(8, 5, 11, 8, _img_formula(E(12), assets_range=t.assets_range, editorial_v2=editorial_v2), align="center", bg_color=t.card)
     cv1.vline(4, 8, 11, t.line, where="right")
     cv1.box(7, 1, 11, 8, t.line)
 
@@ -505,7 +523,7 @@ def build_mobile_workbook(tdef, out_path: Path) -> dict:
         col_l = colname(c)
         dc = f"{col_l}${R_DAY_HDR + 1}"
         st_ref = f"{cq}!{acell(0, 6 + dow)}"
-        cv1.put(14, c, _img_formula(st_ref, blank_guard=dc, assets_range=t.assets_range), align="center", bg_color=t.card)
+        cv1.put(14, c, _img_formula(st_ref, blank_guard=dc, assets_range=t.assets_range, editorial_v2=editorial_v2), align="center", bg_color=t.card)
         col_body = f"{col_l}${R_H0 + 1}:{col_l}${R_H1 + 1}"
         cv1.put(15, c,
                 f'=IF({dc}="","",COUNTIFS({names_rng},"?*",{col_body},TRUE))',
@@ -575,7 +593,7 @@ def build_mobile_workbook(tdef, out_path: Path) -> dict:
         chk_bg = checked_pastel_bg(t.week_head[dow % 5], t.week_tint[dow % 5])
         ws_wk.conditional_format(col_rng, {
             "type": "cell", "criteria": "==", "value": True,
-            "format": wb.add_format({"bg_color": chk_bg, "font_color": t.week_check[dow % 5], "bold": True}),
+            "format": wb.add_format({"bg_color": chk_bg, "font_color": t.week_check[dow % 5], "bold": (not editorial_v2)}),
         })
     ws_wk.conditional_format(rng(16, 2, 16, 8), {
         "type": "3_color_scale", "min_type": "num", "min_value": 0,
@@ -646,8 +664,8 @@ def build_mobile_workbook(tdef, out_path: Path) -> dict:
                    "border": {"color": "#FFFFFF", "width": 1.0}},
     })
     ch.combine(ch_ln)
-    ch.set_title({"name": "📈  NĂNG SUẤT 7 NGÀY TRONG TUẦN (T2 – CN)",
-                  "name_font": {"name": t.font, "size": 11, "bold": True, "color": t.ink}})
+    ch.set_title({"name": ("Năng suất 7 ngày trong tuần (T2 – CN)" if editorial_v2 else "📈  NĂNG SUẤT 7 NGÀY TRONG TUẦN (T2 – CN)"),
+                  "name_font": {"name": (t.font_title if editorial_v2 else t.font), "size": 11, "bold": (not editorial_v2), "color": t.ink}})
     ch.set_y_axis({"min": 0, "max": 1, "major_unit": 0.25, "num_format": "0%",
                    "num_font": axis_font(t, 10), "line": {"none": True},
                    "major_gridlines": {"visible": True, "line": {"color": t.line, "dash_type": "dash"}}})
@@ -751,7 +769,7 @@ def build_mobile_workbook(tdef, out_path: Path) -> dict:
               align="center", bg_color=t.card, font_color=t.ink)
     cvt.merge(11, 1, 11, 4, f'="⏳ Còn "&({E(31)}-{E(30)})&" việc"', font_size=10, bold=True,
               align="center", bg_color=t.soft, font_color=t.ink)
-    cvt.merge(8, 5, 11, 8, _img_formula(E(33), assets_range=t.assets_range), align="center", bg_color=t.card)
+    cvt.merge(8, 5, 11, 8, _img_formula(E(33), assets_range=t.assets_range, editorial_v2=editorial_v2), align="center", bg_color=t.card)
     cvt.vline(4, 8, 11, t.line, where="right")
     cvt.box(7, 1, 11, 8, t.line)
 
@@ -784,18 +802,18 @@ def build_mobile_workbook(tdef, out_path: Path) -> dict:
     ws_dt.data_validation("G16:G30", {"validate": "list", "source": prio_src})
     ws_dt.conditional_format("B16:B30", {
         "type": "cell", "criteria": "==", "value": True,
-        "format": wb.add_format({"bg_color": checked_pastel_bg(t.primary, t.soft), "font_color": t.primary_dark, "bold": True}),
+        "format": wb.add_format({"bg_color": checked_pastel_bg(t.primary, t.soft), "font_color": t.primary_dark, "bold": (not editorial_v2)}),
     })
     ws_dt.conditional_format("C16:F30", {
         "type": "formula", "criteria": "=$B16=TRUE",
         "format": wb.add_format({"font_strikeout": True, "font_color": t.muted, "bg_color": t.soft}),
     })
     ws_dt.conditional_format("G16:I30", {"type": "formula", "criteria": '=$G16="🔴 Cao"',
-                                         "format": wb.add_format({"bg_color": "#FEE2E2", "font_color": "#991B1B", "bold": True})})
+                                         "format": wb.add_format({"bg_color": "#FEE2E2", "font_color": "#991B1B", "bold": (not editorial_v2)})})
     ws_dt.conditional_format("G16:I30", {"type": "formula", "criteria": '=$G16="🟡 Trung bình"',
-                                         "format": wb.add_format({"bg_color": "#FEF3C7", "font_color": "#92400E", "bold": True})})
+                                         "format": wb.add_format({"bg_color": "#FEF3C7", "font_color": "#92400E", "bold": (not editorial_v2)})})
     ws_dt.conditional_format("G16:I30", {"type": "formula", "criteria": '=$G16="🟢 Thấp"',
-                                         "format": wb.add_format({"bg_color": "#DCFCE7", "font_color": "#166534", "bold": True})})
+                                         "format": wb.add_format({"bg_color": "#DCFCE7", "font_color": "#166534", "bold": (not editorial_v2)})})
 
     # Card 4: Quick Daily Highlight Note (Rows 32..35 -> 0-based 31..34)
     cvt.row(30, 10)
@@ -831,25 +849,25 @@ def build_mobile_workbook(tdef, out_path: Path) -> dict:
     cv2.row(6, 24)
     cv2.row(7, 10)
 
-    cv2.merge(1, 1, 1, 8, f"{t.emoji}  MỤC TIÊU & THÀNH TỰU NĂM", font_size=15,
+    cv2.merge(1, 1, 1, 8, f"{t.emoji}  MỤC TIÊU & THÀNH TỰU NĂM", font_name=t.font_title, font_size=15,
               bold=True, align="center", bg_color=t.primary, font_color=t.on_primary)
     cv2.merge(2, 1, 2, 3, "📅  CHỌN NĂM (YEAR):", bold=True, font_size=11, align="center",
               bg_color=t.soft, font_color=t.ink)
-    cv2.merge(2, 4, 2, 8, year, bold=True, font_size=14, align="center", num_format="0",
+    cv2.merge(2, 4, 2, 8, year, font_name=t.font_title, bold=True, font_size=14, align="center", num_format="0",
               bg_color=t.card, font_color=t.primary_dark,
               top=1, top_color=t.primary, bottom=1, bottom_color=t.primary,
               left=1, left_color=t.primary, right=1, right_color=t.primary)
     ws_go.data_validation("$E$3", {"validate": "list", "source": year_src,
                                    "input_title": "Chọn Năm", "input_message": "Chọn năm (2024–2040)"})
 
-    cv2.merge(3, 1, 4, 4, f'={E(16)}&" / "&{E(17)}', bold=True, font_size=26, align="center",
+    cv2.merge(3, 1, 4, 4, f'={E(16)}&" / "&{E(17)}', font_name=t.font_title, bold=True, font_size=26, align="center",
               bg_color=t.card, font_color=t.primary_dark)
     cv2.merge(5, 1, 5, 4, f'="Tiến độ mục tiêu: "&TEXT({E(18)},"0%")', bold=True, font_size=10,
               align="center", bg_color=t.card, font_color=t.ink)
-    cv2.merge(6, 1, 6, 4, f'="Mục tiêu đã đạt năm "&$E$3', bold=False, font_size=10, italic=True,
+    cv2.merge(6, 1, 6, 4, f'="Mục tiêu đã đạt năm "&$E$3', font_name=(t.font_title if editorial_v2 else t.font), bold=False, font_size=10, italic=True,
               align="center", bg_color=t.soft, font_color=t.muted)
     # Right side: Live Yearly Hero Sprite via cached _Assets!
-    cv2.merge(3, 5, 6, 8, _img_formula(E(19), assets_range=t.assets_range), align="center", bg_color=t.card)
+    cv2.merge(3, 5, 6, 8, _img_formula(E(19), assets_range=t.assets_range, editorial_v2=editorial_v2), align="center", bg_color=t.card)
     cv2.vline(4, 3, 6, t.line, where="right")
     cv2.box(1, 1, 6, 8, t.line)
 
@@ -878,11 +896,11 @@ def build_mobile_workbook(tdef, out_path: Path) -> dict:
     cv2.box(8, 1, R_G1, 8, t.line)
     ws_go.conditional_format(rng(R_G0, 1, R_G1, 1, absolute=False), {
         "type": "cell", "criteria": "==", "value": True,
-        "format": wb.add_format({"bg_color": checked_pastel_bg(t.primary, t.soft), "font_color": t.primary_dark, "bold": True}),
+        "format": wb.add_format({"bg_color": checked_pastel_bg(t.primary, t.soft), "font_color": t.primary_dark, "bold": (not editorial_v2)}),
     })
     ws_go.conditional_format(rng(R_G0, 7, R_G1, 8, absolute=False), {
         "type": "formula", "criteria": f'=AND($C{R_G0 + 1}<>"",$B{R_G0 + 1}=TRUE)',
-        "format": wb.add_format({"bg_color": t.primary, "font_color": t.on_primary, "bold": True}),
+        "format": wb.add_format({"bg_color": t.primary, "font_color": t.on_primary, "bold": (not editorial_v2)}),
     })
 
     # Card 3: Annual KPI 2x2 Grid (Rows 24..29 -> idx 23..28)
@@ -901,18 +919,18 @@ def build_mobile_workbook(tdef, out_path: Path) -> dict:
               bg_color=t.soft, font_color=t.ink)
     cv2.merge(r_k0 + 1, 5, r_k0 + 1, 8, "🌟 TỈ LỆ TRUNG BÌNH NĂM", bold=True, font_size=10, align="center",
               bg_color=t.soft, font_color=t.ink)
-    cv2.merge(r_k0 + 2, 1, r_k0 + 2, 4, f"={E(20)}", bold=True, font_size=20, align="center",
+    cv2.merge(r_k0 + 2, 1, r_k0 + 2, 4, f"={E(20)}", font_name=t.font_title, bold=True, font_size=20, align="center",
               num_format="#,##0", bg_color=t.card, font_color=t.primary_dark)
-    cv2.merge(r_k0 + 2, 5, r_k0 + 2, 8, f"={E(22)}", bold=True, font_size=20, align="center",
+    cv2.merge(r_k0 + 2, 5, r_k0 + 2, 8, f"={E(22)}", font_name=t.font_title, bold=True, font_size=20, align="center",
               num_format="0%", bg_color=t.card, font_color=t.primary_dark)
 
     cv2.merge(r_k0 + 3, 1, r_k0 + 3, 4, "🔥 CHUỖI DÀI NHẤT NĂM", bold=True, font_size=10, align="center",
               bg_color=t.soft, font_color=t.ink)
     cv2.merge(r_k0 + 3, 5, r_k0 + 3, 8, "✨ NGÀY HOÀN HẢO 100%", bold=True, font_size=10, align="center",
               bg_color=t.soft, font_color=t.ink)
-    cv2.merge(r_k0 + 4, 1, r_k0 + 4, 4, f"={E(23)}", bold=True, font_size=18, align="center",
+    cv2.merge(r_k0 + 4, 1, r_k0 + 4, 4, f"={E(23)}", font_name=t.font_title, bold=True, font_size=18, align="center",
               num_format='0" ngày"', bg_color=t.card, font_color=t.ink)
-    cv2.merge(r_k0 + 4, 5, r_k0 + 4, 8, f"={E(24)}", bold=True, font_size=18, align="center",
+    cv2.merge(r_k0 + 4, 5, r_k0 + 4, 8, f"={E(24)}", font_name=t.font_title, bold=True, font_size=18, align="center",
               num_format='0" ngày"', bg_color=t.card, font_color=t.ink)
     cv2.grid(r_k0 + 1, 1, r_k0 + 4, 8, t.line)
     cv2.box(r_k0, 1, r_k0 + 4, 8, t.line)
@@ -959,7 +977,7 @@ def build_mobile_workbook(tdef, out_path: Path) -> dict:
     })
     ws_go.conditional_format(rng(r_af, 7, r_al, 8, absolute=False), {
         "type": "formula", "criteria": f"=$F{r_af + 1}>=1",
-        "format": wb.add_format({"bg_color": t.primary, "font_color": t.on_primary, "bold": True}),
+        "format": wb.add_format({"bg_color": t.primary, "font_color": t.on_primary, "bold": (not editorial_v2)}),
     })
 
     # Live Badge Counter Strip right below badges (Rows 39..41 -> idx 38..40)
@@ -974,7 +992,7 @@ def build_mobile_workbook(tdef, out_path: Path) -> dict:
     cv2.merge(r_bc + 1, 1, r_bc + 1, 5,
               f'=IF({unlocked_e}=0,"🌱 Hãy tick thói quen để bắt đầu!",IF({unlocked_e}<=3,"✨ Khởi đầu tuyệt vời!","👑 Phong độ đỉnh cao!"))',
               bold=False, font_size=10, align="center", bg_color=t.card, font_color=t.ink)
-    cv2.merge(r_bc, 6, r_bc + 1, 8, _img_formula(E(27), assets_range=t.assets_range), align="center", bg_color=t.card)
+    cv2.merge(r_bc, 6, r_bc + 1, 8, _img_formula(E(27), assets_range=t.assets_range, editorial_v2=editorial_v2), align="center", bg_color=t.card)
     cv2.vline(5, r_bc, r_bc + 1, t.line, where="right")
     cv2.box(r_bc, 1, r_bc + 1, 8, t.line)
 
@@ -993,10 +1011,10 @@ def build_mobile_workbook(tdef, out_path: Path) -> dict:
     cv3.row(1, 38)
     cv3.row(2, 26)
     cv3.row(3, 10)
-    cv3.merge(1, 1, 1, 6, f"{t.emoji}  HƯỚNG DẪN BẢN ĐIỆN THOẠI", font_size=15, bold=True,
+    cv3.merge(1, 1, 1, 6, f"{t.emoji}  HƯỚNG DẪN BẢN ĐIỆN THOẠI", font_name=t.font_title, font_size=15, bold=True,
               align="center", bg_color=t.primary, font_color=t.on_primary)
-    cv3.merge(2, 1, 2, 6, f"{t.name}  •  Be Vietnam Pro • Cache _Assets Siêu Mượt",
-              font_size=10, italic=True, align="center", bg_color=t.soft, font_color=t.ink)
+    cv3.merge(2, 1, 2, 6, f"{t.name}  •  " + ("Lora & Be Vietnam Pro • Cache _Assets" if editorial_v2 else "Be Vietnam Pro • Cache _Assets Siêu Mượt"),
+              font_name=(t.font_title if editorial_v2 else t.font), font_size=10, italic=True, align="center", bg_color=t.soft, font_color=t.ink)
     cv3.box(1, 1, 2, 6, t.line)
 
     def mob_card(start_r: int, title: str, lines_list: list[str]) -> int:
@@ -1119,7 +1137,7 @@ def build_mobile_workbook(tdef, out_path: Path) -> dict:
             cv3.merge(r_cur, c1, r_cur, c2, s_lbl, bold=True, font_size=10, align="center",
                       text_wrap=True, bg_color=t.soft, font_color=t.ink)
             cv3.merge(r_cur + 1, c1, r_cur + 1, c2,
-                      f"=_Assets!$B${2 + s_idx}",
+                      (f'=IFERROR(\'_Assets\'!$B${2 + s_idx},"")' if editorial_v2 else f"=_Assets!$B${2 + s_idx}"),
                       align="center", bg_color=t.card)
         r_cur += 2
     if is_8:
@@ -1151,8 +1169,10 @@ def build_mobile_workbook(tdef, out_path: Path) -> dict:
     cv3.row(r_cur, 10)
     cv3.row(r_cur + 1, 28)
     cv3.row(r_cur + 2, 10)
-    foot_mob = "💛  Habit Tracker Mobile Portrait v5.0 Complete by Dyu  •  github.com/Thitrongdan202"
+    foot_mob = ("Habit & Focus Studio Mobile v6.0  ·  by Dyu  ·  github.com/Thitrongdan202"
+                if editorial_v2 else "💛  Habit Tracker Mobile Portrait v5.0 Complete by Dyu  •  github.com/Thitrongdan202")
     cv3.merge(r_cur + 1, 1, r_cur + 1, 6, foot_mob,
+              font_name=(t.font_title if editorial_v2 else t.font),
               bold=False, font_size=10, italic=True, align="center", text_wrap=True,
               bg_color=t.page, font_color=t.muted)
     if t.slug.startswith("pkm_"):
@@ -1173,7 +1193,7 @@ def build_mobile_workbook(tdef, out_path: Path) -> dict:
     #  HIDDEN `_Database` SHEET (WeeklyRaw + WeeklySummary + YearlyGoals!)
     # =========================================================================
     ws_db.hide_gridlines(2)
-    hdr_f = wb.add_format({"font_name": t.font, "font_size": 10, "bold": True,
+    hdr_f = wb.add_format({"font_name": t.font, "font_size": 10, "bold": (not editorial_v2),
                            "bg_color": t.primary, "font_color": t.on_primary, "align": "center"})
 
     # Table 1: WeeklyRaw A:J (10 cols: WeekKey, RowIdx, HabitName, T2..CN)
@@ -1250,7 +1270,7 @@ def build_mobile_workbook(tdef, out_path: Path) -> dict:
 
     ws_calc.hide()
     ws_db.hide()
-    _add_mobile_assets_sheet(wb, styles)
+    _add_mobile_assets_sheet(wb, styles, editorial_v2=editorial_v2)
     ws_wk.activate()
     wb.close()
 
